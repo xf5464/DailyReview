@@ -13,7 +13,9 @@ async function main() {
     // Isolate the browser dependency from the dashboard build and its npm install.
     const { chromium } = require('../tools/nga-collector/node_modules/playwright');
     browser = await chromium.launch({ headless: true });
-    const context = await browser.newContext();
+    // NGA formats post times in the browser's local timezone. Pin both the
+    // rendered dates and the daily bucketing to Beijing time, including CI.
+    const context = await browser.newContext({ timezoneId: 'Asia/Shanghai', locale: 'zh-CN' });
     const page = await context.newPage();
     let pages = 0;
     async function read(url, extractor, selector) {
