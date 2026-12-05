@@ -43,6 +43,11 @@ async function collectWindowBatch({ state, readBoard, maxPages = 120, now = new 
     requests++;
     onProgress({ stage: 'board', page: s.boardPage - 1, requests, totalPages: s.totalRequests, topics: s.topics.length });
   }
+  return { state: s, done: s.done, days: completedWindowDays(s, now), requests };
+}
+
+function completedWindowDays(s, now = new Date()) {
+  if (s?.schemaVersion !== NGA_SCHEMA) throw new Error('NGA 回填检查点无效');
   const map = new Map();
   for (const row of s.topics) {
     const day = map.get(row.date) || { date: row.date, topics: 0, replies: 0, complete: row.date < s.today, collectedAt: row.collectedAt };
@@ -60,7 +65,7 @@ async function collectWindowBatch({ state, readBoard, maxPages = 120, now = new 
   for (let date = lower; date <= s.today; date = shiftDay(date, 1)) {
     days.push(map.get(date) || { date, topics: 0, replies: 0, complete: date < s.today, collectedAt: new Date(now).toISOString() });
   }
-  return { state: s, done: s.done, days, requests };
+  return days;
 }
 
 function mergeBackfilledDay(previous, day, now = new Date()) {
@@ -70,4 +75,4 @@ function mergeBackfilledDay(previous, day, now = new Date()) {
   days.set(day.date, { ...day, collectedAt: day.collectedAt || new Date(now).toISOString() });
   return { ...previous, days: [...days.values()].sort((a, b) => a.date.localeCompare(b.date)), backfillUpdatedAt: new Date(now).toISOString() };
 }
-module.exports = { newWindowState, collectWindowBatch, mergeBackfilledDay };
+module.exports = { newWindowState, collectWindowBatch, completedWindowDays, mergeBackfilledDay };

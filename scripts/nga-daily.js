@@ -106,7 +106,7 @@ function toCharts(snapshot = {}) {
       id: metric.id, title: metric.title, unit: metric.unit, decimals: 0, frequency: '日度',
       sourceName: 'NGA 杂谈版（fid=510567）', sourceUrl: BOARD_URL,
       description: note, activityNote: message + (!fresh && last ? ' 当前显示上次成功采集数据。' : '') + note +
-        (snapshot.backfill ? ' 历史回填' + ({ pending: '进行中', paused: '已暂停（保留进度）', done: '已完成', exhausted: '已到可读边界' }[snapshot.backfill.status] || '等待中') + '，已完成' + snapshot.backfill.completedDays + '天。' : ''),
+        (snapshot.backfill ? ' 历史回填' + ({ pending: '进行中', paused: '已暂停（保留进度）', cooldown: '冷却中（到期自动续采）', done: '已完成', exhausted: '已到可读边界' }[snapshot.backfill.status] || '等待中') + '，已完成' + snapshot.backfill.completedDays + '天。' : ''),
       backfill: snapshot.backfill || null,
       collectedAt: captureTime || null, dataFallback: Boolean(last && !fresh),
       disablePercentile: true,

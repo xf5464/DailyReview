@@ -4,7 +4,7 @@ const path = require('node:path');
 const { BOARD_URL, NGA_SCHEMA, normalizeSnapshot, shanghaiDay, collectionStart, readBoardDocument, collect, mergeSnapshot } = require('./nga-daily');
 const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
 
-function createNgaReader(page, delayMs = 2000) {
+function createNgaReader(page, delayMs = 10000) {
   let pages = 0;
   async function read(url, extractor, selector) {
     if (pages++) await new Promise(resolve => setTimeout(resolve, delayMs));
@@ -82,6 +82,14 @@ async function main() {
     console.log(`NGA 完整采集 ${result.days.length} 天、${result.topicCount} 个活跃主题、${result.requests} 页`);
   } catch (error) {
     console.warn(error.message);
+    const { retryableRateLimit, deferRateLimit } = require('./backfill-nga-daily');
+    const checkpoint = path.join(__dirname, 'data/nga-backfill-state.json');
+    if (fs.existsSync(checkpoint) && (retryableRateLimit(error.message) || /验证码|CAPTCHA|禁止.*自动|automated traffic/i.test(error.message))) {
+      const plan = JSON.parse(fs.readFileSync(checkpoint, 'utf8'));
+      deferRateLimit(plan, error, new Date());
+      fs.writeFileSync(checkpoint + '.tmp', JSON.stringify(plan) + '\n');
+      fs.renameSync(checkpoint + '.tmp', checkpoint);
+    }
     console.log('::warning title=NGA未更新::' + error.message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A'));
     next = { ...normalizeSnapshot(previous), schemaVersion: NGA_SCHEMA, boardId: '510567', timezone: 'Asia/Shanghai',
       sourceUrl: BOARD_URL, lastAttemptAt: now.toISOString(), status: 'unavailable',

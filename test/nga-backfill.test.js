@@ -73,3 +73,36 @@ test('plans migrate old checkpoints, resume pending scans and refresh historical
   assert.equal(configurePlan(p,'all',now).targetDate,'2000-01-01');
   assert.throws(()=>configurePlan({},'0',now),/范围/);
 });
+
+test('rate limits cool down before an automatic retry and repeated limits back off', () => {
+  const { deferRateLimit, shouldRun } = require('../scripts/backfill-nga-daily');
+  const plan={schemaVersion:NGA_SCHEMA,targetDate:'2026-12-02',cursor:newWindowState('2026-12-02',now)};
+  plan.cursor.boardPage=101;
+  deferRateLimit(plan,Error('(ERROR:2048) 刷新过快 请等候数秒再行访问'),now);
+  assert.equal(plan.status,'cooldown');
+  assert.equal(plan.retryAfter,'2026-12-05T02:30:00.000Z');
+  assert.equal(shouldRun(plan,new Date('2026-12-05T02:29:59Z')),false);
+  assert.equal(shouldRun(plan,new Date('2026-12-05T02:30:00Z')),true);
+  assert.equal(configurePlan(plan,'',now).cursor.boardPage,101,'resume never starts from page one');
+  deferRateLimit(plan,Error('429 rate limit'),new Date('2026-12-05T02:30:00Z'));
+  assert.equal(plan.retryAfter,'2026-12-05T03:30:00.000Z');
+  for(let n=0;n<10;n++) deferRateLimit(plan,Error('刷新过快'),now);
+  assert.equal(plan.retryAfter,'2026-12-05T08:00:00.000Z','cooldown is capped at six hours');
+  deferRateLimit(plan,Error('CAPTCHA 验证码'),now);
+  assert.equal(plan.status,'paused');
+  assert.equal(shouldRun(plan,new Date('2027-01-01')),false,'verification never retries automatically');
+  assert.equal(shouldRun({cursor:{done:true}},now,true),false,'half-hour timer does not restart completed scans');
+});
+
+test('a late-page failure still publishes already completed dates from the saved cursor', async () => {
+  const { recoverCompletedDays } = require('../scripts/backfill-nga-daily');
+  const state=newWindowState('2026-12-02',now);
+  await assert.rejects(collectWindowBatch({state,now,readBoard:async page=>{
+    if(page===3) throw Error('刷新过快');
+    return {maxPage:5,rows:page===1?[row(1,'05',1),row(2,'04',20)]:[row(3,'03',30),row(4,'02',40)]};
+  }}),/刷新过快/);
+  const next=recoverCompletedDays({schemaVersion:NGA_SCHEMA,updatedAt:now.toISOString(),days:[]},{cursor:JSON.parse(JSON.stringify(state))},now);
+  assert.deepEqual(next.days.map(x=>[x.date,x.topics,x.replies]),[['2026-12-04',1,20]]);
+  assert.equal(next.updatedAt,now.toISOString());
+  assert.equal(state.boardPage,3);
+});

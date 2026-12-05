@@ -13,6 +13,7 @@ on:
       - .github/workflows/refresh-nga-daily.yml
   schedule:
     - cron: '27 1,7,13,19 * * *'
+    - cron: '17,47 * * * *'
   workflow_dispatch:
     inputs:
       backfill_days:
@@ -44,32 +45,44 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check saved cooldown before contacting NGA
+        id: gate
+        env:
+          NGA_RESUME_ONLY: ${{ inputs.backfill_resume || github.event.schedule == '17,47 * * * *' }}
+        run: node scripts/backfill-nga-daily.js --should-run
       - name: Test counting and completeness
+        if: steps.gate.outputs.run == 'true'
         run: node --test test/nga-daily.test.js test/nga-backfill.test.js test/nga-activity-view.test.js
       - name: Install isolated browser collector
+        if: steps.gate.outputs.run == 'true'
         run: npm ci --prefix tools/nga-collector --ignore-scripts
       - name: Install Chromium
+        if: steps.gate.outputs.run == 'true'
         run: tools/nga-collector/node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Collect public NGA activity
+        if: steps.gate.outputs.run == 'true'
         env:
-          NGA_REFRESH_IF_STALE: ${{ inputs.backfill_resume }}
+          NGA_REFRESH_IF_STALE: 'true'
         run: node scripts/refresh-nga-daily.js
       - name: Publish current counters before historical backfill
+        if: steps.gate.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/publish-nga-snapshot.sh
       - name: Backfill one checkpointed batch
+        if: steps.gate.outputs.run == 'true'
         id: backfill
         env:
           NGA_BACKFILL_DAYS: ${{ inputs.backfill_days }}
-          NGA_BACKFILL_MAX_PAGES: '120'
+          NGA_BACKFILL_MAX_PAGES: '40'
         run: node scripts/backfill-nga-daily.js
       - name: Save snapshot and publish
+        if: steps.gate.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/publish-nga-snapshot.sh
       - name: Continue unfinished historical backfill
-        if: steps.backfill.outputs.continue_backfill == 'true'
+        if: steps.gate.outputs.run == 'true' && steps.backfill.outputs.continue_backfill == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run refresh-nga-daily.yml --repo "$GITHUB_REPOSITORY" --ref main -f backfill_resume=true

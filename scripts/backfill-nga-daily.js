@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { BOARD_URL, NGA_SCHEMA, normalizeSnapshot, shanghaiDay, shiftDay, readBoardDocument } = require('./nga-daily');
-const { newWindowState, collectWindowBatch, mergeBackfilledDay } = require('./nga-backfill');
+const { newWindowState, collectWindowBatch, completedWindowDays, mergeBackfilledDay } = require('./nga-backfill');
 const { openNgaBrowser } = require('./refresh-nga-daily');
 const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
 const CHECKPOINT = path.join(__dirname, 'data/nga-backfill-state.json');
@@ -18,6 +18,29 @@ function configurePlan(plan, requested, now = new Date()) {
     status: restarting ? 'pending' : current.status || 'pending',
     cursor: restarting ? newWindowState(targetDate, now) : current.cursor };
 }
+function retryableRateLimit(message) {
+  return !/验证码|CAPTCHA|禁止.*自动|automated traffic/i.test(message || '') && /刷新过快|ERROR:?\s*2048|\b429\b|rate.?limit/i.test(message || '');
+}
+function deferRateLimit(plan, error, now = new Date()) {
+  plan.lastError = error.message;
+  if (!retryableRateLimit(error.message)) { plan.status = 'paused'; plan.retryAfter = null; return; }
+  plan.rateLimitStreak = (plan.rateLimitStreak || 0) + 1;
+  const minutes = Math.min(360, 30 * 2 ** Math.min(4, plan.rateLimitStreak - 1));
+  plan.status = 'cooldown';
+  plan.retryAfter = new Date(new Date(now).getTime() + minutes * 60000).toISOString();
+}
+function shouldRun(plan, now = new Date(), resumeOnly = false) {
+  if (plan.status === 'paused') return false;
+  if (plan.retryAfter && Date.parse(plan.retryAfter) > new Date(now).getTime()) return false;
+  if (plan.status === 'cooldown' && (!plan.retryAfter || Date.parse(plan.retryAfter) > new Date(now).getTime())) return false;
+  if (resumeOnly && (!plan.cursor || plan.cursor.done)) return false;
+  return true;
+}
+function recoverCompletedDays(snapshot, plan, now = new Date()) {
+  if (!plan.cursor) return snapshot;
+  for (const day of completedWindowDays(plan.cursor, now).filter(row => row.complete)) snapshot = mergeBackfilledDay(snapshot, day, now);
+  return snapshot;
+}
 function atomicJson(file, data) {
   fs.writeFileSync(file + '.tmp', JSON.stringify(data) + '\n');
   fs.renameSync(file + '.tmp', file);
@@ -27,11 +50,14 @@ async function main() {
   let snapshot = normalizeSnapshot(JSON.parse(fs.readFileSync(OUTPUT, 'utf8')));
   const plan = configurePlan(fs.existsSync(CHECKPOINT) ? JSON.parse(fs.readFileSync(CHECKPOINT, 'utf8')) : {}, process.env.NGA_BACKFILL_DAYS, now);
   let browser;
-  if (plan.status !== 'paused') {
+  snapshot = recoverCompletedDays(snapshot, plan, now);
+  if (shouldRun(plan, now)) {
+    plan.status = 'pending';
+    plan.retryAfter = null;
     try {
       const opened = await openNgaBrowser();
       browser = opened.browser;
-      const budget = Number(process.env.NGA_BACKFILL_MAX_PAGES || 120);
+      const budget = Number(process.env.NGA_BACKFILL_MAX_PAGES || 40);
       if (!Number.isInteger(budget) || budget < 1 || budget > 500) throw new Error('回填批次页数须为1–500');
       const result = await collectWindowBatch({ state: plan.cursor, maxPages: budget, now,
         readBoard: page => opened.read(BOARD_URL + '&order_by=postdatedesc&page=' + page, readBoardDocument, 'tr.topicrow a.topic'),
@@ -40,20 +66,29 @@ async function main() {
       for (const day of result.days.filter(row => row.complete)) snapshot = mergeBackfilledDay(snapshot, day, now);
       plan.status = result.done ? 'done' : 'pending';
       plan.lastError = null;
+      plan.rateLimitStreak = 0;
       console.log('新帖累计回复回填：' + JSON.stringify({ status: plan.status, pages: result.requests, nextPage: plan.cursor.boardPage, completedDates: result.days.filter(row => row.complete).length }));
     } catch (error) {
-      plan.status = 'paused';
-      plan.lastError = error.message;
+      deferRateLimit(plan, error, new Date());
       console.warn('回填已暂停，保留检查点：' + error.message);
       if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\nNGA历史回填暂停，已保留进度：' + error.message + '\n');
     } finally { if (browser) await browser.close(); }
   }
-  plan.lastAttemptAt = now.toISOString();
+  // Even when a later page failed, validated complete dates are publishable.
+  snapshot = recoverCompletedDays(snapshot, plan, now);
+  plan.lastAttemptAt = new Date().toISOString();
   const completedDays = snapshot.days.filter(row => row.complete && Number.isSafeInteger(row.replies) && row.date >= plan.targetDate).length;
-  snapshot.backfill = { status: plan.status, targetDate: plan.targetDate, nextDate: plan.cursor.oldest, completedDays, lastError: plan.lastError || null };
+  snapshot.backfill = { status: plan.status, targetDate: plan.targetDate, nextDate: plan.cursor.oldest, completedDays, lastError: plan.lastError || null, retryAfter: plan.retryAfter || null };
   atomicJson(OUTPUT, snapshot);
   atomicJson(CHECKPOINT, plan);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'continue_backfill=' + String(plan.status === 'pending') + '\n');
 }
-if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-module.exports = { configurePlan };
+if (require.main === module) {
+  if (process.argv.includes('--should-run')) {
+    const plan = fs.existsSync(CHECKPOINT) ? JSON.parse(fs.readFileSync(CHECKPOINT, 'utf8')) : {};
+    const run = shouldRun(plan, new Date(), process.env.NGA_RESUME_ONLY === 'true');
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'run=' + String(run) + '\n');
+    console.log(run ? '继续采集' : '冷却、暂停或本轮已完成；本次不访问NGA');
+  } else main().catch(error => { console.error(error); process.exitCode = 1; });
+}
+module.exports = { configurePlan, retryableRateLimit, deferRateLimit, shouldRun, recoverCompletedDays };
