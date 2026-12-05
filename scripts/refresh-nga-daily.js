@@ -27,7 +27,18 @@ async function main() {
         if (/验证码|CAPTCHA|访问过于频繁|禁止.*自动|automated traffic/i.test(body)) {
           throw new Error('NGA 要求验证或限制自动访问，已停止采集');
         }
-        throw new Error('NGA 页面未返回统计字段（访客限制或页面变化），保留历史数据');
+        // The guest page exposes this ordinary navigation link when its own
+        // automatic redirect does not advance. Click it at most once.
+        const guestLink = page.getByRole('link', { name: '如不能自动跳转 可点此链接', exact: true });
+        if (await guestLink.count()) {
+          await guestLink.click();
+          try { await page.waitForSelector(selector, { timeout: 30000 }); }
+          catch { throw new Error('NGA 访客跳转后仍不可读：' + (await page.title()) + '；' +
+            (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 220)); }
+        } else {
+          throw new Error('NGA 页面未返回统计字段：' + (await page.title()) + '；' +
+            body.replace(/\s+/g, ' ').slice(0, 220));
+        }
       }
       return page.evaluate(extractor);
     }
