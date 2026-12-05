@@ -9,6 +9,7 @@ on:
       - scripts/nga-backfill.js
       - scripts/publish-nga-snapshot.sh
       - scripts/backfill-nga-daily.js
+      - scripts/data/nga-backfill-state.json
       - tools/nga-collector/**
       - .github/workflows/refresh-nga-daily.yml
   schedule:
