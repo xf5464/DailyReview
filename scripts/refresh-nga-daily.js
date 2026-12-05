@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { BOARD_URL, shanghaiDay, collectionStart, readBoardDocument, readThreadDocument, collect, mergeSnapshot } = require('./nga-daily');
+const { BOARD_URL, NGA_SCHEMA, normalizeSnapshot, shanghaiDay, collectionStart, readBoardDocument, readThreadDocument, collect, mergeSnapshot } = require('./nga-daily');
 const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
 
 function createNgaReader(page, delayMs = 2000) {
@@ -57,7 +57,7 @@ async function main() {
   const previous = fs.existsSync(OUTPUT) ? JSON.parse(fs.readFileSync(OUTPUT, 'utf8')) : { days: [] };
   const now = new Date();
   if (process.env.NGA_REFRESH_IF_STALE === 'true' && previous.status === 'ok' &&
-      shanghaiDay(previous.updatedAt) === shanghaiDay(now) && now - new Date(previous.updatedAt) < 6 * 3600000) {
+      previous.schemaVersion === NGA_SCHEMA && shanghaiDay(previous.updatedAt) === shanghaiDay(now) && now - new Date(previous.updatedAt) < 6 * 3600000) {
     console.log('当前日统计仍在6小时更新窗口内，本轮继续历史回填');
     return;
   }
@@ -86,9 +86,9 @@ async function main() {
   } catch (error) {
     console.warn(error.message);
     console.log('::warning title=NGA未更新::' + error.message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A'));
-    next = { ...previous, schemaVersion: 1, boardId: '510567', timezone: 'Asia/Shanghai',
+    next = { ...normalizeSnapshot(previous), schemaVersion: NGA_SCHEMA, boardId: '510567', timezone: 'Asia/Shanghai',
       sourceUrl: BOARD_URL, lastAttemptAt: now.toISOString(), status: 'unavailable',
-      lastError: error.message, days: previous.days || [] };
+      lastError: error.message };
     // The collector reports an explicit warning without failing the site deployment.
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
       '\nNGA 本次未更新，保留原快照：' + error.message + '\n');

@@ -20,33 +20,34 @@ test('NGA days and timestamps use Shanghai midnight', () => {
   assert.throws(() => timestamp('刚才'), /时间格式/);
 });
 
-test('counts old-thread replies by date, excludes roots, deduplicates pages and preserves zero days', async () => {
+test('counts only same-day replies to same-day topics and never opens old topics', async () => {
   const calls = [];
   const result = await collect({ from: '2026-12-03', now,
     readBoard: async page => ({ maxPage: 2, rows: page === 1 ? [oldTopic,
-      { tid: '200', created: '26-12-04 16:00', latest: '26-12-05 00:00' }]
+      { tid: '200', created: '26-12-04 16:00', latest: '26-12-05 00:00' },
+      { tid: '201', created: '26-12-05 08:00', latest: '26-12-05 08:00', replyCount: 0 },
+      { tid: '202', created: '26-12-05 09:00', latest: '26-12-05 10:30' }]
       : [{ tid: '300', created: '26-12-01 09:00', latest: '26-12-02 12:00' }] }),
     readThread: async (tid, page) => {
       calls.push([tid, page]);
-      if (tid === '200') return { maxPage: 1, posts: [{ pid: '0', time: '2026-12-04 16:00' }, { pid: '31', time: '2026-12-05 00:00' }] };
-      if (page === 'e') return { maxPage: 500, posts: [
-        { pid: '0', time: '2026-07-31 16:10' }, // repeated root must not stop scanning
-        { pid: '11', time: '2026-12-04 23:59' }, { pid: '12', time: '2026-12-05 09:55' }] };
-      return { maxPage: 500, posts: [{ pid: '9', time: '2026-12-02 23:59' },
-        { pid: '10', time: '2026-12-04 12:00' }, { pid: '11', time: '2026-12-04 23:59' }] };
+      if (tid === '200') return { maxPage: 1, posts: [{ pid: '0', time: '2026-12-04 16:00' },
+        { pid: '30', time: '2026-12-04 23:59' }, { pid: '30', time: '2026-12-04 23:59' },
+        { pid: '31', time: '2026-12-05 00:00' }] };
+      assert.equal(tid, '202');
+      return { maxPage: 1, posts: [{ pid: '32', time: '2026-12-05 09:59' }, { pid: '33', time: '2026-12-05 10:30' }] };
     },
   });
   assert.deepEqual(result.days, [
     { date: '2026-12-03', topics: 0, replies: 0, complete: true },
-    { date: '2026-12-04', topics: 1, replies: 2, complete: true },
-    { date: '2026-12-05', topics: 0, replies: 2, complete: false },
+    { date: '2026-12-04', topics: 1, replies: 1, complete: true },
+    { date: '2026-12-05', topics: 2, replies: 1, complete: false },
   ]);
-  assert.deepEqual(calls, [['100', 'e'], ['100', 499], ['200', 'e']]);
+  assert.deepEqual(calls, [['200', 'e'], ['202', 'e']]);
 });
 
 test('incomplete board, missing reply IDs and page budgets reject the whole collection', async () => {
   const options = { from: '2026-12-04', now,
-    readBoard: async () => ({ maxPage: 1, rows: [oldTopic] }),
+    readBoard: async () => ({ maxPage: 1, rows: [{ ...oldTopic, created: '26-12-05 08:00' }] }),
     readThread: async () => ({ maxPage: 1, posts: [{ time: '2026-12-05 09:00' }] }),
   };
   await assert.rejects(collect({ ...options, readBoard: async () => ({ rows: [] }) }), /访问受限/);
@@ -62,6 +63,9 @@ test('merge revises recent dates without losing older history; missing days stay
   assert.equal(next.days.length, 2);
   assert.equal(next.days[1].replies, 8);
   assert.equal(previous.days[1].replies, 3);
+  assert.equal(toCharts(previous)[1].items.length, 0, 'even an unmigrated snapshot hides whole-board replies');
+  assert.equal(next.days[0].replies, undefined);
+  assert.deepEqual(toCharts(next)[1].items.map(row => row.date), ['2026-12-04']);
   assert.deepEqual(toCharts(next)[0].items.map(row => row.date), ['2026-12-01', '2026-12-04']);
   const empty = toCharts({ status: 'unavailable', days: [] });
   assert.deepEqual(empty[0].items, []);

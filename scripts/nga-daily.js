@@ -2,9 +2,10 @@
 
 const BOARD_URL = 'https://bbs.nga.cn/thread.php?fid=510567';
 const DAY = 86400000;
+const NGA_SCHEMA = 2;
 const METRICS = [
   { id: 'ngaDailyTopics', title: 'NGA 每日新帖', key: 'topics', unit: '帖' },
-  { id: 'ngaDailyReplies', title: 'NGA 每日回帖', key: 'replies', unit: '条' },
+  { id: 'ngaDailyReplies', title: 'NGA 当日新帖回帖数', key: 'replies', unit: '条' },
 ];
 
 function shanghaiDay(now = new Date()) {
@@ -99,7 +100,9 @@ async function collect({ readBoard, readThread, from, now = new Date(), maxPages
       const latest = timestamp(row.latest);
       if (latest.value >= cutoff || created.value >= cutoff) {
         allOlder = false;
-        topics.set(row.tid, { ...row, created: created.date, createdAt: created.value });
+        if (created.value >= cutoff && created.value <= until) {
+          topics.set(row.tid, { ...row, created: created.date });
+        }
       }
     }
     boundary = allOlder || page >= result.maxPage;
@@ -111,7 +114,9 @@ async function collect({ readBoard, readThread, from, now = new Date(), maxPages
   }
   const seenPosts = new Set();
   for (const topic of topics.values()) {
-    if (days.has(topic.created) && topic.createdAt <= until) days.get(topic.created).topics++;
+    days.get(topic.created).topics++;
+    if (topic.replyCount === 0) continue;
+    const topicDayStart = Date.parse(topic.created + 'T00:00:00+08:00');
     let page = 'e';
     const visited = new Set();
     for (;;) {
@@ -127,13 +132,13 @@ async function collect({ readBoard, readThread, from, now = new Date(), maxPages
         const at = timestamp(post.time);
         dates.push(at.value);
         const key = topic.tid + ':' + post.pid;
-        if (at.value >= cutoff && at.value <= until && !seenPosts.has(key)) {
+        if (at.date === topic.created && at.value <= until && !seenPosts.has(key)) {
           seenPosts.add(key);
           days.get(at.date).replies++;
         }
       }
       // The root post can be repeated on later pages; never use it as a cutoff.
-      if (currentPage <= 1 || (dates.length && Math.min(...dates) < cutoff)) break;
+      if (currentPage <= 1 || (dates.length && Math.min(...dates) < topicDayStart)) break;
       page = currentPage - 1;
     }
     onProgress({ stage: 'thread', tid: topic.tid, requests });
@@ -141,8 +146,15 @@ async function collect({ readBoard, readThread, from, now = new Date(), maxPages
   return { days: [...days.values()], requests, topicCount: topics.size };
 }
 
+function normalizeSnapshot(snapshot = {}) {
+  if (snapshot.schemaVersion === NGA_SCHEMA) return snapshot;
+  // The old reply metric covered the whole board. Topic counts are unchanged.
+  const { backfill, backfillUpdatedAt, ...rest } = snapshot;
+  return { ...rest, schemaVersion: NGA_SCHEMA, days: (snapshot.days || []).map(({ replies, ...row }) => row) };
+}
 function mergeSnapshot(previous, result, now = new Date()) {
-  const days = new Map((previous?.days || []).map(row => [row.date, row]));
+  previous = normalizeSnapshot(previous);
+  const days = new Map(previous.days.map(row => [row.date, row]));
   for (const row of result.days) {
     if (!Number.isSafeInteger(row.topics) || row.topics < 0 || !Number.isSafeInteger(row.replies) || row.replies < 0) {
       throw new Error('NGA 统计值无效');
@@ -151,15 +163,18 @@ function mergeSnapshot(previous, result, now = new Date()) {
   }
   return {
     ...previous,
-    schemaVersion: 1, boardId: '510567', sourceUrl: BOARD_URL, timezone: 'Asia/Shanghai',
+    schemaVersion: NGA_SCHEMA, boardId: '510567', sourceUrl: BOARD_URL, timezone: 'Asia/Shanghai',
     updatedAt: new Date(now).toISOString(), lastAttemptAt: new Date(now).toISOString(),
     status: 'ok', lastError: null,
     days: [...days.values()].sort((a, b) => a.date.localeCompare(b.date)),
   };
 }
 function toCharts(snapshot = {}) {
-  const note = '北京时间；回帖含旧帖新增回复；仅统计公开可见内容，已删除内容无法追溯。';
+  snapshot = normalizeSnapshot(snapshot);
   return METRICS.map(metric => {
+    const note = metric.key === 'replies'
+      ? '北京时间；只统计当天新帖内当天发布的回帖，不含首帖。仅统计公开可见内容。'
+      : '北京时间；按主题创建日统计公开可见新帖。';
     const days = (snapshot.days || []).filter(row => /^20\d{2}-\d{2}-\d{2}$/.test(row.date) && Number.isSafeInteger(row[metric.key]) && row[metric.key] >= 0);
     const last = days.at(-1);
     const today = shanghaiDay();
@@ -182,4 +197,4 @@ function toCharts(snapshot = {}) {
     };
   });
 }
-module.exports = { BOARD_URL, METRICS, shanghaiDay, shiftDay, collectionStart, timestamp, readBoardDocument, readThreadDocument, collect, mergeSnapshot, toCharts };
+module.exports = { BOARD_URL, METRICS, shanghaiDay, shiftDay, collectionStart, timestamp, NGA_SCHEMA, normalizeSnapshot, readBoardDocument, readThreadDocument, collect, mergeSnapshot, toCharts };

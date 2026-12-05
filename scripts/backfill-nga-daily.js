@@ -1,14 +1,14 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { BOARD_URL, shanghaiDay, shiftDay, readBoardDocument, readThreadDocument } = require('./nga-daily');
+const { BOARD_URL, NGA_SCHEMA, normalizeSnapshot, shanghaiDay, shiftDay, readBoardDocument, readThreadDocument } = require('./nga-daily');
 const { newDayState, collectDayBatch, mergeBackfilledDay } = require('./nga-backfill');
 const { openNgaBrowser } = require('./refresh-nga-daily');
 const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
 const CHECKPOINT = path.join(__dirname, 'data/nga-backfill-state.json');
 
 function nextMissingDay(snapshot, targetDate, now = new Date()) {
-  const complete = new Set((snapshot.days || []).filter(row => row.complete).map(row => row.date));
+  const complete = new Set(normalizeSnapshot(snapshot).days.filter(row => row.complete && Number.isSafeInteger(row.replies) && row.replies >= 0).map(row => row.date));
   for (let date = shiftDay(shanghaiDay(now), -1); date >= targetDate; date = shiftDay(date, -1)) {
     if (!complete.has(date)) return date;
   }
@@ -20,9 +20,10 @@ function configurePlan(plan, requested, now = new Date()) {
   const lookbackDays = value === 'all' ? 'all' : Number(value);
   if (lookbackDays !== 'all' && (!Number.isInteger(lookbackDays) || lookbackDays < 1 || lookbackDays > 3650)) throw new Error('回填范围须为1–3650天或all');
   const targetDate = requested || !plan.targetDate ? (lookbackDays === 'all' ? '2000-01-01' : shiftDay(today, -lookbackDays)) : plan.targetDate;
-  return { ...plan, schemaVersion: 1, lookbackDays, targetDate,
-    status: requested && plan.status === 'paused' ? 'pending' : plan.status || 'pending',
-    cursor: plan.cursor?.date < targetDate ? null : plan.cursor || null };
+  const current = plan.schemaVersion === NGA_SCHEMA ? plan : {};
+  return { ...current, schemaVersion: NGA_SCHEMA, lookbackDays, targetDate,
+    status: requested && current.status === 'paused' ? 'pending' : current.status || 'pending',
+    cursor: current.cursor?.schemaVersion === NGA_SCHEMA && current.cursor.date >= targetDate ? current.cursor : null };
 }
 function atomicJson(file, data) {
   fs.writeFileSync(file + '.tmp', JSON.stringify(data) + '\n');
@@ -30,7 +31,7 @@ function atomicJson(file, data) {
 }
 async function main() {
   const now = new Date();
-  let snapshot = JSON.parse(fs.readFileSync(OUTPUT, 'utf8'));
+  let snapshot = normalizeSnapshot(JSON.parse(fs.readFileSync(OUTPUT, 'utf8')));
   let plan = configurePlan(fs.existsSync(CHECKPOINT) ? JSON.parse(fs.readFileSync(CHECKPOINT, 'utf8')) : {}, process.env.NGA_BACKFILL_DAYS, now);
   let browser;
   const effectiveTarget = plan.historyBoundaryDate && plan.historyBoundaryDate > plan.targetDate ? plan.historyBoundaryDate : plan.targetDate;
@@ -76,7 +77,7 @@ async function main() {
   } else if (!nextDate) plan.status = plan.historyBoundaryDate ? 'exhausted' : 'done';
   plan.lastAttemptAt = now.toISOString();
   plan.nextDate = nextDate;
-  const completedDays = (snapshot.days || []).filter(row => row.complete && row.date >= plan.targetDate).length;
+  const completedDays = (snapshot.days || []).filter(row => row.complete && Number.isSafeInteger(row.replies) && row.replies >= 0 && row.date >= plan.targetDate).length;
   snapshot.backfill = { status: plan.status, targetDate: plan.targetDate, nextDate, completedDays, lastError: plan.lastError || null };
   atomicJson(OUTPUT, snapshot);
   atomicJson(CHECKPOINT, plan);
