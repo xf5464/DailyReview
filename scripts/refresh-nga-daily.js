@@ -1,58 +1,72 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { BOARD_URL, collectionStart, readBoardDocument, readThreadDocument, collect, mergeSnapshot } = require('./nga-daily');
+const { BOARD_URL, shanghaiDay, collectionStart, readBoardDocument, readThreadDocument, collect, mergeSnapshot } = require('./nga-daily');
 const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
+
+function createNgaReader(page, delayMs = 2000) {
+  let pages = 0;
+  async function read(url, extractor, selector) {
+    if (pages++) await new Promise(resolve => setTimeout(resolve, delayMs));
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    // NGA can present its ordinary guest navigation on every page. Follow
+    // that visible link immediately instead of paying a 30-second timeout
+    // before each navigation. A page gets at most one such click.
+    let guestClicked = false;
+    const initialGuestLink = page.getByRole('link', { name: '如不能自动跳转 可点此链接', exact: true });
+    if (await initialGuestLink.count()) {
+      guestClicked = true;
+      await initialGuestLink.click();
+    }
+    // Allow the site's ordinary guest JavaScript redirect and advertisement
+    // interstitial to finish. No forged cookies, login or challenge bypass.
+    try { await page.waitForSelector(selector, { timeout: 30000 }); }
+    catch {
+      const body = await page.locator('body').innerText();
+      if (/验证码|CAPTCHA|访问过于频繁|禁止.*自动|automated traffic/i.test(body)) {
+        throw new Error('NGA 要求验证或限制自动访问，已停止采集');
+      }
+      // The guest page exposes this ordinary navigation link when its own
+      // automatic redirect does not advance. Click it at most once.
+      const guestLink = page.getByRole('link', { name: '如不能自动跳转 可点此链接', exact: true });
+      if (!guestClicked && await guestLink.count()) {
+        await guestLink.click();
+        try { await page.waitForSelector(selector, { timeout: 30000 }); }
+        catch { throw new Error('NGA 访客跳转后仍不可读：' + (await page.title()) + '；' +
+          (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 220)); }
+      } else {
+        throw new Error('NGA 页面未返回统计字段：' + (await page.title()) + '；' +
+          body.replace(/\s+/g, ' ').slice(0, 220));
+      }
+    }
+    return page.evaluate(extractor);
+  }
+  return read;
+}
+
+async function openNgaBrowser() {
+  const { chromium } = require('../tools/nga-collector/node_modules/playwright');
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const context = await browser.newContext({ timezoneId: 'Asia/Shanghai', locale: 'zh-CN' });
+    return { browser, read: createNgaReader(await context.newPage()) };
+  } catch (error) { await browser.close(); throw error; }
+}
 
 async function main() {
   const previous = fs.existsSync(OUTPUT) ? JSON.parse(fs.readFileSync(OUTPUT, 'utf8')) : { days: [] };
   const now = new Date();
+  if (process.env.NGA_REFRESH_IF_STALE === 'true' && previous.status === 'ok' &&
+      shanghaiDay(previous.updatedAt) === shanghaiDay(now) && now - new Date(previous.updatedAt) < 6 * 3600000) {
+    console.log('当前日统计仍在6小时更新窗口内，本轮继续历史回填');
+    return;
+  }
   let browser;
   let next;
   try {
-    // Isolate the browser dependency from the dashboard build and its npm install.
-    const { chromium } = require('../tools/nga-collector/node_modules/playwright');
-    browser = await chromium.launch({ headless: true });
-    // NGA formats post times in the browser's local timezone. Pin both the
-    // rendered dates and the daily bucketing to Beijing time, including CI.
-    const context = await browser.newContext({ timezoneId: 'Asia/Shanghai', locale: 'zh-CN' });
-    const page = await context.newPage();
-    let pages = 0;
-    async function read(url, extractor, selector) {
-      if (pages++) await new Promise(resolve => setTimeout(resolve, 2000));
-      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      // NGA can present its ordinary guest navigation on every page. Follow
-      // that visible link immediately instead of paying a 30-second timeout
-      // before each navigation. A page gets at most one such click.
-      let guestClicked = false;
-      const initialGuestLink = page.getByRole('link', { name: '如不能自动跳转 可点此链接', exact: true });
-      if (await initialGuestLink.count()) {
-        guestClicked = true;
-        await initialGuestLink.click();
-      }
-      // Allow the site's ordinary guest JavaScript redirect and advertisement
-      // interstitial to finish. No forged cookies, login or challenge bypass.
-      try { await page.waitForSelector(selector, { timeout: 30000 }); }
-      catch {
-        const body = await page.locator('body').innerText();
-        if (/验证码|CAPTCHA|访问过于频繁|禁止.*自动|automated traffic/i.test(body)) {
-          throw new Error('NGA 要求验证或限制自动访问，已停止采集');
-        }
-        // The guest page exposes this ordinary navigation link when its own
-        // automatic redirect does not advance. Click it at most once.
-        const guestLink = page.getByRole('link', { name: '如不能自动跳转 可点此链接', exact: true });
-        if (!guestClicked && await guestLink.count()) {
-          await guestLink.click();
-          try { await page.waitForSelector(selector, { timeout: 30000 }); }
-          catch { throw new Error('NGA 访客跳转后仍不可读：' + (await page.title()) + '；' +
-            (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 220)); }
-        } else {
-          throw new Error('NGA 页面未返回统计字段：' + (await page.title()) + '；' +
-            body.replace(/\s+/g, ' ').slice(0, 220));
-        }
-      }
-      return page.evaluate(extractor);
-    }
+    const opened = await openNgaBrowser();
+    browser = opened.browser;
+    const read = opened.read;
     const requested = process.env.NGA_BACKFILL_DAYS;
     const backfill = requested ? Number(requested) : null;
     const from = collectionStart(previous, now, backfill);
@@ -86,4 +100,4 @@ async function main() {
   fs.renameSync(temporary, OUTPUT);
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
-module.exports = { main };
+module.exports = { main, createNgaReader, openNgaBrowser };

@@ -511,6 +511,8 @@
     detailHelp: document.querySelector('#overallDetailHelpTooltip'),
     detailRangeControl: document.querySelector('#overallDetailRangeControl'),
     detailRange: document.querySelector('#overallDetailRangeSelect'),
+    ngaPeriodControl: document.querySelector('#overallNgaPeriodControl'),
+    ngaPeriod: document.querySelector('#overallNgaPeriodSelect'),
     detailMessage: document.querySelector('#overallDetailMessage'),
     detailHighValue: document.querySelector('#overallDetailHighValue'),
     detailHighDate: document.querySelector('#overallDetailHighDate'),
@@ -1646,6 +1648,57 @@
     return result;
   }
 
+  function aggregateNgaActivity(source, mode) {
+    if (!source || !['ngaDailyTopics', 'ngaDailyReplies'].includes(source.id)) return source;
+    var byDate = new Map();
+    (source.items || []).forEach(function (item) {
+      if (item && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && Number.isFinite(item.value) && item.value >= 0) byDate.set(item.date, item);
+    });
+    var daily = Array.from(byDate.values()).sort(function (a, b) { return a.date.localeCompare(b.date); });
+    if (!['week', 'month'].includes(mode)) return Object.assign({}, source, { items: daily });
+    var groups = new Map();
+    var asOf = daily.at(-1) && daily.at(-1).date;
+    daily.forEach(function (item) {
+      var date = new Date(item.date + 'T00:00:00Z');
+      var start = new Date(date.getTime());
+      if (mode === 'week') start.setUTCDate(start.getUTCDate() - (start.getUTCDay() + 6) % 7);
+      else start.setUTCDate(1);
+      var end = mode === 'week' ? new Date(start.getTime() + 6 * 86400000)
+        : new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0));
+      var key = start.toISOString().slice(0, 10);
+      if (!groups.has(key)) groups.set(key, { date: key, periodStart: key, periodEnd: end.toISOString().slice(0, 10), value: 0, coveredDays: 0, hasPartialDay: false });
+      var group = groups.get(key);
+      group.value += item.value;
+      group.coveredDays++;
+      group.hasPartialDay = group.hasPartialDay || Boolean(item.partial);
+    });
+    var items = Array.from(groups.values()).map(function (group) {
+      var expected = Math.round((Date.parse(group.periodEnd) - Date.parse(group.periodStart)) / 86400000) + 1;
+      var elapsedEnd = group.periodEnd < asOf ? group.periodEnd : asOf;
+      var elapsed = Math.round((Date.parse(elapsedEnd) - Date.parse(group.periodStart)) / 86400000) + 1;
+      group.expectedDays = expected;
+      group.missingDays = Math.max(0, elapsed - group.coveredDays);
+      group.partial = group.hasPartialDay || group.coveredDays < expected;
+      group.partialLabel = group.periodEnd >= asOf ? '当期累计' : '周期不完整';
+      return group;
+    });
+    return Object.assign({}, source, {
+      items: items, frequency: mode === 'week' ? '周度' : '月度',
+      activityNote: (mode === 'week' ? '自然周（周一至周日）' : '自然月') + '求和；缺日不补零，不完整周期有标注。' + (source.activityNote || ''),
+      pointTooltip: function (item) { return ' · ' + item.periodStart + ' 至 ' + item.periodEnd + ' · ' + item.coveredDays + '/' + item.expectedDays + '天有数据' + (item.missingDays ? '，缺' + item.missingDays + '天' : ''); }
+    });
+  }
+
+  function ngaActivityDetailChart(source, mode, rangeKey) {
+    var visible = filteredChart(source, rangeKey);
+    var chart = aggregateNgaActivity(source, mode);
+    if (!chart || !visible || !visible.items.length) return chart ? Object.assign({}, chart, { items: [] }) : null;
+    var first = visible.items[0].date;
+    var last = visible.items.at(-1).date;
+    chart.items = chart.items.filter(function (item) { return (item.periodEnd || item.date) >= first && (item.periodStart || item.date) <= last; });
+    return chart;
+  }
+
   function formatDate(dateText, frequency) {
     if (!dateText) return '--';
     var date = new Date(dateText + 'T00:00:00Z');
@@ -2296,7 +2349,7 @@
       tip.style.whiteSpace = chart.id === 'activeFundTopFive' ? 'pre-line' : 'normal';
       tip.textContent = formatDate(item.date, chart.frequency) + ' · ' + formatValue(chart, item.value) + rightAxisTip +
         (chart.pointTooltip ? chart.pointTooltip(item) : '') +
-        (item.partial ? ' · 当日累计' : '') +
+        (item.partial ? ' · ' + (item.partialLabel || '当日累计') : '') +
         (item.provisional ? ' · 期货涨跌幅推算临时值' : '');
       tip.style.left = Math.min(window.innerWidth - 12, event.clientX + 12) + 'px';
       tip.style.top = Math.max(12, event.clientY - 38) + 'px';
@@ -2895,6 +2948,7 @@
       return;
     }
     activeDetailId = id;
+    refs.ngaPeriod.value = 'day';
     refs.detailDialog.classList.toggle('film-financing-landscape', id === 'filmFinancing');
     activeShareholderTableQuarterDate = null;
     activeWideEtfQuarterDate = null;
@@ -3002,6 +3056,8 @@
 
   function renderDetail() {
     var sourceChart = chartById(activeDetailId);
+    var ngaActivity = ['ngaDailyTopics', 'ngaDailyReplies'].includes(activeDetailId);
+    refs.ngaPeriodControl.hidden = !ngaActivity;
     var stockTableChart = sourceChart && sourceChart.chartType === 'stockTable';
     var wideEtfTableChart = sourceChart && sourceChart.chartType === 'wideEtfTable';
     var economicCalendarChart = sourceChart && sourceChart.chartType === 'economicCalendar';
@@ -3112,7 +3168,8 @@
         (sourceChart.dataFallback ? ' 本次构建行情源限流，当前显示最近一次成功估算快照。' : '');
       return;
     }
-    var chart = filteredChart(sourceChart, refs.detailRange.value);
+    var chart = ngaActivity ? ngaActivityDetailChart(sourceChart, refs.ngaPeriod.value, refs.detailRange.value)
+      : filteredChart(sourceChart, refs.detailRange.value);
     if (!chart || !chart.items.length) {
       refs.detailMessage.textContent = chart && chart.error || '当前时间范围暂无数据。';
       refs.detailHighValue.textContent = '--';
@@ -5304,6 +5361,7 @@
     document.querySelector('#overallCompareRunButton').addEventListener('click', renderComparison);
     refs.compareRange.addEventListener('change', renderComparison);
     refs.detailRange.addEventListener('change', renderDetail);
+    refs.ngaPeriod.addEventListener('change', renderDetail);
     refs.economicCalendarFilters.forEach(function (input) {
       input.addEventListener('change', function () {
         config.economicCalendarTypes = refs.economicCalendarFilters.filter(function (option) {

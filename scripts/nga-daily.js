@@ -19,8 +19,9 @@ function collectionStart(previous, now, backfillDays) {
     if (!Number.isInteger(backfillDays) || backfillDays < 1 || backfillDays > 30) throw new Error('NGA_BACKFILL_DAYS 必须为 1–30');
     return shiftDay(today, -backfillDays);
   }
-  const days = (previous?.days || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-  return days.filter(row => row.complete).at(-1)?.date || days[0]?.date || today;
+  // Closed dates are completed by the checkpointed backfill job. Keep the
+  // live counter small even after a long outage or while older days are filling.
+  return today;
 }
 function timestamp(text) {
   const match = String(text || '').trim().match(/^(?:(20\d{2})|(\d{2}))-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?$/);
@@ -41,6 +42,8 @@ function readBoardDocument() {
       tid: new URL(topic.href).searchParams.get('tid'),
       created: row.querySelector('.postdate')?.getAttribute('title'),
       latest: row.querySelector('.replydate')?.getAttribute('title'),
+      replyCount: /^\d+$/.test(row.querySelector('a.replies')?.textContent.trim() || '')
+        ? Number(row.querySelector('a.replies').textContent.trim()) : null,
     };
   }).filter(Boolean);
   const pages = [...document.querySelectorAll('#m_pbtntop a[href], #m_pbtnbtm a[href]')].map(a => {
@@ -147,6 +150,7 @@ function mergeSnapshot(previous, result, now = new Date()) {
     days.set(row.date, row);
   }
   return {
+    ...previous,
     schemaVersion: 1, boardId: '510567', sourceUrl: BOARD_URL, timezone: 'Asia/Shanghai',
     updatedAt: new Date(now).toISOString(), lastAttemptAt: new Date(now).toISOString(),
     status: 'ok', lastError: null,
@@ -168,7 +172,9 @@ function toCharts(snapshot = {}) {
     return {
       id: metric.id, title: metric.title, unit: metric.unit, decimals: 0, frequency: '日度',
       sourceName: 'NGA 杂谈版（fid=510567）', sourceUrl: BOARD_URL,
-      description: note, activityNote: message + (!fresh && last ? ' 当前显示上次成功采集数据。' : '') + note,
+      description: note, activityNote: message + (!fresh && last ? ' 当前显示上次成功采集数据。' : '') + note +
+        (snapshot.backfill ? ' 历史回填' + ({ pending: '进行中', paused: '已暂停（保留进度）', done: '已完成', exhausted: '已到可读边界' }[snapshot.backfill.status] || '等待中') + '，已完成' + snapshot.backfill.completedDays + '天。' : ''),
+      backfill: snapshot.backfill || null,
       collectedAt: snapshot.updatedAt || null, dataFallback: Boolean(last && !fresh),
       disablePercentile: true,
       items: days.map(row => ({ date: row.date, value: row[metric.key], partial: !row.complete })),

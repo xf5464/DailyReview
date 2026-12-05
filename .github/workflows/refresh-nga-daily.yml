@@ -6,6 +6,8 @@ on:
     paths:
       - scripts/nga-daily.js
       - scripts/refresh-nga-daily.js
+      - scripts/nga-backfill.js
+      - scripts/backfill-nga-daily.js
       - tools/nga-collector/**
       - .github/workflows/refresh-nga-daily.yml
   schedule:
@@ -13,9 +15,14 @@ on:
   workflow_dispatch:
     inputs:
       backfill_days:
-        description: 'Optional historical lookback (1–30 days); blank resumes incremental collection'
+        description: 'Historical lookback (1–3650 days or all); blank resumes the saved plan'
         required: false
         default: ''
+      backfill_resume:
+        description: 'Continue the saved backfill batch'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -23,7 +30,7 @@ permissions:
 
 concurrency:
   group: refresh-nga-daily
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   collect:
@@ -37,22 +44,30 @@ jobs:
         with:
           node-version: '22'
       - name: Test counting and completeness
-        run: node --test test/nga-daily.test.js
+        run: node --test test/nga-daily.test.js test/nga-backfill.test.js test/nga-activity-view.test.js
       - name: Install isolated browser collector
         run: npm ci --prefix tools/nga-collector --ignore-scripts
       - name: Install Chromium
-        run: tools/nga-collector/node_modules/.bin/playwright install --with-deps chromium
+        run: tools/nga-collector/node_modules/.bin/playwright install --with-deps --only-shell chromium
       - name: Collect public NGA activity
         env:
-          NGA_BACKFILL_DAYS: ${{ inputs.backfill_days }}
+          NGA_REFRESH_IF_STALE: ${{ inputs.backfill_resume }}
         run: node scripts/refresh-nga-daily.js
+      - name: Backfill one checkpointed batch
+        id: backfill
+        env:
+          NGA_BACKFILL_DAYS: ${{ inputs.backfill_days }}
+          NGA_BACKFILL_MAX_PAGES: '120'
+        run: node scripts/backfill-nga-daily.js
       - name: Save snapshot and publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add scripts/data/nga-daily.json
+          publish=false
+          if ! git diff --quiet -- scripts/data/nga-daily.json; then publish=true; fi
+          git add scripts/data/nga-daily.json scripts/data/nga-backfill-state.json
           if ! git diff --cached --quiet; then
             git commit -m 'chore: refresh NGA daily activity'
             for attempt in 1 2 3; do
@@ -60,5 +75,12 @@ jobs:
               if git push origin HEAD:main; then break; fi
               if [ "$attempt" = 3 ]; then exit 1; fi
             done
-            gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+            if [ "$publish" = true ]; then
+              gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+            fi
           fi
+      - name: Continue unfinished historical backfill
+        if: steps.backfill.outputs.continue_backfill == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh-nga-daily.yml --repo "$GITHUB_REPOSITORY" --ref main -f backfill_resume=true
