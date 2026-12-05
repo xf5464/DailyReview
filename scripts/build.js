@@ -559,6 +559,12 @@ async function build() {
         ? null : '官方历史数据尚未完成采集',
     });
   });
+  // Forum collection runs independently: deployment only publishes its snapshot.
+  let ngaSnapshot = {};
+  try {
+    ngaSnapshot = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/nga-daily.json'), 'utf8'));
+  } catch { /* Publish explicit pending charts; never fabricate zero observations. */ }
+  outlook.charts.push(...require('./nga-daily').toCharts(ngaSnapshot));
   outlook.charts.forEach((chart) => {
     if (chart.id === 'nationalTeamWideEtf') chart.decimals = 0;
   });

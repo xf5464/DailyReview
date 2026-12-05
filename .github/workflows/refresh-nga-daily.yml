@@ -1,0 +1,64 @@
+name: Refresh NGA Daily Activity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/nga-daily.js
+      - scripts/refresh-nga-daily.js
+      - tools/nga-collector/**
+      - .github/workflows/refresh-nga-daily.yml
+  schedule:
+    - cron: '27 1,7,13,19 * * *'
+  workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: 'Optional historical lookback (1–30 days); blank resumes incremental collection'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: refresh-nga-daily
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test counting and completeness
+        run: node --test test/nga-daily.test.js
+      - name: Install isolated browser collector
+        run: npm ci --prefix tools/nga-collector --ignore-scripts
+      - name: Install Chromium
+        run: tools/nga-collector/node_modules/.bin/playwright install --with-deps chromium
+      - name: Collect public NGA activity
+        env:
+          NGA_BACKFILL_DAYS: ${{ inputs.backfill_days }}
+        run: node scripts/refresh-nga-daily.js
+      - name: Save snapshot and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add scripts/data/nga-daily.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: refresh NGA daily activity'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then break; fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+            done
+            gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi

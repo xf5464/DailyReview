@@ -1,0 +1,65 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { BOARD_URL, shanghaiDay, shiftDay, readBoardDocument, readThreadDocument, collect, mergeSnapshot } = require('./nga-daily');
+const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
+
+async function main() {
+  const previous = fs.existsSync(OUTPUT) ? JSON.parse(fs.readFileSync(OUTPUT, 'utf8')) : { days: [] };
+  const now = new Date();
+  let browser;
+  let next;
+  try {
+    // Isolate the browser dependency from the dashboard build and its npm install.
+    const { chromium } = require('../tools/nga-collector/node_modules/playwright');
+    browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    let pages = 0;
+    async function read(url, extractor, selector) {
+      if (pages++) await new Promise(resolve => setTimeout(resolve, 2000));
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      // Allow the site's ordinary guest JavaScript redirect and advertisement
+      // interstitial to finish. No forged cookies, login or challenge bypass.
+      try { await page.waitForSelector(selector, { timeout: 30000 }); }
+      catch {
+        const body = await page.locator('body').innerText();
+        if (/验证码|CAPTCHA|访问过于频繁|禁止.*自动|automated traffic/i.test(body)) {
+          throw new Error('NGA 要求验证或限制自动访问，已停止采集');
+        }
+        throw new Error('NGA 页面未返回统计字段（访客限制或页面变化），保留历史数据');
+      }
+      return page.evaluate(extractor);
+    }
+    const today = shanghaiDay(now);
+    const requested = process.env.NGA_BACKFILL_DAYS;
+    const backfill = requested ? Number(requested) : null;
+    if (requested && (!Number.isInteger(backfill) || backfill < 1 || backfill > 30)) throw new Error('NGA_BACKFILL_DAYS 必须为 1–30');
+    const lastComplete = (previous.days || []).filter(row => row.complete).at(-1)?.date;
+    const from = backfill ? shiftDay(today, -backfill)
+      : lastComplete || shiftDay(today, -1);
+    const result = await collect({
+      now, from,
+      readBoard: number => read(BOARD_URL + '&page=' + number, readBoardDocument, 'tr.topicrow a.topic'),
+      readThread: (tid, number) => read(`https://bbs.nga.cn/read.php?tid=${tid}&page=${number}`, readThreadDocument, '[id^="postdate"]'),
+      onProgress: progress => console.log(JSON.stringify(progress)),
+    });
+    next = mergeSnapshot(previous, result, now);
+    console.log(`NGA 完整采集 ${result.days.length} 天、${result.topicCount} 个活跃主题、${result.requests} 页`);
+  } catch (error) {
+    console.warn(error.message);
+    next = { ...previous, schemaVersion: 1, boardId: '510567', timezone: 'Asia/Shanghai',
+      sourceUrl: BOARD_URL, lastAttemptAt: now.toISOString(), status: 'unavailable',
+      lastError: error.message, days: previous.days || [] };
+    // The collector reports an explicit warning without failing the site deployment.
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+      '\nNGA 本次未更新，保留原快照：' + error.message + '\n');
+  } finally {
+    if (browser) await browser.close();
+  }
+  const temporary = OUTPUT + '.tmp';
+  fs.writeFileSync(temporary, JSON.stringify(next) + '\n');
+  fs.renameSync(temporary, OUTPUT);
+}
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = { main };

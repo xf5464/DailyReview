@@ -17,6 +17,7 @@
   var pePercentileLoads = new Map();
 
   var CHART_IDS = [
+    'ngaDailyTopics', 'ngaDailyReplies',
     'marginTradeInvestors', 'marginAverageGuarantee', 'marginMarketCapRatio', 'marginTotalBalance', 'marginTradeRatio', 'marginDebtInvestors',
     'aSharePe', 'shTurnoverRate', 'szTurnoverRate',
     'usEconomicCalendar', 'treasuryYield', 'treasuryYield30', 'federalFundsRate', 'cpi', 'pce', 'gold', 'silver', 'centralBankGoldPurchases', 'bitcoin',
@@ -27,6 +28,8 @@
   ];
 
   var TITLES = {
+    ngaDailyTopics: 'NGA 每日新帖',
+    ngaDailyReplies: 'NGA 每日回帖',
     marginTradeInvestors: '参与交易的投资者数量',
     marginAverageGuarantee: '融资融券平均维持担保比例',
     marginMarketCapRatio: '两融余额占A股流通市值比重',
@@ -81,6 +84,8 @@
   };
 
   var CATEGORIES = {
+    ngaDailyTopics: '论坛活跃度',
+    ngaDailyReplies: '论坛活跃度',
     shTurnoverRate: '市场交易热度',
     szTurnoverRate: '市场交易热度',
     aSharePe: 'A股估值',
@@ -129,6 +134,8 @@
   };
 
   var DESCRIPTIONS = {
+    ngaDailyTopics: 'NGA 杂谈版（fid=510567）按北京时间统计每日新建主题数。今天为当日累计；缺失日期不补零；仅统计公开可见内容。',
+    ngaDailyReplies: 'NGA 杂谈版（fid=510567）按每条回复的发布时间统计，包含旧帖的新回复，不含主题首帖。今天为累计；仅统计公开可见内容，已删除内容无法追溯。',
     shTurnoverRate: '沪市主板A股与科创板成交额合计除以总市值合计，乘100%；不含B股，不是自由流通换手率。默认近三年中秩百分位，详情可改年数。',
     szTurnoverRate: '深市主板A股与创业板A股成交额合计除以总市值合计，乘100%；不含B股，不是自由流通换手率。默认近三年中秩百分位，详情可改年数。',
     aSharePe: 'A50 按中证A50（非富时A50），全A按中证全指；创业板、科创板为全板平均PE，科创50为指数PE。打开时联网获取来源最新交易日估值，并非逐秒盘中PE；各项分别标明口径、数据日期与缓存状态。',
@@ -280,6 +287,7 @@
     forecastConditions: clone(DEFAULT_FORECAST_CONDITIONS),
     economicCalendarTypes: DEFAULT_ECONOMIC_CALENDAR_TYPES.slice(),
     chartOrder: [
+      'ngaDailyTopics', 'ngaDailyReplies',
       'aSharePe', 'shTurnoverRate', 'szTurnoverRate',
       'usEconomicCalendar', 'treasuryYield30', 'jpyUsd', 'gold', 'aShareTurnover', 'aShareMarginBalance', 'aShareActiveMarketValueThs', 'aShareIndustryConcentration',
       'federalDebt', 'cpi', 'pce', 'bitcoin', 'brentOil', 'wtiOil', 'nasdaq100Pe', 'ndx', 'sp500', 'vix',
@@ -306,11 +314,12 @@
         'unemploymentRate', 'consumerConfidence'
       ],
       group_mt49f5yl_pctlb6: ['gold', 'brentOil', 'wtiOil', 'centralBankGoldPurchases', 'silver', 'copper', 'naturalGas'],
-      group_a_share: ['etfOfficialPremium159941', 'aSharePe', 'shTurnoverRate', 'szTurnoverRate', 'aShareTurnover', 'aShareMarginBalance', 'aShareActiveMarketValueThs', 'aShareIndustryConcentration', 'aShareSentimentThs', 'aShareNewAccountsThs', 'filmCinemaShareholders', 'filmFinancing', 'nationalTeamWideEtf'],
+      group_a_share: ['etfOfficialPremium159941', 'aSharePe', 'shTurnoverRate', 'szTurnoverRate', 'aShareTurnover', 'aShareMarginBalance', 'aShareActiveMarketValueThs', 'aShareIndustryConcentration', 'aShareSentimentThs', 'aShareNewAccountsThs', 'filmCinemaShareholders', 'filmFinancing', 'nationalTeamWideEtf', 'ngaDailyTopics', 'ngaDailyReplies'],
       group_primary: ['usEconomicCalendar', 'treasuryYield30', 'consumerConfidence', 'broadDollar', 'cpi', 'pce', 'unemploymentRate', 'vix', 'brentOil', 'gold', 'sp500', 'federalFundsRate', 'copper', 'centralBankGoldPurchases'],
       group_us_manufacturing: ['ismManufacturingPmi', 'ismSupplierDeliveries', 'ismNewOrders', 'ismBacklogOrders']
     },
     visibleChartIds: [
+      'ngaDailyTopics', 'ngaDailyReplies',
       'marginTradeInvestors', 'marginAverageGuarantee', 'marginMarketCapRatio', 'marginTotalBalance', 'marginTradeRatio', 'marginDebtInvestors',
       'usEconomicCalendar',
       'aSharePe', 'shTurnoverRate', 'szTurnoverRate',
@@ -330,6 +339,8 @@
       { id: 'group_financing', name: '融资' }
     ],
     chartGroups: {
+      ngaDailyTopics: ['group_a_share'],
+      ngaDailyReplies: ['group_a_share'],
       marginTradeInvestors: ['group_financing'],
       marginAverageGuarantee: ['group_financing'],
       marginMarketCapRatio: ['group_financing'],
@@ -1677,6 +1688,7 @@
 
   function rangeSummary(chart) {
     if (!chart) return '等待数据';
+    if (chart.activityNote) return chart.activityNote;
     if (chart.error && !chart.items.length) return chart.error;
     if (!chart.items.length) return '当前时间范围暂无数据';
     var first = chart.items[0];
@@ -2284,6 +2296,7 @@
       tip.style.whiteSpace = chart.id === 'activeFundTopFive' ? 'pre-line' : 'normal';
       tip.textContent = formatDate(item.date, chart.frequency) + ' · ' + formatValue(chart, item.value) + rightAxisTip +
         (chart.pointTooltip ? chart.pointTooltip(item) : '') +
+        (item.partial ? ' · 当日累计' : '') +
         (item.provisional ? ' · 期货涨跌幅推算临时值' : '');
       tip.style.left = Math.min(window.innerWidth - 12, event.clientX + 12) + 'px';
       tip.style.top = Math.max(12, event.clientY - 38) + 'px';
@@ -2387,6 +2400,7 @@
       ? economicCalendarDaysUntil(latest.date)
       : latest ? formatValue(chart, latest.value, false) : '--'));
     if (latest && latest.provisional) latestBlock.append(createElement('span', 'overall-chart-provisional-badge', '临时补点'));
+    if (latest && latest.partial) latestBlock.append(createElement('span', 'overall-chart-provisional-badge', '当日累计'));
     var latestDate = createElement('time', 'overall-chart-latest-date', latest
       ? economicCalendarChart ? formatDate(latest.date, '日度') + ' · ' + latest.label : formatDate(latest.date, chart.frequency)
       : '暂无日期');
@@ -2576,6 +2590,7 @@
   }
 
   function overviewPercentileLabel(chart) {
+    if (chart && chart.disablePercentile) return '';
     if (chart && ['valuationTable', 'stockTable', 'economicCalendar'].includes(chart.chartType)) return '';
     var items = chart && chart.items || [];
     var latest = items.at(-1);
@@ -2599,6 +2614,8 @@
       var valueCell = createElement('td', chart && chart.error && !latest ? 'overall-table-error' : '', economicCalendarChart
         ? calendarItems.length + '项'
         : latest ? formatValue(chart, latest.value) : '--');
+      if (chart && chart.activityNote) valueCell.title = chart.activityNote;
+      if (latest && latest.partial) valueCell.append(createElement('small', 'overall-table-percentile', ' 当日累计'));
       var percentileLabel = createPercentileLabel(overviewPercentileLabel(sourceChart));
       percentileLabel.title = '百分位顺序：过去一年 | 过去三年。以最新数据日期为截止日，不受顶部时间选择影响；* 表示历史不足对应年限，按实际覆盖计算。';
       if (id !== 'etfPremium159941') valueCell.append(document.createTextNode(' '), percentileLabel);
