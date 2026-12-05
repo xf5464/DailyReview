@@ -12,6 +12,7 @@ on:
       - scripts/data/nga-backfill-state.json
       - tools/nga-collector/**
       - .github/workflows/refresh-nga-daily.yml
+  # Cloudflare also dispatches these schedules; GitHub cron is a fallback.
   schedule:
     - cron: '27 1,7,13,19 * * *'
     - cron: '17,47 * * * *'

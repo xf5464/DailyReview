@@ -5,6 +5,7 @@ import urllib.request
 import uuid
 
 cron = "17 1,4,7,10,13,16,19,22 * * *"
+crons = [cron, "27 1,7,13,19 * * *", "17,47 * * * *"]
 account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
 token = os.environ["CLOUDFLARE_API_TOKEN"]
 base = f"https://api.cloudflare.com/client/v4/accounts/{account}/workers/scripts/dailyreview-cron"
@@ -46,8 +47,8 @@ for name, filename, content_type, content in [
                  f"Content-Type: {content_type}\r\n\r\n{content}\r\n")
 body = ("".join(parts) + f"--{boundary}--\r\n").encode()
 api(base, "PUT", body, f"multipart/form-data; boundary={boundary}")
-api(base + "/schedules", "PUT", json.dumps([{"cron": cron}]).encode())
+api(base + "/schedules", "PUT", json.dumps([{"cron": value} for value in crons]).encode())
 actual = api(base + "/schedules")
-if cron not in json.dumps(actual):
+if any(value not in json.dumps(actual) for value in crons):
     raise RuntimeError("Cloudflare schedule verification failed")
-print("Verified existing dailyreview-cron schedule:", cron)
+print("Verified existing dailyreview-cron schedules:", crons)

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - cloudflare/dailyreview-cron-hot-news.js
+      - scripts/configure-cloudflare-cron.py
       - .github/workflows/deploy-cron.yml
   workflow_dispatch:
 
