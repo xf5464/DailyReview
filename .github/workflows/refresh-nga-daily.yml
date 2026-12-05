@@ -7,6 +7,7 @@ on:
       - scripts/nga-daily.js
       - scripts/refresh-nga-daily.js
       - scripts/nga-backfill.js
+      - scripts/publish-nga-snapshot.sh
       - scripts/backfill-nga-daily.js
       - tools/nga-collector/**
       - .github/workflows/refresh-nga-daily.yml
@@ -53,6 +54,10 @@ jobs:
         env:
           NGA_REFRESH_IF_STALE: ${{ inputs.backfill_resume }}
         run: node scripts/refresh-nga-daily.js
+      - name: Publish current counters before historical backfill
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish-nga-snapshot.sh
       - name: Backfill one checkpointed batch
         id: backfill
         env:
@@ -62,23 +67,7 @@ jobs:
       - name: Save snapshot and publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          publish=false
-          if ! git diff --quiet -- scripts/data/nga-daily.json; then publish=true; fi
-          git add scripts/data/nga-daily.json scripts/data/nga-backfill-state.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'chore: refresh NGA daily activity'
-            for attempt in 1 2 3; do
-              git pull --rebase origin main
-              if git push origin HEAD:main; then break; fi
-              if [ "$attempt" = 3 ]; then exit 1; fi
-            done
-            if [ "$publish" = true ]; then
-              gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
-            fi
-          fi
+        run: bash scripts/publish-nga-snapshot.sh
       - name: Continue unfinished historical backfill
         if: steps.backfill.outputs.continue_backfill == 'true'
         env:
