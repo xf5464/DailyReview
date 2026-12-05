@@ -19,6 +19,15 @@ async function main() {
     async function read(url, extractor, selector) {
       if (pages++) await new Promise(resolve => setTimeout(resolve, 2000));
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      // NGA can present its ordinary guest navigation on every page. Follow
+      // that visible link immediately instead of paying a 30-second timeout
+      // before each navigation. A page gets at most one such click.
+      let guestClicked = false;
+      const initialGuestLink = page.getByRole('link', { name: '如不能自动跳转 可点此链接', exact: true });
+      if (await initialGuestLink.count()) {
+        guestClicked = true;
+        await initialGuestLink.click();
+      }
       // Allow the site's ordinary guest JavaScript redirect and advertisement
       // interstitial to finish. No forged cookies, login or challenge bypass.
       try { await page.waitForSelector(selector, { timeout: 30000 }); }
@@ -30,7 +39,7 @@ async function main() {
         // The guest page exposes this ordinary navigation link when its own
         // automatic redirect does not advance. Click it at most once.
         const guestLink = page.getByRole('link', { name: '如不能自动跳转 可点此链接', exact: true });
-        if (await guestLink.count()) {
+        if (!guestClicked && await guestLink.count()) {
           await guestLink.click();
           try { await page.waitForSelector(selector, { timeout: 30000 }); }
           catch { throw new Error('NGA 访客跳转后仍不可读：' + (await page.title()) + '；' +
