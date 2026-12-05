@@ -34,11 +34,12 @@ function readBoardDocument() {
       latest: row.querySelector('.replydate')?.getAttribute('title'),
     };
   }).filter(Boolean);
-  const pages = [...document.querySelectorAll('a[href]')].map(a => {
+  const pages = [...document.querySelectorAll('#m_pbtntop a[href], #m_pbtnbtm a[href]')].map(a => {
     const url = new URL(a.href, location.href);
     return url.pathname === '/thread.php' && url.searchParams.get('fid') === '510567'
       ? Number(url.searchParams.get('page')) || 1 : 1;
   });
+  if (rows.length && !pages.length) throw new Error('NGA 版块分页导航缺失');
   return { rows, maxPage: Math.max(1, ...pages) };
 }
 function readThreadDocument() {
@@ -50,7 +51,7 @@ function readThreadDocument() {
       const pid = anchor?.id.match(/^pid(\d+)Anchor$/)?.[1];
       return { pid, time: el.textContent.trim() };
     });
-  const pages = [...document.querySelectorAll('a[href]')].map(a => {
+  const pages = [...document.querySelectorAll('#m_pbtntop a[href], #m_pbtnbtm a[href]')].map(a => {
     const url = new URL(a.href, location.href);
     return url.pathname === '/read.php' && url.searchParams.get('tid') === tid
       ? Number(url.searchParams.get('page')) || 1 : 1;
@@ -69,10 +70,14 @@ async function collect({ readBoard, readThread, from, now = new Date(), maxPages
     return fn(...args);
   }
   const topics = new Map();
+  const boardPages = new Set();
   let boundary = false;
   for (let page = 1; !boundary; page++) {
     const result = await request(readBoard, page);
     if (!result.rows?.length) throw new Error('NGA 版块为空或访问受限');
+    const signature = result.rows.map(row => row.tid).join(',');
+    if (boardPages.has(signature)) throw new Error('NGA 版块返回重复页面，未发布不完整统计');
+    boardPages.add(signature);
     let allOlder = true;
     for (const row of result.rows) {
       if (!/^\d+$/.test(row.tid || '')) throw new Error('NGA 主题编号缺失');

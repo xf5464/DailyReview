@@ -44,6 +44,7 @@ test('incomplete board, missing reply IDs and page budgets reject the whole coll
   await assert.rejects(collect({ ...options, readBoard: async () => ({ rows: [] }) }), /访问受限/);
   await assert.rejects(collect(options), /编号缺失/);
   await assert.rejects(collect({ ...options, maxPages: 1 }), /页数上限/);
+  await assert.rejects(collect({ ...options, readBoard: async () => ({ maxPage: 6, rows: [oldTopic] }) }), /重复页面/);
 });
 
 test('merge revises recent dates without losing older history; missing days stay missing', () => {
