@@ -29,7 +29,7 @@
 
   var TITLES = {
     ngaDailyTopics: 'NGA 每日新帖',
-    ngaDailyReplies: 'NGA 当日新帖回帖数',
+    ngaDailyReplies: 'NGA 新帖累计回复',
     marginTradeInvestors: '参与交易的投资者数量',
     marginAverageGuarantee: '融资融券平均维持担保比例',
     marginMarketCapRatio: '两融余额占A股流通市值比重',
@@ -135,7 +135,7 @@
 
   var DESCRIPTIONS = {
     ngaDailyTopics: 'NGA 杂谈版（fid=510567）按北京时间统计每日新建主题数。今天为当日累计；缺失日期不补零；仅统计公开可见内容。',
-    ngaDailyReplies: 'NGA 杂谈版（fid=510567）只统计当天新帖内当天发布的回帖，不含主题首帖。今天为累计；仅统计公开可见内容，已删除内容无法追溯。',
+    ngaDailyReplies: 'NGA 杂谈版（fid=510567）按发帖日分组，汇总这些新帖在采集时的累计回复数，含后续日期回复、不含首帖。历史值会更新；仅统计公开可见内容。',
     shTurnoverRate: '沪市主板A股与科创板成交额合计除以总市值合计，乘100%；不含B股，不是自由流通换手率。默认近三年中秩百分位，详情可改年数。',
     szTurnoverRate: '深市主板A股与创业板A股成交额合计除以总市值合计，乘100%；不含B股，不是自由流通换手率。默认近三年中秩百分位，详情可改年数。',
     aSharePe: 'A50 按中证A50（非富时A50），全A按中证全指；创业板、科创板为全板平均PE，科创50为指数PE。打开时联网获取来源最新交易日估值，并非逐秒盘中PE；各项分别标明口径、数据日期与缓存状态。',

@@ -20,40 +20,32 @@ test('NGA days and timestamps use Shanghai midnight', () => {
   assert.throws(() => timestamp('刚才'), /时间格式/);
 });
 
-test('counts only same-day replies to same-day topics and never opens old topics', async () => {
-  const calls = [];
+test('sums current cumulative counters by thread creation date, including later replies', async () => {
   const result = await collect({ from: '2026-12-03', now,
-    readBoard: async page => ({ maxPage: 2, rows: page === 1 ? [oldTopic,
-      { tid: '200', created: '26-12-04 16:00', latest: '26-12-05 00:00' },
-      { tid: '201', created: '26-12-05 08:00', latest: '26-12-05 08:00', replyCount: 0 },
-      { tid: '202', created: '26-12-05 09:00', latest: '26-12-05 10:30' }]
-      : [{ tid: '300', created: '26-12-01 09:00', latest: '26-12-02 12:00' }] }),
-    readThread: async (tid, page) => {
-      calls.push([tid, page]);
-      if (tid === '200') return { maxPage: 1, posts: [{ pid: '0', time: '2026-12-04 16:00' },
-        { pid: '30', time: '2026-12-04 23:59' }, { pid: '30', time: '2026-12-04 23:59' },
-        { pid: '31', time: '2026-12-05 00:00' }] };
-      assert.equal(tid, '202');
-      return { maxPage: 1, posts: [{ pid: '32', time: '2026-12-05 09:59' }, { pid: '33', time: '2026-12-05 10:30' }] };
-    },
+    readBoard: async page => ({ maxPage: 3, rows: page === 1 ? [
+      { tid: '201', created: '26-12-05 08:00', replyCount: 0 },
+      { tid: '200', created: '26-12-04 16:00', replyCount: 135 }]
+      : page === 2 ? [{ tid: '200', created: '26-12-04 16:00', replyCount: 136 },
+        { tid: '202', created: '26-12-03 09:00', replyCount: 4 }]
+      : [{ tid: '100', created: '26-12-02 09:00', replyCount: 9999 }] }),
+    readThread: async () => assert.fail('thread bodies must never be read'),
   });
-  assert.deepEqual(result.days, [
-    { date: '2026-12-03', topics: 0, replies: 0, complete: true },
-    { date: '2026-12-04', topics: 1, replies: 1, complete: true },
-    { date: '2026-12-05', topics: 2, replies: 1, complete: false },
+  assert.deepEqual(result.days.map(({collectedAt, ...row}) => row), [
+    { date: '2026-12-03', topics: 1, replies: 4, complete: true },
+    { date: '2026-12-04', topics: 1, replies: 136, complete: true },
+    { date: '2026-12-05', topics: 1, replies: 0, complete: false },
   ]);
-  assert.deepEqual(calls, [['200', 'e'], ['202', 'e']]);
+  assert.equal(result.requests, 3);
 });
 
-test('incomplete board, missing reply IDs and page budgets reject the whole collection', async () => {
+test('invalid counters, repeated pages and budgets never publish a partial live scan', async () => {
   const options = { from: '2026-12-04', now,
-    readBoard: async () => ({ maxPage: 1, rows: [{ ...oldTopic, created: '26-12-05 08:00' }] }),
-    readThread: async () => ({ maxPage: 1, posts: [{ time: '2026-12-05 09:00' }] }),
+    readBoard: async () => ({ maxPage: 6, rows: [{ tid: '1', created: '26-12-05 08:00', replyCount: 5 }] }),
   };
   await assert.rejects(collect({ ...options, readBoard: async () => ({ rows: [] }) }), /访问受限/);
-  await assert.rejects(collect(options), /编号缺失/);
+  await assert.rejects(collect({ ...options, readBoard: async () => ({maxPage:1,rows:[{...oldTopic, replyCount:null}]}) }), /字段缺失/);
   await assert.rejects(collect({ ...options, maxPages: 1 }), /页数上限/);
-  await assert.rejects(collect({ ...options, readBoard: async () => ({ maxPage: 6, rows: [oldTopic] }) }), /重复页面/);
+  await assert.rejects(collect(options), /重复页面/);
 });
 
 test('merge revises recent dates without losing older history; missing days stay missing', () => {
@@ -63,7 +55,7 @@ test('merge revises recent dates without losing older history; missing days stay
   assert.equal(next.days.length, 2);
   assert.equal(next.days[1].replies, 8);
   assert.equal(previous.days[1].replies, 3);
-  assert.equal(toCharts(previous)[1].items.length, 0, 'even an unmigrated snapshot hides whole-board replies');
+  assert.equal(toCharts(previous)[1].items.length, 0, 'even an unmigrated snapshot hides old posting-date replies');
   assert.equal(next.days[0].replies, undefined);
   assert.deepEqual(toCharts(next)[1].items.map(row => row.date), ['2026-12-04']);
   assert.deepEqual(toCharts(next)[0].items.map(row => row.date), ['2026-12-01', '2026-12-04']);

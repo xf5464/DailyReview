@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { BOARD_URL, NGA_SCHEMA, normalizeSnapshot, shanghaiDay, collectionStart, readBoardDocument, readThreadDocument, collect, mergeSnapshot } = require('./nga-daily');
+const { BOARD_URL, NGA_SCHEMA, normalizeSnapshot, shanghaiDay, collectionStart, readBoardDocument, collect, mergeSnapshot } = require('./nga-daily');
 const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
 
 function createNgaReader(page, delayMs = 2000) {
@@ -67,13 +67,10 @@ async function main() {
     const opened = await openNgaBrowser();
     browser = opened.browser;
     const read = opened.read;
-    const requested = process.env.NGA_BACKFILL_DAYS;
-    const backfill = requested ? Number(requested) : null;
-    const from = collectionStart(previous, now, backfill);
+    const from = collectionStart(previous, now);
     const result = await collect({
       now, from,
-      readBoard: number => read(BOARD_URL + '&page=' + number, readBoardDocument, 'tr.topicrow a.topic'),
-      readThread: (tid, number) => read(`https://bbs.nga.cn/read.php?tid=${tid}&page=${number}`, readThreadDocument, '[id^="postdate"]'),
+      readBoard: number => read(BOARD_URL + '&order_by=postdatedesc&page=' + number, readBoardDocument, 'tr.topicrow a.topic'),
       onProgress: progress => {
         console.log(JSON.stringify(progress));
         if (progress.stage === 'page' && (progress.requests === 1 || progress.requests % 100 === 0)) {
