@@ -1,1 +1,1 @@
-{"schemaVersion":1,"boardId":"510567","timezone":"Asia/Shanghai","sourceUrl":"https://bbs.nga.cn/thread.php?fid=510567","status":"unavailable","updatedAt":null,"days":[],"lastAttemptAt":"2026-12-05T01:12:48.500Z","lastError":"NGA 页面未返回统计字段（访客限制或页面变化），保留历史数据"}
+{"schemaVersion":1,"boardId":"510567","sourceUrl":"https://bbs.nga.cn/thread.php?fid=510567","timezone":"Asia/Shanghai","updatedAt":"2026-12-05T01:47:02.915Z","lastAttemptAt":"2026-12-05T01:47:02.915Z","status":"ok","lastError":null,"days":[{"date":"2026-12-05","topics":6,"replies":153,"complete":false}]}
