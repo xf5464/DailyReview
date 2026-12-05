@@ -13,6 +13,15 @@ function shanghaiDay(now = new Date()) {
 function shiftDay(date, days) {
   return new Date(Date.parse(date + 'T00:00:00Z') + days * DAY).toISOString().slice(0, 10);
 }
+function collectionStart(previous, now, backfillDays) {
+  const today = shanghaiDay(now);
+  if (backfillDays !== null && backfillDays !== undefined) {
+    if (!Number.isInteger(backfillDays) || backfillDays < 1 || backfillDays > 30) throw new Error('NGA_BACKFILL_DAYS 必须为 1–30');
+    return shiftDay(today, -backfillDays);
+  }
+  const days = (previous?.days || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+  return days.filter(row => row.complete).at(-1)?.date || days[0]?.date || today;
+}
 function timestamp(text) {
   const match = String(text || '').trim().match(/^(?:(20\d{2})|(\d{2}))-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?$/);
   if (!match) throw new Error('NGA 时间格式变化：' + String(text).slice(0, 60));
@@ -67,7 +76,9 @@ async function collect({ readBoard, readThread, from, now = new Date(), maxPages
   let requests = 0;
   async function request(fn, ...args) {
     if (++requests > maxPages) throw new Error('NGA 达到单次页数上限，未发布不完整统计');
-    return fn(...args);
+    const result = await fn(...args);
+    onProgress({ stage: 'page', type: fn === readBoard ? 'board' : 'thread', requests });
+    return result;
   }
   const topics = new Map();
   const boardPages = new Set();
@@ -165,4 +176,4 @@ function toCharts(snapshot = {}) {
     };
   });
 }
-module.exports = { BOARD_URL, METRICS, shanghaiDay, shiftDay, timestamp, readBoardDocument, readThreadDocument, collect, mergeSnapshot, toCharts };
+module.exports = { BOARD_URL, METRICS, shanghaiDay, shiftDay, collectionStart, timestamp, readBoardDocument, readThreadDocument, collect, mergeSnapshot, toCharts };

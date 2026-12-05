@@ -1,9 +1,17 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { shanghaiDay, timestamp, collect, mergeSnapshot, toCharts } = require('../scripts/nga-daily');
+const { shanghaiDay, collectionStart, timestamp, collect, mergeSnapshot, toCharts } = require('../scripts/nga-daily');
 const now = new Date('2026-12-05T02:00:00Z');
 const oldTopic = { tid: '100', created: '26-07-31 16:10', latest: '26-12-05 09:55' };
+
+test('bootstrap starts today and incomplete days are revisited after midnight', () => {
+  assert.equal(collectionStart({}, now), '2026-12-05');
+  assert.equal(collectionStart({ days: [{ date: '2026-12-04', complete: false }] }, now), '2026-12-04');
+  assert.equal(collectionStart({ days: [{ date: '2026-12-03', complete: true }, { date: '2026-12-04', complete: false }] }, now), '2026-12-03');
+  assert.equal(collectionStart({}, now, 7), '2026-11-28');
+  assert.throws(() => collectionStart({}, now, 0), /1–30/);
+});
 
 test('NGA days and timestamps use Shanghai midnight', () => {
   assert.equal(shanghaiDay('2026-12-04T16:00:00Z'), '2026-12-05');

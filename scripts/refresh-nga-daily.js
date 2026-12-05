@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { BOARD_URL, shanghaiDay, shiftDay, readBoardDocument, readThreadDocument, collect, mergeSnapshot } = require('./nga-daily');
+const { BOARD_URL, collectionStart, readBoardDocument, readThreadDocument, collect, mergeSnapshot } = require('./nga-daily');
 const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
 
 async function main() {
@@ -42,23 +42,25 @@ async function main() {
       }
       return page.evaluate(extractor);
     }
-    const today = shanghaiDay(now);
     const requested = process.env.NGA_BACKFILL_DAYS;
     const backfill = requested ? Number(requested) : null;
-    if (requested && (!Number.isInteger(backfill) || backfill < 1 || backfill > 30)) throw new Error('NGA_BACKFILL_DAYS 必须为 1–30');
-    const lastComplete = (previous.days || []).filter(row => row.complete).at(-1)?.date;
-    const from = backfill ? shiftDay(today, -backfill)
-      : lastComplete || shiftDay(today, -1);
+    const from = collectionStart(previous, now, backfill);
     const result = await collect({
       now, from,
       readBoard: number => read(BOARD_URL + '&page=' + number, readBoardDocument, 'tr.topicrow a.topic'),
       readThread: (tid, number) => read(`https://bbs.nga.cn/read.php?tid=${tid}&page=${number}`, readThreadDocument, '[id^="postdate"]'),
-      onProgress: progress => console.log(JSON.stringify(progress)),
+      onProgress: progress => {
+        console.log(JSON.stringify(progress));
+        if (progress.stage === 'page' && (progress.requests === 1 || progress.requests % 100 === 0)) {
+          console.log('::notice title=NGA采集进度::' + JSON.stringify(progress));
+        }
+      },
     });
     next = mergeSnapshot(previous, result, now);
     console.log(`NGA 完整采集 ${result.days.length} 天、${result.topicCount} 个活跃主题、${result.requests} 页`);
   } catch (error) {
     console.warn(error.message);
+    console.log('::warning title=NGA未更新::' + error.message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A'));
     next = { ...previous, schemaVersion: 1, boardId: '510567', timezone: 'Asia/Shanghai',
       sourceUrl: BOARD_URL, lastAttemptAt: now.toISOString(), status: 'unavailable',
       lastError: error.message, days: previous.days || [] };
