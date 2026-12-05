@@ -34,7 +34,7 @@ permissions:
 
 concurrency:
   group: refresh-nga-daily
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   collect:
