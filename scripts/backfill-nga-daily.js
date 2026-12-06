@@ -21,16 +21,36 @@ function configurePlan(plan, requested, now = new Date()) {
 function retryableRateLimit(message) {
   return !/验证码|CAPTCHA|禁止.*自动|automated traffic/i.test(message || '') && /刷新过快|ERROR:?\s*2048|\b429\b|rate.?limit/i.test(message || '');
 }
-function deferRateLimit(plan, error, now = new Date()) {
+function retryableNetworkError(message) {
+  const text = String(message || '');
+  if (/验证码|CAPTCHA|禁止.*自动|automated traffic|必须登录|NGA_COOKIE|\b(?:401|403)\b/i.test(text)) return false;
+  return /page\.goto:.*Timeout|navigation.*timed? ?out|net::ERR_(?:TIMED_OUT|CONNECTION_TIMED_OUT|CONNECTION_RESET|CONNECTION_CLOSED|NAME_NOT_RESOLVED|INTERNET_DISCONNECTED)|\b(?:ETIMEDOUT|ECONNRESET|EAI_AGAIN)\b|NGA_HTTP_50[0234]/i.test(text);
+}
+function deferCollectionError(plan, error, now = new Date()) {
   plan.lastError = error.message;
-  if (!retryableRateLimit(error.message)) { plan.status = 'paused'; plan.retryAfter = null; return; }
-  plan.rateLimitStreak = (plan.rateLimitStreak || 0) + 1;
-  const minutes = Math.min(360, 30 * 2 ** Math.min(4, plan.rateLimitStreak - 1));
+  let minutes;
+  if (retryableRateLimit(error.message)) {
+    plan.rateLimitStreak = (plan.rateLimitStreak || 0) + 1;
+    plan.networkErrorStreak = 0;
+    minutes = Math.min(360, 30 * 2 ** Math.min(4, plan.rateLimitStreak - 1));
+    plan.retryReason = 'rate_limit';
+  } else if (retryableNetworkError(error.message)) {
+    plan.networkErrorStreak = (plan.networkErrorStreak || 0) + 1;
+    minutes = Math.min(60, 5 * 2 ** Math.min(4, plan.networkErrorStreak - 1));
+    plan.retryReason = 'network';
+  } else {
+    plan.status = 'paused'; plan.retryAfter = null; plan.retryReason = null; return;
+  }
   plan.status = 'cooldown';
   plan.retryAfter = new Date(new Date(now).getTime() + minutes * 60000).toISOString();
 }
 function shouldRun(plan, now = new Date(), resumeOnly = false) {
-  if (plan.status === 'paused') return false;
+  if (plan.status === 'paused') {
+    // Old checkpoints paused forever on navigation timeouts. Recover only
+    // recognized transient errors after at least five minutes.
+    const stoppedAt = Date.parse(plan.lastAttemptAt);
+    if (!retryableNetworkError(plan.lastError) || !Number.isFinite(stoppedAt) || new Date(now).getTime() < stoppedAt + 5 * 60000) return false;
+  }
   if (plan.retryAfter && Date.parse(plan.retryAfter) > new Date(now).getTime()) return false;
   if (plan.status === 'cooldown' && (!plan.retryAfter || Date.parse(plan.retryAfter) > new Date(now).getTime())) return false;
   if (resumeOnly && (!plan.cursor || plan.cursor.done)) return false;
@@ -67,9 +87,11 @@ async function main() {
       plan.status = result.done ? 'done' : 'pending';
       plan.lastError = null;
       plan.rateLimitStreak = 0;
+      plan.networkErrorStreak = 0;
+      plan.retryReason = null;
       console.log('新帖累计回复回填：' + JSON.stringify({ status: plan.status, pages: result.requests, nextPage: plan.cursor.boardPage, completedDates: result.days.filter(row => row.complete).length }));
     } catch (error) {
-      deferRateLimit(plan, error, new Date());
+      deferCollectionError(plan, error, new Date());
       console.warn('回填已暂停，保留检查点：' + error.message);
       if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\nNGA历史回填暂停，已保留进度：' + error.message + '\n');
     } finally { if (browser) await browser.close(); }
@@ -92,4 +114,4 @@ if (require.main === module) {
     console.log(run ? '继续采集' : '冷却、暂停或本轮已完成；本次不访问NGA');
   } else main().catch(error => { console.error(error); process.exitCode = 1; });
 }
-module.exports = { configurePlan, retryableRateLimit, deferRateLimit, shouldRun, recoverCompletedDays };
+module.exports = { configurePlan, retryableRateLimit, retryableNetworkError, deferCollectionError, deferRateLimit: deferCollectionError, shouldRun, recoverCompletedDays };

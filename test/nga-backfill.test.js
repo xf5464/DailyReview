@@ -127,3 +127,24 @@ test('compacted history checkpoints keep boundary deduplication without zeroing 
  assert.deepEqual(state.topics,[]);
  assert.deepEqual(require('../scripts/nga-backfill').completedWindowDays(state,now),[]);
 });
+
+test('transient network failures back off from five minutes and preserve the failed-page cursor',()=>{
+ const {deferCollectionError,retryableNetworkError,shouldRun}=require('../scripts/backfill-nga-daily');
+ const plan={schemaVersion:NGA_SCHEMA,cursor:{boardPage:1040,topics:[{tid:'1'}]}};
+ const error=Error('page.goto: Timeout 45000ms exceeded.');
+ deferCollectionError(plan,error,now);
+ assert.equal(plan.status,'cooldown');assert.equal(plan.retryReason,'network');
+ assert.equal(plan.retryAfter,'2026-12-05T02:05:00.000Z');
+ assert.equal(shouldRun(plan,new Date('2026-12-05T02:04:59Z')),false);
+ assert.equal(shouldRun(plan,new Date('2026-12-05T02:05:00Z')),true);
+ deferCollectionError(plan,error,now);assert.equal(plan.retryAfter,'2026-12-05T02:10:00.000Z');
+ for(let n=0;n<10;n++)deferCollectionError(plan,error,now);
+ assert.equal(plan.retryAfter,'2026-12-05T03:00:00.000Z');assert.equal(plan.cursor.boardPage,1040);
+ for(const message of ['net::ERR_CONNECTION_RESET','net::ERR_NAME_NOT_RESOLVED','NGA_HTTP_503'])assert.equal(retryableNetworkError(message),true);
+ for(const message of ['CAPTCHA page.goto: Timeout','NGA_HTTP_403','字段缺失','NGA_COOKIE 格式无效'])assert.equal(retryableNetworkError(message),false);
+ deferCollectionError(plan,Error('验证码 page.goto: Timeout'),now);assert.equal(plan.status,'paused');
+ const old={status:'paused',lastError:error.message,lastAttemptAt:now.toISOString(),cursor:{boardPage:1040}};
+ assert.equal(shouldRun(old,new Date('2026-12-05T02:04:00Z')),false);
+ assert.equal(shouldRun(old,new Date('2026-12-05T02:06:00Z')),true);
+ assert.equal(shouldRun({...old,lastError:'缺少登录权限'},new Date('2026-12-05T03:00:00Z')),false);
+});

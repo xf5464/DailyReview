@@ -8,7 +8,8 @@ function createNgaReader(page, delayMs = 10000) {
   let pages = 0;
   async function read(url, extractor, selector) {
     if (pages++) await new Promise(resolve => setTimeout(resolve, delayMs));
-    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    if ([500, 502, 503, 504].includes(response?.status())) throw new Error('NGA_HTTP_' + response.status());
     // NGA can present its ordinary guest navigation on every page. Follow
     // that visible link immediately instead of paying a 30-second timeout
     // before each navigation. A page gets at most one such click.
@@ -85,11 +86,11 @@ async function main() {
     console.log(`NGA 完整采集 ${result.days.length} 天、${result.topicCount} 个活跃主题、${result.requests} 页`);
   } catch (error) {
     console.warn(error.message);
-    const { retryableRateLimit, deferRateLimit } = require('./backfill-nga-daily');
+    const { retryableRateLimit, retryableNetworkError, deferCollectionError } = require('./backfill-nga-daily');
     const checkpoint = path.join(__dirname, 'data/nga-backfill-state.json');
-    if (fs.existsSync(checkpoint) && (retryableRateLimit(error.message) || /验证码|CAPTCHA|禁止.*自动|automated traffic/i.test(error.message))) {
+    if (fs.existsSync(checkpoint) && (retryableRateLimit(error.message) || retryableNetworkError(error.message) || /验证码|CAPTCHA|禁止.*自动|automated traffic/i.test(error.message))) {
       const plan = JSON.parse(fs.readFileSync(checkpoint, 'utf8'));
-      deferRateLimit(plan, error, new Date());
+      deferCollectionError(plan, error, new Date());
       fs.writeFileSync(checkpoint + '.tmp', JSON.stringify(plan) + '\n');
       fs.renameSync(checkpoint + '.tmp', checkpoint);
     }
