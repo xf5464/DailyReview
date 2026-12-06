@@ -1,0 +1,47 @@
+name: Verify NGA Login Cookie
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/verify-nga-cookie.yml
+      - scripts/verify-nga-cookie.js
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: refresh-nga-daily
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check secret availability
+        env:
+          NGA_COOKIE: ${{ secrets.NGA_COOKIE }}
+        run: node -e "if (!process.env.NGA_COOKIE?.trim()) { console.error('NGA_COOKIE is missing'); process.exit(1); } console.log('NGA_COOKIE is configured');"
+      - name: Test verification and checkpoint handling
+        run: node --test test/nga-cookie.test.js test/nga-cookie-verification.test.js
+      - name: Install isolated collector
+        run: npm ci --prefix tools/nga-collector --ignore-scripts
+      - name: Install Chromium
+        run: tools/nga-collector/node_modules/.bin/playwright install --with-deps --only-shell chromium
+      - name: Verify blocked page using supplied login
+        env:
+          NGA_COOKIE: ${{ secrets.NGA_COOKIE }}
+        run: node scripts/verify-nga-cookie.js
+      - name: Save verified checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish-nga-snapshot.sh
+      - name: Resume verified backfill
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh-nga-daily.yml --repo "$GITHUB_REPOSITORY" --ref main -f backfill_resume=true
