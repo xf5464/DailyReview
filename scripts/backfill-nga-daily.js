@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { BOARD_URL, NGA_SCHEMA, normalizeSnapshot, shanghaiDay, shiftDay, readBoardDocument } = require('./nga-daily');
-const { newWindowState, collectWindowBatch, completedWindowDays, mergeBackfilledDay } = require('./nga-backfill');
+const { newWindowState, collectWindowBatch, completedWindowDays, compactCheckpoint, mergeBackfilledDay } = require('./nga-backfill');
 const { openNgaBrowser } = require('./refresh-nga-daily');
 const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
 const CHECKPOINT = path.join(__dirname, 'data/nga-backfill-state.json');
@@ -76,6 +76,7 @@ async function main() {
   }
   // Even when a later page failed, validated complete dates are publishable.
   snapshot = recoverCompletedDays(snapshot, plan, now);
+  compactCheckpoint(plan.cursor);
   plan.lastAttemptAt = new Date().toISOString();
   const completedDays = snapshot.days.filter(row => row.complete && Number.isSafeInteger(row.replies) && row.date >= plan.targetDate).length;
   snapshot.backfill = { status: plan.status, targetDate: plan.targetDate, nextDate: plan.cursor.oldest, completedDays, lastError: plan.lastError || null, retryAfter: plan.retryAfter || null };

@@ -5,10 +5,10 @@ const { shanghaiDay, collectionStart, timestamp, collect, mergeSnapshot, toChart
 const now = new Date('2026-12-05T02:00:00Z');
 const oldTopic = { tid: '100', created: '26-07-31 16:10', latest: '26-12-05 09:55' };
 
-test('live refresh stays on today while checkpointed backfill completes closed days', () => {
-  assert.equal(collectionStart({}, now), '2026-12-05');
-  assert.equal(collectionStart({ days: [{ date: '2026-12-04', complete: false }] }, now), '2026-12-05');
-  assert.equal(collectionStart({ days: [{ date: '2026-12-03', complete: true }, { date: '2026-12-04', complete: false }] }, now), '2026-12-05');
+test('live refresh closes yesterday while long historical backfill remains independent', () => {
+  assert.equal(collectionStart({}, now), '2026-12-04');
+  assert.equal(collectionStart({ days: [{ date: '2026-12-04', complete: false }] }, now), '2026-12-04');
+  assert.equal(collectionStart({ days: [{ date: '2026-12-03', complete: true }, { date: '2026-12-04', complete: false }] }, now), '2026-12-04');
   assert.equal(collectionStart({}, now, 7), '2026-11-28');
   assert.throws(() => collectionStart({}, now, 0), /1–30/);
 });

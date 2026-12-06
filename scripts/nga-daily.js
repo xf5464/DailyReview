@@ -20,9 +20,9 @@ function collectionStart(previous, now, backfillDays) {
     if (!Number.isInteger(backfillDays) || backfillDays < 1 || backfillDays > 30) throw new Error('NGA_BACKFILL_DAYS 必须为 1–30');
     return shiftDay(today, -backfillDays);
   }
-  // Closed dates are completed by the checkpointed backfill job. Keep the
-  // live counter small even after a long outage or while older days are filling.
-  return today;
+  // Close yesterday independently of the long historical cursor, then refresh
+  // today. This prevents missing recent days during multi-day backfills.
+  return shiftDay(today, -1);
 }
 function timestamp(text) {
   const match = String(text || '').trim().match(/^(?:(20\d{2})|(\d{2}))-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?$/);

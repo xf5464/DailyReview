@@ -106,3 +106,24 @@ test('a late-page failure still publishes already completed dates from the saved
   assert.equal(next.updatedAt,now.toISOString());
   assert.equal(state.boardPage,3);
 });
+
+test('compacted history checkpoints keep boundary deduplication without zeroing published days', async()=>{
+ const {compactCheckpoint}=require('../scripts/nga-backfill');
+ const state=newWindowState('2026-12-01',now);
+ const pages=[[row(1,'05',1),row(2,'04',20)],[row(3,'03',30),row(4,'02',40)],
+   [row(4,'02',41),row(5,'02',50)],[row(6,'01',60)],[row(7,'01',70),{tid:'8',created:'26-11-30 12:00',replyCount:100}]];
+ const readBoard=async n=>({rows:pages[n-1],maxPage:5});
+ let snapshot={schemaVersion:NGA_SCHEMA,days:[]};
+ const {recoverCompletedDays}=require('../scripts/backfill-nga-daily');
+ for(let n=0;n<5;n++){
+  await collectWindowBatch({state,readBoard,now,maxPages:1});
+  snapshot=recoverCompletedDays(snapshot,{cursor:state},now);
+  compactCheckpoint(state);
+  assert.ok(state.signatures.every(value=>/^[a-f0-9]{64}$/.test(value)));
+  assert.ok(state.topics.every(x=>x.date<=state.publishThrough));
+ }
+ assert.deepEqual(snapshot.days.map(x=>[x.date,x.replies]),[
+  ['2026-12-01',130],['2026-12-02',91],['2026-12-03',30],['2026-12-04',20]]);
+ assert.deepEqual(state.topics,[]);
+ assert.deepEqual(require('../scripts/nga-backfill').completedWindowDays(state,now),[]);
+});
