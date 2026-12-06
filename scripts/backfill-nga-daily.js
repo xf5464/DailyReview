@@ -1,7 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { BOARD_URL, NGA_SCHEMA, normalizeSnapshot, shanghaiDay, shiftDay, readBoardDocument } = require('./nga-daily');
+const { timestamp, BOARD_URL, NGA_SCHEMA, normalizeSnapshot, shanghaiDay, shiftDay, readBoardDocument } = require('./nga-daily');
 const { newWindowState, collectWindowBatch, completedWindowDays, compactCheckpoint, mergeBackfilledDay } = require('./nga-backfill');
 const { openNgaBrowser } = require('./refresh-nga-daily');
 const OUTPUT = path.join(__dirname, 'data/nga-daily.json');
@@ -34,6 +34,11 @@ function deferCollectionError(plan, error, now = new Date()) {
     plan.networkErrorStreak = 0;
     minutes = Math.min(360, 30 * 2 ** Math.min(4, plan.rateLimitStreak - 1));
     plan.retryReason = 'rate_limit';
+  } else if (/^NGA_EMPTY_BOARD_PAGE:\d+$/.test(error.message)) {
+    plan.emptyPageStreak = (plan.emptyPageStreak || 0) + 1;
+    plan.retryReason = 'empty_page';
+    if (plan.emptyPageStreak > 3) { plan.status = 'paused'; plan.retryAfter = null; return; }
+    minutes = 15 * 2 ** (plan.emptyPageStreak - 1);
   } else if (retryableNetworkError(error.message)) {
     plan.networkErrorStreak = (plan.networkErrorStreak || 0) + 1;
     minutes = Math.min(60, 5 * 2 ** Math.min(4, plan.networkErrorStreak - 1));
@@ -61,6 +66,18 @@ function recoverCompletedDays(snapshot, plan, now = new Date()) {
   for (const day of completedWindowDays(plan.cursor, now).filter(row => row.complete)) snapshot = mergeBackfilledDay(snapshot, day, now);
   return snapshot;
 }
+async function inspectNeighbors(page, read) {
+  const results = [];
+  for (const number of [page - 1, page + 1].filter(n => n > 0)) {
+    try {
+      const result = await read(BOARD_URL + '&order_by=postdatedesc&page=' + number, readBoardDocument, '#m_pbtntop a[href]');
+      const dates = (result.rows || []).map(row => timestamp(row.created).date).sort();
+      results.push({page: number, topics: dates.length, oldest: dates[0] || null, newest: dates.at(-1) || null});
+    } catch { results.push({page: number, unreadable: true}); }
+  }
+  return results;
+}
+
 function atomicJson(file, data) {
   fs.writeFileSync(file + '.tmp', JSON.stringify(data) + '\n');
   fs.renameSync(file + '.tmp', file);
@@ -70,6 +87,7 @@ async function main() {
   let snapshot = normalizeSnapshot(JSON.parse(fs.readFileSync(OUTPUT, 'utf8')));
   const plan = configurePlan(fs.existsSync(CHECKPOINT) ? JSON.parse(fs.readFileSync(CHECKPOINT, 'utf8')) : {}, process.env.NGA_BACKFILL_DAYS, now);
   let browser;
+  let openedReader;
   snapshot = recoverCompletedDays(snapshot, plan, now);
   if (shouldRun(plan, now)) {
     plan.status = 'pending';
@@ -77,6 +95,7 @@ async function main() {
     try {
       const opened = await openNgaBrowser();
       browser = opened.browser;
+      openedReader = opened.read;
       const budget = Number(process.env.NGA_BACKFILL_MAX_PAGES || 40);
       if (!Number.isInteger(budget) || budget < 1 || budget > 500) throw new Error('回填批次页数须为1–500');
       const result = await collectWindowBatch({ state: plan.cursor, maxPages: budget, now,
@@ -88,9 +107,14 @@ async function main() {
       plan.lastError = null;
       plan.rateLimitStreak = 0;
       plan.networkErrorStreak = 0;
+      plan.emptyPageStreak = 0;
       plan.retryReason = null;
       console.log('新帖累计回复回填：' + JSON.stringify({ status: plan.status, pages: result.requests, nextPage: plan.cursor.boardPage, completedDates: result.days.filter(row => row.complete).length }));
     } catch (error) {
+      if (/^NGA_EMPTY_BOARD_PAGE:\d+$/.test(error.message) && plan.emptyPageDiagnostic?.page !== plan.cursor.boardPage) {
+        plan.emptyPageDiagnostic = {page: plan.cursor.boardPage, neighbors: await inspectNeighbors(plan.cursor.boardPage, openedReader)};
+        console.log('NGA空页相邻页检查：' + JSON.stringify(plan.emptyPageDiagnostic));
+      }
       deferCollectionError(plan, error, new Date());
       console.warn('回填已暂停，保留检查点：' + error.message);
       if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\nNGA历史回填暂停，已保留进度：' + error.message + '\n');
@@ -114,4 +138,4 @@ if (require.main === module) {
     console.log(run ? '继续采集' : '冷却、暂停或本轮已完成；本次不访问NGA');
   } else main().catch(error => { console.error(error); process.exitCode = 1; });
 }
-module.exports = { configurePlan, retryableRateLimit, retryableNetworkError, deferCollectionError, deferRateLimit: deferCollectionError, shouldRun, recoverCompletedDays };
+module.exports = { inspectNeighbors, configurePlan, retryableRateLimit, retryableNetworkError, deferCollectionError, deferRateLimit: deferCollectionError, shouldRun, recoverCompletedDays };

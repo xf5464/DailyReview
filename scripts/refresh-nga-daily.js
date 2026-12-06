@@ -8,6 +8,11 @@ function createNgaReader(page, delayMs = 10000) {
   let pages = 0;
   async function read(url, extractor, selector) {
     if (pages++) await new Promise(resolve => setTimeout(resolve, delayMs));
+    const {readBoardHealth, navigationOnlyBoard} = require('./nga-page-health');
+    async function checkEmptyBoard() {
+      const health = await page.evaluate(readBoardHealth);
+      if (navigationOnlyBoard(health, url)) throw new Error('NGA_EMPTY_BOARD_PAGE:' + health.page);
+    }
     const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     if ([500, 502, 503, 504].includes(response?.status())) throw new Error('NGA_HTTP_' + response.status());
     // NGA can present its ordinary guest navigation on every page. Follow
@@ -33,9 +38,10 @@ function createNgaReader(page, delayMs = 10000) {
       if (!guestClicked && await guestLink.count()) {
         await guestLink.click();
         try { await page.waitForSelector(selector, { timeout: 30000 }); }
-        catch { throw new Error('NGA 访客跳转后仍不可读：' + (await page.title()) + '；' +
+        catch { await checkEmptyBoard(); throw new Error('NGA 访客跳转后仍不可读：' + (await page.title()) + '；' +
           (await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 220)); }
       } else {
+        await checkEmptyBoard();
         throw new Error('NGA 页面未返回统计字段：' + (await page.title()) + '；' +
           body.replace(/\s+/g, ' ').slice(0, 220));
       }

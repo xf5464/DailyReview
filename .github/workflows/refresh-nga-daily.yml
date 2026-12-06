@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - scripts/nga-page-health.js
       - scripts/nga-cookie.js
       - scripts/nga-daily.js
       - scripts/refresh-nga-daily.js
@@ -55,7 +56,7 @@ jobs:
         run: node scripts/backfill-nga-daily.js --should-run
       - name: Test counting and completeness
         if: steps.gate.outputs.run == 'true'
-        run: node --test test/nga-daily.test.js test/nga-backfill.test.js test/nga-activity-view.test.js test/nga-cookie.test.js
+        run: node --test test/nga-daily.test.js test/nga-backfill.test.js test/nga-activity-view.test.js test/nga-cookie.test.js test/nga-page-health.test.js
       - name: Install isolated browser collector
         if: steps.gate.outputs.run == 'true'
         run: npm ci --prefix tools/nga-collector --ignore-scripts
