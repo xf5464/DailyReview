@@ -2948,7 +2948,7 @@
       return;
     }
     activeDetailId = id;
-    refs.ngaPeriod.value = 'day';
+    refs.ngaPeriod.value = ['ngaDailyTopics', 'ngaDailyReplies'].includes(id) ? 'week' : 'day';
     refs.detailDialog.classList.toggle('film-financing-landscape', id === 'filmFinancing');
     activeShareholderTableQuarterDate = null;
     activeWideEtfQuarterDate = null;
