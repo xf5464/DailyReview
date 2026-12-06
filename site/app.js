@@ -1689,6 +1689,18 @@
     });
   }
 
+  function ngaIndexComparisonItems(source, mode, asOf) {
+    var groups = new Map();
+    (source.comparisonIndexItems || []).slice().sort(function (a,b) { return String(a.date).localeCompare(String(b.date)); }).forEach(function (point) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(point.date) || !Number.isFinite(point.value) || point.value <= 0 || point.date > asOf) return;
+      var date = new Date(point.date + 'T00:00:00Z');
+      if (mode === 'week') date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+      else if (mode === 'month') date.setUTCDate(1);
+      groups.set(date.toISOString().slice(0,10), {date: date.toISOString().slice(0,10), value: point.value, priceDate: point.date});
+    });
+    return Array.from(groups.values());
+  }
+
   function ngaActivityDetailChart(source, mode, rangeKey) {
     var visible = filteredChart(source, rangeKey);
     var chart = aggregateNgaActivity(source, mode);
@@ -1696,6 +1708,15 @@
     var first = visible.items[0].date;
     var last = visible.items.at(-1).date;
     chart.items = chart.items.filter(function (item) { return (item.periodEnd || item.date) >= first && (item.periodStart || item.date) <= last; });
+    var start = chart.items[0] && chart.items[0].date;
+    var end = chart.items.at(-1) && (chart.items.at(-1).periodEnd || chart.items.at(-1).date);
+    chart.rightAxisItems = ngaIndexComparisonItems(source, mode, last).filter(function (point) { return start && point.date >= start && point.date <= end; });
+    chart.rightAxisLabel = '上证指数（点）';
+    chart.rightAxisName = '上证指数';
+    chart.rightAxisUnit = '点';
+    chart.rightAxisDecimals = 2;
+    chart.ngaIndexComparison = true;
+    chart.activityNote = (chart.activityNote || '') + (chart.rightAxisItems.length ? ' 右轴：上证指数；周/月取周期内最后交易日收盘。' : ' 上证指数暂无可用同期数据。') + (source.comparisonIndexFallback ? ' 指数来源暂不可用，保留上次有效数据。' : '');
     return chart;
   }
 
@@ -2330,6 +2351,7 @@
       point.setAttribute('cy', y);
       point.setAttribute('opacity', '1');
       var hoveredPriceItem = hasRightAxis ? nearestItem(rightAxisItems, target) : null;
+      if (chart.ngaIndexComparison) hoveredPriceItem = rightAxisItems.filter(function (point) { return point.date <= item.date; }).at(-1) || null;
       if (rightPoint && hoveredPriceItem) {
         var hoveredPriceTime = Date.parse(hoveredPriceItem.date + 'T00:00:00Z');
         var rightX = box.left + (hoveredPriceTime - domainX[0]) / (domainX[1] - domainX[0]) * box.width;
@@ -2342,7 +2364,7 @@
       }
       var tip = ensureTooltip(svg);
       var rightAxisTip = hoveredPriceItem && chart.rightAxisName
-        ? ' · ' + formatDate(hoveredPriceItem.date, '日度') + ' ' + chart.rightAxisName + ' ' +
+        ? ' · ' + formatDate(hoveredPriceItem.priceDate || hoveredPriceItem.date, '日度') + ' ' + chart.rightAxisName + ' ' +
           Number(hoveredPriceItem.value).toFixed(chart.rightAxisDecimals === undefined ? 2 : chart.rightAxisDecimals) +
           (chart.rightAxisUnit ? ' ' + chart.rightAxisUnit : '')
         : hoveredPriceItem ? ' · ' + formatDate(hoveredPriceItem.date, '周度') + ' 股价 ¥' + Number(hoveredPriceItem.value).toFixed(2) : '';

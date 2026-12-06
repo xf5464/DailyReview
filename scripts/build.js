@@ -564,7 +564,17 @@ async function build() {
   try {
     ngaSnapshot = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/nga-daily.json'), 'utf8'));
   } catch { /* Publish explicit pending charts; never fabricate zero observations. */ }
-  outlook.charts.push(...require('./nga-daily').toCharts(ngaSnapshot));
+  const shanghaiIndex = await require('./nga-shanghai-index').loadShanghaiIndex({previous: historicalChartCache.ngaShanghaiComposite || {}});
+  if (shanghaiIndex.items.length) {
+    nextChartCache.ngaShanghaiComposite = shanghaiIndex;
+    writeJson(historyCachePath, { schemaVersion: 1, charts: nextChartCache });
+  }
+  const ngaCharts = require('./nga-daily').toCharts(ngaSnapshot).map(chart => ({...chart,
+    comparisonIndexItems: shanghaiIndex.items,
+    comparisonIndexSource: shanghaiIndex.sourceUrl || null,
+    comparisonIndexFallback: shanghaiIndex.dataFallback,
+  }));
+  outlook.charts.push(...ngaCharts);
   outlook.charts.forEach((chart) => {
     if (chart.id === 'nationalTeamWideEtf') chart.decimals = 0;
   });
