@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - scripts/nga-cookie.js
       - scripts/nga-daily.js
       - scripts/refresh-nga-daily.js
       - scripts/nga-backfill.js
@@ -54,7 +55,7 @@ jobs:
         run: node scripts/backfill-nga-daily.js --should-run
       - name: Test counting and completeness
         if: steps.gate.outputs.run == 'true'
-        run: node --test test/nga-daily.test.js test/nga-backfill.test.js test/nga-activity-view.test.js
+        run: node --test test/nga-daily.test.js test/nga-backfill.test.js test/nga-activity-view.test.js test/nga-cookie.test.js
       - name: Install isolated browser collector
         if: steps.gate.outputs.run == 'true'
         run: npm ci --prefix tools/nga-collector --ignore-scripts
@@ -65,6 +66,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           NGA_REFRESH_IF_STALE: 'true'
+          NGA_COOKIE: ${{ secrets.NGA_COOKIE }}
         run: node scripts/refresh-nga-daily.js
       - name: Publish current counters before historical backfill
         if: steps.gate.outputs.run == 'true'
@@ -77,6 +79,7 @@ jobs:
         env:
           NGA_BACKFILL_DAYS: ${{ inputs.backfill_days }}
           NGA_BACKFILL_MAX_PAGES: '40'
+          NGA_COOKIE: ${{ secrets.NGA_COOKIE }}
         run: node scripts/backfill-nga-daily.js
       - name: Save snapshot and publish
         if: steps.gate.outputs.run == 'true'

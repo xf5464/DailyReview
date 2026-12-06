@@ -45,10 +45,13 @@ function createNgaReader(page, delayMs = 10000) {
 }
 
 async function openNgaBrowser() {
+  const { parseNgaCookie } = require('./nga-cookie');
+  const cookies = parseNgaCookie(process.env.NGA_COOKIE || '');
   const { chromium } = require('../tools/nga-collector/node_modules/playwright');
   const browser = await chromium.launch({ headless: true });
   try {
     const context = await browser.newContext({ timezoneId: 'Asia/Shanghai', locale: 'zh-CN' });
+    if (cookies.length) await context.addCookies(cookies);
     return { browser, read: createNgaReader(await context.newPage()) };
   } catch (error) { await browser.close(); throw error; }
 }
