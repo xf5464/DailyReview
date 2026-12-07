@@ -1,3 +1,4 @@
+const { queryNewAccounts, SOURCE_URL: SSE_NEW_ACCOUNTS_SOURCE_URL } = require('./a-share-new-accounts');
 const { fetchStockMarketCap } = require('./stock-market-cap');
 const DEFAULT_MONTH_COUNT = 12;
 const { queryEtfPremium159941 } = require('./etf-premium-159941');
@@ -21,13 +22,6 @@ const US_ECONOMIC_CALENDAR_SNAPSHOT_DATE = '2026-09-09';
 const TONGHUASHUN_SENTIMENT_PAGE_URL = 'https://q.10jqka.com.cn/thshy/detail/code/883404';
 const TONGHUASHUN_SENTIMENT_LINE_BASE_URL = 'https://d.10jqka.com.cn/v4/line/bk_883404/00';
 const TONGHUASHUN_SENTIMENT_FIRST_YEAR = 2022;
-const TONGHUASHUN_NEW_ACCOUNT_SOURCE_URL = 'https://stock.10jqka.com.cn/20260804/c678670551.shtml';
-const TONGHUASHUN_NEW_ACCOUNT_HISTORY_URLS = Object.freeze([
-  'https://stock.10jqka.com.cn/20251105/c672257388.shtml',
-  'https://news.10jqka.com.cn/20260106/c673798723.shtml',
-  TONGHUASHUN_NEW_ACCOUNT_SOURCE_URL,
-]);
-const TONGHUASHUN_TODAY_LIST_URL = 'https://news.10jqka.com.cn/today_list/';
 const TONGHUASHUN_FILM_CINEMA_PAGE_URL = 'https://q.10jqka.com.cn/thshy/detail/code/881274/';
 const TONGHUASHUN_FILM_CINEMA_SNAPSHOT_DATE = '2026-08-30';
 const EASTMONEY_INDUSTRY_SOURCE_URL = 'https://quote.eastmoney.com/center/boardlist.html#industry_board';
@@ -507,8 +501,8 @@ const CHART_METADATA = {
     unit: '万户',
     decimals: 2,
     frequency: '月度',
-    sourceName: '同花顺财经 / 上交所披露',
-    sourceUrl: TONGHUASHUN_NEW_ACCOUNT_SOURCE_URL,
+    sourceName: '上交所统计月报（沪市A股账户）',
+    sourceUrl: SSE_NEW_ACCOUNTS_SOURCE_URL,
   },
   filmCinemaShareholders: {
     id: 'filmCinemaShareholders',
@@ -2370,25 +2364,12 @@ async function queryMacroOutlook(options = {}) {
       return filterRecentItems(availableItems, range);
     }),
     aShareNewAccountsThs: () => loadChart(CHART_METADATA.aShareNewAccountsThs, async () => {
-      const headers = { Accept: 'text/html', Referer: 'https://news.10jqka.com.cn/' };
-      const historyTexts = await Promise.all(TONGHUASHUN_NEW_ACCOUNT_HISTORY_URLS.map((url) => (
-        fetchCsv(url, fetchImpl, headers)
-      )));
-      let discoveredUrls = [];
-      try {
-        const listTexts = await Promise.all(Array.from({ length: 20 }, (_, index) => (
-          fetchCsv(index === 0 ? TONGHUASHUN_TODAY_LIST_URL : `${TONGHUASHUN_TODAY_LIST_URL}index_${index + 1}.shtml`, fetchImpl, headers)
-        )));
-        discoveredUrls = [...new Set(listTexts.flatMap(parseTonghuashunNewAccountArticleUrls))]
-          .filter((url) => !TONGHUASHUN_NEW_ACCOUNT_HISTORY_URLS.includes(url))
-          .slice(0, 10);
-      } catch {
-        // 当日新闻列表不可用时，仍使用同花顺历史汇总报道。
-      }
-      const recentResults = await Promise.allSettled(discoveredUrls.map((url) => fetchCsv(url, fetchImpl, headers)));
-      const recentTexts = recentResults.filter((result) => result.status === 'fulfilled').map((result) => result.value);
-      const items = mergeDatedItems(...[...historyTexts, ...recentTexts].map(parseTonghuashunNewAccountHistory));
-      return filterRecentItems(items, range, 'monthly');
+      const result = await queryNewAccounts({
+        fetchText: url => fetchCsv(url, fetchImpl, { Accept: 'application/json', Referer: SSE_NEW_ACCOUNTS_SOURCE_URL }),
+        now, startDate: formatIsoDate(requestedStartDate),
+        cachedItems: historicalChartCache.aShareNewAccountsThs?.items || [],
+      });
+      return { ...result, items: filterRecentItems(result.items, range, 'monthly') };
     }),
     filmCinemaShareholders: () => loadChart(CHART_METADATA.filmCinemaShareholders, async () => {
       let constituents = [];
