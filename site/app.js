@@ -137,7 +137,7 @@
   };
 
   var DESCRIPTIONS = {
-    aShareIndustryDrawdown: '固定记录的131个富途行业指数。以当日收盘相对富途可用全历史最高盘中点位计算回撤，严格超过50%才入选；未核实与旧行情单独展示。',
+    aShareIndustryDrawdown: '复用东方财富86个行业板块已有历史。以最新收盘相对现有历史范围最高收盘计算回撤，默认回撤≥50%且高点距行情日不超过1年，可调整跌幅和时间；未核实与旧行情单独展示。',
     ngaDailyTopics: 'NGA 杂谈版（fid=510567）按北京时间统计每日新建主题数。今天为当日累计；缺失日期不补零；仅统计公开可见内容。',
     ngaDailyReplies: 'NGA 杂谈版（fid=510567）按发帖日分组，汇总这些新帖在采集时的累计回复数，含后续日期回复、不含首帖。历史值会更新；仅统计公开可见内容。',
     shTurnoverRate: '沪市主板A股与科创板成交额合计除以总市值合计，乘100%；不含B股，不是自由流通换手率。默认近三年中秩百分位，详情可改年数。',
@@ -2531,7 +2531,7 @@
     if (industryDrawdown) {
       cardStockTable = createElement('div', 'industry-drawdown-card');
       if (chart && Array.isArray(chart.rows)) {
-        summary.textContent = '当日收盘较历史最高点回撤超过50%的行业指数';
+        summary.textContent = '默认回撤≥50% · 距历史最高收盘不超过1年';
         window.IndustryDrawdownView.renderCard(cardStockTable, chart, function () { showDetail(chartId); });
       } else {
         cardStockTable.textContent = chart && chart.error || '行业回撤数据尚未加载';

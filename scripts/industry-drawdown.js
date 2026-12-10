@@ -1,75 +1,66 @@
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const UNIVERSE = require('./data/industry-drawdown-universe.json');
-const SNAPSHOT = path.join(__dirname, 'data/industry-drawdown.json');
+const { createIndustryStore } = require('./industry-board-store');
 const ID = 'aShareIndustryDrawdown';
+const rules = require('../site/industry-drawdown-rules');
+const SOURCE_URL = 'https://quote.eastmoney.com/center/boardlist.html#industry_board';
 const isDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
-const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0;
 
-function validateSnapshot(snapshot) {
-  if (snapshot?.schemaVersion !== 1 || snapshot.source !== 'futu' || !isDate(snapshot.asOf) ||
-      snapshot.universeAsOf !== UNIVERSE.recordedAt || !Array.isArray(snapshot.rows) ||
-      snapshot.rows.length !== UNIVERSE.members.length) throw new Error('行业回撤快照结构或固定名单版本无效');
-  const names = new Map(UNIVERSE.members.map(row => [row.code, row.name]));
-  const seen = new Set();
-  for (const row of snapshot.rows) {
-    if (!names.has(row.code) || names.get(row.code) !== row.name || seen.has(row.code))
-      throw new Error('行业回撤快照存在重复、遗漏或未知指数');
-    seen.add(row.code);
-    const point = row.observation;
-    const ref = row.reference;
-    if (point && (!isDate(point.date) || point.date > snapshot.asOf || !positive(point.close) ||
-        !positive(point.high) || point.high < point.close)) throw new Error(row.code + ' 收盘记录无效');
-    if (ref && (!positive(ref.value) || ref.complete !== true || !isDate(ref.coverageStart) ||
-        !isDate(ref.coverageEnd) || ref.coverageStart > ref.coverageEnd || ref.coverageEnd > snapshot.asOf ||
-        (ref.date !== null && (!isDate(ref.date) || ref.date < ref.coverageStart || ref.date > ref.coverageEnd))))
-      throw new Error(row.code + ' 历史高点覆盖或日期无效');
-    if (point && ref && (ref.coverageEnd < point.date || ref.value < point.high))
-      throw new Error(row.code + ' 高点必须覆盖最新行情且不小于当日最高');
-    if (ref?.yearlyHighs) {
-      if (!Array.isArray(ref.yearlyHighs) || !ref.yearlyHighs.length ||
-          ref.yearlyHighs.some(item => !Number.isInteger(item.year) || !positive(item.high) ||
-            item.year < Number(ref.coverageStart.slice(0, 4)) || item.year > Number(ref.coverageEnd.slice(0, 4))) ||
-          new Set(ref.yearlyHighs.map(item => item.year)).size !== ref.yearlyHighs.length ||
-          Math.max(...ref.yearlyHighs.map(item => item.high)) !== ref.value)
-        throw new Error(row.code + ' 年线高点证据与基准不一致');
+// Reuse exactly the frozen universe and full baseline of the concentration
+// collector. Never substitute similarly named Futu/SW/ETF series or fetch again.
+function buildChart(source, baseline, options = {}) {
+  if (!Array.isArray(baseline) || !baseline.length || new Set(baseline.map(row => row.code)).size !== baseline.length ||
+      baseline.some(row => !/^BK\d{4}$/.test(row.code) || !row.name)) throw new Error('行业基线名单无效');
+  const histories = source?.industryHistories || [];
+  if (!Array.isArray(histories) || new Set(histories.map(row => row.code)).size !== histories.length)
+    throw new Error('行业历史列表无效或重复');
+  const byCode = new Map(histories.map(row => [row.code, row]));
+  const series = baseline.map(board => {
+    const current = byCode.get(board.code);
+    const points = new Map();
+    let invalid = false;
+    for (const point of [...(board.points || []), ...(current?.points || [])]) {
+      if (!Array.isArray(point) || !isDate(point[0]) || typeof point[2] !== 'number' ||
+          !Number.isFinite(point[2]) || point[2] <= 0) { invalid = true; continue; }
+      if (options.asOf && point[0] > options.asOf) continue;
+      points.set(point[0], point[2]);
     }
-    if ((!point || !ref) && !row.error) throw new Error(row.code + ' 缺失数据必须说明原因');
-  }
-  return snapshot;
-}
-
-function buildChart(snapshot) {
-  validateSnapshot(snapshot);
-  const rows = snapshot.rows.map(row => {
-    const current = row.observation?.date === snapshot.asOf && row.reference?.coverageEnd === snapshot.asOf && !row.error;
-    return { code: row.code, name: row.name, date: row.observation?.date || null,
-      close: row.observation?.close ?? null, high: row.reference?.value ?? null,
-      highDate: row.reference?.date ?? null, coverageStart: row.reference?.coverageStart || null,
-      coverageEnd: row.reference?.coverageEnd || null,
-      drawdown: current ? (1 - row.observation.close / row.reference.value) * 100 : null,
-      status: current ? 'verified' : row.error ? 'unavailable' : 'stale', error: row.error || null };
+    return { code: board.code, name: board.name, invalid,
+      points: [...points].sort((a, b) => a[0].localeCompare(b[0])) };
+  });
+  const dates = series.map(row => row.points.at(-1)?.[0]).filter(Boolean).sort();
+  const asOf = options.asOf || dates.at(-1) || null;
+  if (asOf !== null && !isDate(asOf)) throw new Error('行业行情日期无效');
+  const rows = series.map(board => {
+    const latest = board.points.at(-1);
+    let high = null, highDate = null;
+    for (const [date, price] of board.points) {
+      if (high === null || price >= high) { high = price; highDate = date; }
+    }
+    const status = board.invalid || !latest ? 'unavailable' : latest[0] !== asOf ? 'stale' : 'verified';
+    return { code: board.code, name: board.name, date: latest?.[0] || null, close: latest?.[1] ?? null,
+      high, highDate, peakAgeDays: rules.ageDays(highDate, latest?.[0]), coverageStart: board.points[0]?.[0] || null, coverageEnd: latest?.[0] || null,
+      sampleCount: board.points.length, drawdown: status === 'verified' ? (1 - latest[1] / high) * 100 : null,
+      status, error: board.invalid ? 'invalid_history' : !latest ? 'missing_history' : null };
   });
   const verified = rows.filter(row => row.status === 'verified');
-  const matched = verified.filter(row => row.drawdown > 50);
+  const matched = verified.filter(row => rules.matches(row, 50, 12));
   return { id: ID, title: '行业高点回撤', chartType: 'industryDrawdownTable', frequency: '日度',
-    unit: '个', decimals: 0, disablePercentile: true, asOf: snapshot.asOf,
-    sourceName: '富途行业指数 / 固定131个名单', sourceUrl: 'https://www.futunn.com/',
-    universeAsOf: snapshot.universeAsOf, threshold: 50, totalCount: rows.length,
-    verifiedCount: verified.length, unavailableCount: rows.length - verified.length,
-    matchedCount: matched.length, rows, items: [{ date: snapshot.asOf, value: matched.length }],
-    error: null, partial: verified.length !== rows.length };
-}
-
-function readChart(filename = SNAPSHOT) {
-  return buildChart(JSON.parse(fs.readFileSync(filename, 'utf8')));
+    unit: '个', decimals: 0, disablePercentile: true, asOf, highBasis: 'highest-close',
+    sourceName: '东方财富行业板块 / 复用行业资金集中度历史', sourceUrl: SOURCE_URL,
+    threshold: 50, windowMonths: 12, totalCount: rows.length, verifiedCount: verified.length,
+    unavailableCount: rows.length - verified.length, matchedCount: matched.length, rows,
+    items: asOf ? [{ date: asOf, value: matched.length }] : [], error: asOf ? null : '暂无行业历史数据',
+    partial: verified.length !== rows.length, dataFallback: Boolean(source?.dataFallback),
+    historyNote: '历史最高收盘取现有同口径历史范围，各板块覆盖起点见明细，不是盘中最高点。' };
 }
 
 if (require.main === module) {
-  const chart = readChart(process.argv[2] || SNAPSHOT);
-  console.log(`${chart.asOf}: ${chart.verifiedCount}/${chart.totalCount} verified, ${chart.matchedCount} above 50%, ${chart.unavailableCount} unavailable`);
+  const fs = require('node:fs');
+  const store = createIndustryStore();
+  const source = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : null;
+  const chart = buildChart(source, store.baseline);
+  console.log(`${chart.asOf}: ${chart.verifiedCount}/${chart.totalCount} verified, ${chart.matchedCount} at least 50% within 1 year, ${chart.unavailableCount} unavailable`);
 }
-module.exports = { ID, UNIVERSE, SNAPSHOT, validateSnapshot, buildChart, readChart };
+module.exports = { ID, SOURCE_URL, buildChart };

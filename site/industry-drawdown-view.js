@@ -1,10 +1,13 @@
 (function (root) {
   'use strict';
-  function selectRows(chart, mode, query, key, descending) {
+  var rules = typeof module !== 'undefined' && module.exports ? require('./industry-drawdown-rules') : root.IndustryDrawdownRules;
+  function selectRows(chart, mode, query, key, descending, threshold, months) {
     var text = String(query || '').trim().toLowerCase();
-    return (chart && chart.rows || []).filter(function (row) {
+    return (chart && chart.rows || []).map(function (row) {
+      return Object.assign({}, row, { peakAgeDays: rules.ageDays(row.highDate, row.date) });
+    }).filter(function (row) {
       return (mode === 'all' || (mode === 'unavailable' ? row.status !== 'verified' :
-        row.status === 'verified' && row.drawdown > 50)) &&
+        rules.matches(row, threshold, months))) &&
         (!text || (row.name + ' ' + row.code).toLowerCase().includes(text));
     }).slice().sort(function (a, b) {
       var left = a[key], right = b[key];
@@ -26,16 +29,15 @@
     return typeof value === 'number' && Number.isFinite(value) ? value.toLocaleString('zh-CN', { maximumFractionDigits: 0 }) : '--';
   }
   function reason(row) {
-    if (row.error === 'history_quota_exceeded') return '历史行情额度不足';
-    if (row.error === 'permission_denied') return '行情权限不足';
-    if (row.error === 'rate_limited') return '行情请求限流';
+    if (row.error === 'invalid_history') return '历史数据异常';
+    if (row.error === 'missing_history') return '历史数据缺失';
     return row.status === 'stale' ? '非本期行情' : '行情未能核实';
   }
-  function table(rows, key, descending, onSort) {
+  function table(rows, key, descending, onSort, threshold, months) {
     var result = element('table', 'industry-drawdown-table');
     var head = element('thead');
     var header = element('tr');
-    [['name', '行业指数'], ['close', '收盘'], ['high', '历史高点'], ['drawdown', '回撤']].forEach(function (column) {
+    [['name', '行业指数'], ['close', '收盘'], ['high', '最高收盘'], ['drawdown', '回撤'], ['peakAgeDays', '距高点时间']].forEach(function (column) {
       var th = element('th');
       th.scope = 'col';
       if (key === column[0]) th.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
@@ -59,22 +61,27 @@
       var high = element('td', '', integer(row.high));
       if (row.high !== null) {
         high.append(element('small', '', row.highDate || '日期暂缺'));
-        high.title = '富途历史覆盖：' + row.coverageStart + ' 至 ' + row.coverageEnd;
+        high.title = '东方财富历史覆盖：' + row.coverageStart + ' 至 ' + row.coverageEnd;
       }
-      tr.append(name, close, high, element('td', row.drawdown > 50 ? 'industry-drawdown-deep' : '',
-        typeof row.drawdown === 'number' ? row.drawdown.toFixed(2) + '%' : '--'));
+      var age = element('td', 'industry-drawdown-age', rules.ageLabel(row.highDate, row.date));
+      if (row.peakAgeDays !== null) age.title = row.highDate + ' 至 ' + row.date + '，共' + row.peakAgeDays + '天';
+      tr.append(name, close, high, element('td', rules.matches(row, threshold, months) ? 'industry-drawdown-deep' : '',
+        typeof row.drawdown === 'number' ? row.drawdown.toFixed(2) + '%' : '--'), age);
       body.append(tr);
     });
     if (!rows.length) {
       var empty = element('td', 'empty-cell', '当前筛选无符合项目');
-      empty.colSpan = 4;
+      empty.colSpan = 5;
       var line = element('tr'); line.append(empty); body.append(line);
     }
     result.append(body); return result;
   }
-  function summary(chart) {
+  function summary(chart, threshold, months) {
+    var selected = rules.options(threshold, months);
+    var windowLabel = rules.windows.find(function (item) { return item.months === selected.months; }).label;
+    var count = selectRows(chart, 'matched', '', 'drawdown', true, selected.threshold, selected.months).length;
     return '数据日期 ' + chart.asOf + ' · 已核实 ' + chart.verifiedCount + '/' + chart.totalCount +
-      ' · 超过50%：' + chart.matchedCount + '个 · 未核实 ' + chart.unavailableCount + '个';
+      ' · 回撤≥' + selected.threshold + '%且距高点≤' + windowLabel + '：' + count + '个 · 未核实 ' + chart.unavailableCount + '个';
   }
   function renderCard(target, chart, onOpen) {
     target.replaceChildren(element('p', 'industry-drawdown-summary', summary(chart)));
@@ -85,7 +92,7 @@
       line.append(element('span', '', row.name), element('strong', 'industry-drawdown-deep', row.drawdown.toFixed(2) + '%'));
       list.append(line);
     });
-    if (!rows.length) list.append(element('p', '', '已核实指数中暂无回撤超过50%的项目'));
+    if (!rows.length) list.append(element('p', '', '已核实板块中暂无回撤≥50%且距高点≤1年的项目'));
     var button = element('button', 'secondary-button', '查看全部行业回撤');
     button.type = 'button'; button.addEventListener('click', onOpen);
     target.append(list, button);
@@ -104,21 +111,37 @@
     header.append(title, close);
     var controls = element('div', 'industry-drawdown-controls');
     var mode = element('select'); mode.setAttribute('aria-label', '行业回撤筛选');
-    [['matched', '回撤超过50%'], ['all', '全部131个指数'], ['unavailable', '未核实 / 旧数据']].forEach(function (item) {
+    [['matched', '符合筛选条件'], ['all', '全部' + chart.totalCount + '个板块'], ['unavailable', '未核实 / 旧数据']].forEach(function (item) {
       var option = element('option', '', item[1]); option.value = item[0]; mode.append(option);
     });
     var search = element('input'); search.type = 'search'; search.placeholder = '搜索行业或代码'; search.setAttribute('aria-label', '搜索行业或代码');
-    controls.append(mode, search);
+    var thresholdLabel = element('label', '', '最小回撤');
+    var threshold = element('select'); threshold.setAttribute('aria-label', '最小回撤');
+    rules.thresholds.forEach(function (value) {
+      var option = element('option', '', value + '%'); option.value = String(value); threshold.append(option);
+    });
+    threshold.value = '50'; thresholdLabel.append(threshold);
+    var windowLabel = element('label', '', '距高点不超过');
+    var windowSelect = element('select'); windowSelect.setAttribute('aria-label', '距高点时间范围');
+    rules.windows.forEach(function (item) {
+      var option = element('option', '', item.label); option.value = String(item.months); windowSelect.append(option);
+    });
+    windowSelect.value = '12'; windowLabel.append(windowSelect);
+    controls.append(mode, search, thresholdLabel, windowLabel);
     var status = element('p', 'industry-drawdown-summary', summary(chart)); status.setAttribute('role', 'status');
-    var note = element('p', 'industry-drawdown-note', '固定名单记录于' + chart.universeAsOf +
-      '。回撤＝1－收盘÷历史最高盘中点位；严格超过50%才入选。高点使用富途可用全历史序列。缺失或旧行情不参与本期筛选。数据以已发布日期为准。');
+    var note = element('p', 'industry-drawdown-note', '复用东方财富行业资金集中度的固定' + chart.totalCount +
+      '个板块与历史缓存。回撤＝1－收盘÷历史最高收盘；大于等于所选跌幅且高点日期距该行行情日不超过所选时长才入选。时间窗口不会重算历史高点。高点取现有完整历史范围，覆盖起点见高点提示。缺失或旧行情不参与筛选。');
     var wrap = element('div'); var sortKey = 'drawdown'; var descending = true;
     function render() {
-      wrap.replaceChildren(table(selectRows(chart, mode.value, search.value, sortKey, descending), sortKey, descending, function (key) {
+      var rows = selectRows(chart, mode.value, search.value, sortKey, descending, threshold.value, windowSelect.value);
+      status.textContent = summary(chart, threshold.value, windowSelect.value) + ' · 当前显示 ' + rows.length + '个';
+      threshold.disabled = windowSelect.disabled = mode.value !== 'matched';
+      wrap.replaceChildren(table(rows, sortKey, descending, function (key) {
         descending = key === sortKey ? !descending : key !== 'name'; sortKey = key; render();
-      }));
+      }, threshold.value, windowSelect.value));
     }
     mode.addEventListener('change', render); search.addEventListener('input', render);
+    threshold.addEventListener('change', render); windowSelect.addEventListener('change', render);
     panel.append(header, status, note, controls, wrap); dialog.append(panel); document.body.append(dialog);
     dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
     render(); dialog.showModal(); close.focus({ preventScroll: true });
