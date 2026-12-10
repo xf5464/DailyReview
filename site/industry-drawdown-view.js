@@ -61,12 +61,25 @@
         var etfLink = element('a', '', row.etf.name);
         etfLink.href = row.etf.profileUrl; etfLink.target = '_blank'; etfLink.rel = 'noopener noreferrer';
         etfCell.append(etfLink, element('small', '', row.etf.code),
+          element('small', row.etf.matchKind === 'similar-industry' ? 'industry-drawdown-similar' : '',
+            row.etf.matchKind === 'similar-industry' ? '相近行业' : '同行业'),
           element('small', '', '市值 ' + (row.etf.marketCap / 1e8).toFixed(2) + '亿元'),
           element('small', '', '跟踪：' + row.etf.indexName), element('small', '', row.etf.date));
+        if (row.etf.similarity) {
+          var evidence = row.etf.similarity;
+          etfCell.append(element('small', '', '板块覆盖 ' + (evidence.boardCoverage * 100).toFixed(1) + '%（' + evidence.overlapCount + '/' + evidence.boardCount + '）'),
+            element('small', '', '指数权重覆盖 ' + (evidence.weightCoverage * 100).toFixed(1) + '%'));
+          var proof = element('details', 'industry-drawdown-proof');
+          proof.append(element('summary', '', '匹配依据'));
+          proof.append(element('small', '', '成分交并比 ' + (evidence.jaccard * 100).toFixed(1) + '%；板块成分日 ' + evidence.boardDate + '；指数成分日 ' + evidence.indexMembersDate + '；权重日 ' + evidence.indexDate));
+          if (row.etf.comparisonPartial) proof.append(element('small', '', '部分候选数据未核实，仅比较已核实候选'));
+          var evidenceLink = element('a', '', '指数官方权重'); evidenceLink.href = evidence.indexSourceUrl; evidenceLink.target = '_blank'; evidenceLink.rel = 'noopener noreferrer'; proof.append(evidenceLink);
+          etfCell.append(proof);
+        }
         if (row.etfStale) etfCell.append(element('small', 'industry-drawdown-warning', '历史快照'));
       } else {
         etfCell.textContent = row.etfStatus === 'no_verified_match' ? '暂无已核实匹配' : '待核实';
-        etfCell.title = row.etfError || '尚未核实到符合行业匹配规则的A股场内ETF，不以其他行业或商品ETF替代';
+        etfCell.title = row.etfError || '尚未核实到符合行业匹配规则的A股场内ETF，不以无关行业或商品ETF替代';
       }
       var close = element('td', '', integer(row.close));
       if (row.date) close.append(element('small', '', row.date));
@@ -94,7 +107,7 @@
     var count = selectRows(chart, 'matched', '', 'drawdown', true, selected.threshold, selected.months).length;
     return '数据日期 ' + chart.asOf + ' · 已核实 ' + chart.verifiedCount + '/' + chart.totalCount +
       ' · 回撤≥' + selected.threshold + '%且距高点≤' + windowLabel + '：' + count + '个 · 未核实 ' + chart.unavailableCount + '个' +
-      ' · ETF已匹配 ' + (chart.etfMatchedCount || 0) + '/' + chart.totalCount;
+      ' · ETF已匹配 ' + (chart.etfMatchedCount || 0) + '/' + chart.totalCount + '（相近行业 ' + (chart.etfSimilarCount || 0) + '个）';
   }
   function renderCard(target, chart, onOpen) {
     target.replaceChildren(element('p', 'industry-drawdown-summary', summary(chart)));
@@ -103,7 +116,7 @@
     rows.forEach(function (row) {
       var line = element('div');
       var industryName = element('span', '', row.name);
-      industryName.append(element('small', '', row.etf ? row.etf.name + ' · ' + row.etf.code : row.etfStatus === 'no_verified_match' ? '暂无已核实匹配ETF' : 'ETF待核实'));
+      industryName.append(element('small', '', row.etf ? (row.etf.matchKind === 'similar-industry' ? '相近行业：' : '') + row.etf.name + ' · ' + row.etf.code : row.etfStatus === 'no_verified_match' ? '暂无已核实匹配ETF' : 'ETF待核实'));
       line.append(industryName, element('strong', 'industry-drawdown-deep', row.drawdown.toFixed(2) + '%'));
       list.append(line);
     });
@@ -145,7 +158,7 @@
     controls.append(mode, search, thresholdLabel, windowLabel);
     var status = element('p', 'industry-drawdown-summary', summary(chart)); status.setAttribute('role', 'status');
     var note = element('p', 'industry-drawdown-note', '复用东方财富行业资金集中度的固定' + chart.totalCount +
-      '个板块与历史缓存。回撤＝1－收盘÷历史最高收盘；大于等于所选跌幅且高点日期距该行行情日不超过所选时长才入选。时间窗口不会重算历史高点。高点取现有完整历史范围，覆盖起点见高点提示。缺失或旧行情不参与筛选。对应ETF按相关行业候选中的场内总市值选最大一只，并非直接跟踪BK板块；实际跟踪指数与市值日期单独列出。');
+      '个板块与历史缓存。回撤＝1－收盘÷历史最高收盘；大于等于所选跌幅且高点日期距该行行情日不超过所选时长才入选。时间窗口不会重算历史高点。高点取现有完整历史范围，覆盖起点见高点提示。缺失或旧行情不参与筛选。对应ETF按相关行业候选中的场内总市值选最大一只，并非直接跟踪BK板块；同行业优先；相近行业兜底按完整成分和指数权重比较，并显示覆盖率、证据日期。实际跟踪指数与市值日期单独列出。');
     var wrap = element('div'); var sortKey = 'drawdown'; var descending = true;
     function render() {
       var rows = selectRows(chart, mode.value, search.value, sortKey, descending, threshold.value, windowSelect.value);

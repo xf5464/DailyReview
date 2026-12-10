@@ -22,8 +22,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install legacy XLS reader for official CSI files
+        run: python -m pip install xlrd==2.0.1
       - name: Validate ETF matching and ranking
-        run: node --test test/industry-etf.test.js
+        run: node --test test/industry-etf.test.js test/industry-etf-similar.test.js
       - name: Refresh ETF market values and verified tracking indices
         run: node scripts/industry-etf.js
       - name: Save verified industry ETF snapshot

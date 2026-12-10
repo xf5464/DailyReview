@@ -57,7 +57,7 @@ function profileMatches(rule, profile) {
     new RegExp(rule.indexPattern).test(profile.indexName) && !/香港|港股|恒生|沪港深|全球|海外|美国|纳斯达克|标普|增强/.test(profile.indexName) &&
     !(rule.excludePattern && new RegExp(rule.excludePattern).test(profile.indexName));
 }
-async function collect(previous, boards, {fetchImpl=globalThis.fetch, quotes: suppliedQuotes, now=new Date()} = {}) {
+async function collect(previous, boards, {fetchImpl=globalThis.fetch, quotes: suppliedQuotes, now=new Date(), includeSimilarity=true} = {}) {
   const checkedAt = now.toISOString();
   let quotes = suppliedQuotes;
   let total = null;
@@ -73,6 +73,14 @@ async function collect(previous, boards, {fetchImpl=globalThis.fetch, quotes: su
   if (!asOf) throw Error('ETF行情日期缺失');
   const profiles = {...previous?.profiles};
   const failures = new Map();
+  async function getProfile(code) {
+    let profile=profiles[code];
+    if(!profile || Date.parse(checkedAt)-Date.parse(profile.checkedAt)>30*86400000){
+      if(failures.has(code))throw Error(failures.get(code));
+      profile=parseProfile(await request(`https://fundf10.eastmoney.com/jbgk_${code}.html`,fetchImpl,true),code,checkedAt);profiles[code]=profile;
+    }
+    return profile;
+  }
   const rows=[];
   for (const board of boards) {
     const rule = rules.find(item=>item.boardCode===board.code);
@@ -81,12 +89,7 @@ async function collect(previous, boards, {fetchImpl=globalThis.fetch, quotes: su
     const candidates=candidatesFor(rule,quotes); result.candidateCount=candidates.length;
     for (const candidate of candidates) {
       try {
-        let profile=profiles[candidate.code];
-        if (!profile || Date.parse(checkedAt)-Date.parse(profile.checkedAt)>30*86400000) {
-          if (failures.has(candidate.code)) throw Error(failures.get(candidate.code));
-          profile=parseProfile(await request(`https://fundf10.eastmoney.com/jbgk_${candidate.code}.html`,fetchImpl,true),candidate.code,checkedAt);
-          profiles[candidate.code]=profile;
-        }
+        const profile=await getProfile(candidate.code);
         if (!profileMatches(rule,profile)) continue;
         if (!Number.isFinite(candidate.marketCap) || candidate.marketCap<=0 || candidate.date!==asOf) throw Error('候选ETF市值或当期日期缺失');
         result.etf={...candidate,indexName:profile.indexName,profileUrl:profile.sourceUrl,matchKind:'related-industry'};
@@ -99,8 +102,9 @@ async function collect(previous, boards, {fetchImpl=globalThis.fetch, quotes: su
     }
     rows.push(result);
   }
-  return {schemaVersion:1,checkedAt,asOf,source:'eastmoney',ranking:'exchange-total-market-cap',catalogueTotal:total||previous?.catalogueTotal||null,
+  const snapshot = {schemaVersion:1,checkedAt,asOf,source:'eastmoney',ranking:'exchange-total-market-cap',catalogueTotal:total||previous?.catalogueTotal||null,
     note:'相关行业ETF，实际跟踪指数不同于东方财富BK板块。按已定义行业候选范围内场内总市值比较，不使用成交额、份额或净资产代替。',rows,profiles};
+  return includeSimilarity ? require('./industry-etf-similar').augment(snapshot,previous,{quotes,getProfile,fetchImpl,now}) : snapshot;
 }
 function readSnapshot(filename=OUTPUT) {
   try { const s=JSON.parse(fs.readFileSync(filename,'utf8'));return s.schemaVersion===1&&s.source==='eastmoney'&&Array.isArray(s.rows)?s:null; } catch { return null; }
@@ -108,9 +112,10 @@ function readSnapshot(filename=OUTPUT) {
 function attach(chart,snapshot) {
   chart.etfAsOf=snapshot?.asOf||null;chart.etfRanking='exchange-total-market-cap';
   chart.etfMatchedCount=snapshot?.rows.filter(row=>row.status==='verified'&&row.etf).length||0;
+  chart.etfSimilarCount=snapshot?.rows.filter(row=>row.etf?.matchKind==='similar-industry').length||0;
   chart.rows=chart.rows.map(row=>{
     const entry=snapshot?.rows.find(item=>item.boardCode===row.code);
-    return {...row,etf:entry?.etf||null,etfMarketCap:entry?.etf?.marketCap||null,etfStatus:entry?.status||'unavailable',etfError:entry?.error||null,
+    return {...row,etf:entry?.etf||null,etfMarketCap:entry?.etf?.marketCap||null,etfStatus:entry?.similarityError?'unavailable':entry?.status||'unavailable',etfError:entry?.error||entry?.similarityError||null,
       etfStale:Boolean(entry?.etf && (snapshot.refreshError || entry.etf.date<chart.asOf))};
   });
   return chart;
@@ -120,7 +125,7 @@ async function refresh({fetchImpl=globalThis.fetch,now=new Date(),force=false}={
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
   const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',hourCycle:'h23'}).format(now));
   const weekday=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',weekday:'short'}).format(now);
-  if (!force && previous && (previous.asOf===today || ['Sat','Sun'].includes(weekday) || hour<15 || Date.parse(now)-Date.parse(previous.attemptedAt||previous.checkedAt)<30*60000)) return previous;
+  if (!force && previous && ((previous.asOf===today && previous.similarityVersion===1) || ['Sat','Sun'].includes(weekday) || hour<15 || Date.parse(now)-Date.parse(previous.attemptedAt||previous.checkedAt)<30*60000)) return previous;
   const {createIndustryStore}=require('./industry-board-store');
   let result;
   try { result=await collect(previous,createIndustryStore().boards,{fetchImpl,now}); }

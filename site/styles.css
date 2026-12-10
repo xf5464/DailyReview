@@ -4642,3 +4642,6 @@ body {
 .industry-drawdown-table .industry-drawdown-etf { text-align: left; }
 .industry-drawdown-etf a { font-size: 12px; color: #2563eb; text-decoration: none; }
 .industry-drawdown-preview small { display: block; margin-top: 4px; color: #64748b; font-size: 11px; }
+.industry-drawdown-table .industry-drawdown-similar { color: #92400e; font-weight: 600; }
+.industry-drawdown-proof { font-size: 10px; margin-top: 5px; color: #475569; }
+.industry-drawdown-proof summary { cursor: pointer; }

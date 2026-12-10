@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "minimumStockCount": 3,
+  "minimumBoardCoverage": 0.3,
+  "minimumWeightCoverage": 0.15,
+  "maxAgeDays": 45,
+  "indices": [
+    {"code":"930632","name":"中证稀有金属主题指数","aliases":["中证稀有金属主题指数"],"namePattern":"稀有金属|小金属"},
+    {"code":"000813","name":"中证细分化工产业主题指数","aliases":["中证细分化工产业主题指数","细分化工"],"namePattern":"化工"},
+    {"code":"000819","name":"中证有色金属指数","aliases":["中证有色金属指数","有色金属"],"namePattern":"有色"},
+    {"code":"000827","name":"中证环保产业指数","aliases":["中证环保产业指数"],"namePattern":"环保|环境"},
+    {"code":"000991","name":"中证全指医药卫生指数","aliases":["中证全指医药卫生指数"],"namePattern":"医药"},
+    {"code":"399989","name":"中证医疗指数","aliases":["中证医疗指数"],"namePattern":"医疗"},
+    {"code":"399995","name":"中证基建工程指数","aliases":["中证基建工程指数"],"namePattern":"基建|建筑"}
+  ]
+}

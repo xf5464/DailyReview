@@ -100,3 +100,5 @@ BK0477=酿酒行业
 页面新增筛选选项：回撤10/20/30/40/50/60/70/80/90%，默认50%，使用大于等于；高点至行情日的最大时差6个月、1/2/3/5年，默认1年。对话日报沿用页面默认50%和1年条件。即使已发布图表的matchedCount存在，也必须按各行原精度drawdown和highDate重新核对默认条件；不能混用旧版只按50%筛选的数量。
 
 每个行业同时显示已核实的对应行业ETF。优先读取同一已发布行业回撤JSON的etf字段；也可读取data/industry-etf.json按boardCode匹配。仅使用status=verified且完整的代码、名称、marketCap场内总市值、indexName实际跟踪指数、date市值日期及profileUrl。说明对应ETF不直接跟踪BK板块，市值按亿元两位小数、日期独立显示。暂无已核实产品则显示“暂无已核实匹配ETF”；较大候选核实失败时显示“ETF待核实”，不把小产品冒充最大。历史快照保留真实日期，不猜测，不以净资产、成交额、份额代替市值。
+
+允许使用已发布快照中matchKind=similar-industry且包含完整similarity证据的相近行业匹配，明确标注“相近行业”，列出板块成分覆盖率（overlapCount/boardCount）、指数权重覆盖率（weightCoverage）、实际跟踪指数和独立的成分/权重日期。使用快照内先按相似度选指数、再选同指数最大ETF的结果，不在日报中自行猜测、扩大候选或重新扫描。comparisonPartial为true时说明仅比较已核实候选。matchKind=same-industry标注“同行业”；缺少相近匹配证据时不冒充已核实。保持既有日程和默认回撤/时差条件。
