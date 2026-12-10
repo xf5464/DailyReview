@@ -4610,3 +4610,26 @@ body {
 .shareholder-margin-percentiles [hidden] { display:none !important; }
 
 .film-financing-inactive { color:#8a5b22; font-size:11px; }
+/* A fixed-width four-column report remains readable on a phone in portrait. */
+.industry-drawdown-dialog { width: min(760px, calc(100vw - 20px)); max-width: calc(100vw - 20px); max-height: 90dvh; padding: 0; border: 0; border-radius: 16px; color: #1e293b; background: #fff; }
+.industry-drawdown-dialog::backdrop { background: #0f172a88; }
+.industry-drawdown-panel { padding: 18px; }
+.industry-drawdown-controls { display: flex; gap: 8px; margin: 14px 0; }
+.industry-drawdown-controls select, .industry-drawdown-controls input { min-width: 0; width: 50%; padding: 9px 6px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #1e293b; font-size: 14px; }
+.industry-drawdown-summary, .industry-drawdown-note { line-height: 1.65; font-size: 13px; color: #475569; }
+.industry-drawdown-note { color: #64748b; }
+.industry-drawdown-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+.industry-drawdown-table th, .industry-drawdown-table td { padding: 10px 3px; border-bottom: 1px solid #e2e8f0; text-align: right; vertical-align: top; overflow-wrap: anywhere; }
+.industry-drawdown-table th:first-child { width: 31%; text-align: left; }
+.industry-drawdown-table small { display: block; font-size: 10px; font-weight: 400; color: #64748b; margin-top: 5px; }
+.industry-drawdown-table .industry-drawdown-warning { color: #92400e; }
+.industry-drawdown-sort { padding: 3px 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.industry-drawdown-sort:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.industry-drawdown-deep { color: #047857; font-weight: 700; }
+.industry-drawdown-preview { margin-bottom: 16px; }
+.industry-drawdown-preview > div { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+@media (max-width: 400px) {
+  .industry-drawdown-panel { padding: 12px 8px; }
+  .industry-drawdown-table { font-size: 12px; }
+  .industry-drawdown-table small { font-size: 9px; }
+}

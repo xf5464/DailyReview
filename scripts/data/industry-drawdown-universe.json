@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-10",
+  "members": [
+    {
+      "code": "SH.LIST0948",
+      "name": "国有大型银行Ⅱ"
+    },
+    {
+      "code": "SH.LIST0949",
+      "name": "股份制银行Ⅱ"
+    },
+    {
+      "code": "SH.LIST0950",
+      "name": "城商行Ⅱ"
+    },
+    {
+      "code": "SH.LIST0951",
+      "name": "农商行Ⅱ"
+    },
+    {
+      "code": "SH.LIST0943",
+      "name": "旅游零售Ⅱ"
+    },
+    {
+      "code": "SH.LIST0973",
+      "name": "个护用品"
+    },
+    {
+      "code": "SH.LIST0918",
+      "name": "普钢"
+    },
+    {
+      "code": "SH.LIST0926",
+      "name": "小家电"
+    },
+    {
+      "code": "SH.LIST0044",
+      "name": "贵金属"
+    },
+    {
+      "code": "SH.LIST0053",
+      "name": "饲料"
+    },
+    {
+      "code": "SH.LIST0917",
+      "name": "冶钢原料"
+    },
+    {
+      "code": "SH.LIST0079",
+      "name": "装修建材"
+    },
+    {
+      "code": "SH.LIST0027",
+      "name": "化学纤维"
+    },
+    {
+      "code": "SH.LIST0083",
+      "name": "燃气Ⅱ"
+    },
+    {
+      "code": "SH.LIST0962",
+      "name": "广告营销"
+    },
+    {
+      "code": "SH.LIST0066",
+      "name": "农产品加工"
+    },
+    {
+      "code": "SH.LIST0035",
+      "name": "航天装备Ⅱ"
+    },
+    {
+      "code": "SH.LIST0970",
+      "name": "油服工程"
+    },
+    {
+      "code": "SH.LIST0967",
+      "name": "煤炭开采"
+    },
+    {
+      "code": "SH.LIST0928",
+      "name": "照明设备Ⅱ"
+    },
+    {
+      "code": "SH.LIST0952",
+      "name": "工程咨询服务Ⅱ"
+    },
+    {
+      "code": "SH.LIST0078",
+      "name": "其他电子Ⅱ"
+    },
+    {
+      "code": "SH.LIST0007",
+      "name": "玻璃玻纤"
+    },
+    {
+      "code": "SH.LIST0057",
+      "name": "水泥"
+    },
+    {
+      "code": "SH.LIST0039",
+      "name": "化学原料"
+    },
+    {
+      "code": "SH.LIST0075",
+      "name": "专用设备"
+    },
+    {
+      "code": "SH.LIST0958",
+      "name": "军工电子Ⅱ"
+    },
+    {
+      "code": "SH.LIST0065",
+      "name": "橡胶"
+    },
+    {
+      "code": "SH.LIST0971",
+      "name": "炼化及贸易"
+    },
+    {
+      "code": "SH.LIST0403",
+      "name": "装修装饰Ⅱ"
+    },
+    {
+      "code": "SH.LIST0930",
+      "name": "其他家电Ⅱ"
+    },
+    {
+      "code": "SH.LIST0401",
+      "name": "专业工程"
+    },
+    {
+      "code": "SH.LIST0966",
+      "name": "电视广播Ⅱ"
+    },
+    {
+      "code": "SH.LIST0099",
+      "name": "轨交设备Ⅱ"
+    },
+    {
+      "code": "SH.LIST0003",
+      "name": "包装印刷"
+    },
+    {
+      "code": "SH.LIST0402",
+      "name": "专业连锁Ⅱ"
+    },
+    {
+      "code": "SH.LIST0011",
+      "name": "养殖业"
+    },
+    {
+      "code": "SH.LIST0920",
+      "name": "能源金属"
+    },
+    {
+      "code": "SH.LIST0073",
+      "name": "综合Ⅱ"
+    },
+    {
+      "code": "SH.LIST0929",
+      "name": "家电零部件Ⅱ"
+    },
+    {
+      "code": "SH.LIST0001",
+      "name": "白色家电"
+    },
+    {
+      "code": "SH.LIST0063",
+      "name": "林业Ⅱ"
+    },
+    {
+      "code": "SH.LIST0957",
+      "name": "自动化设备"
+    },
+    {
+      "code": "SH.LIST0916",
+      "name": "非金属材料Ⅱ"
+    },
+    {
+      "code": "SH.LIST0033",
+      "name": "航空装备Ⅱ"
+    },
+    {
+      "code": "SH.LIST0914",
+      "name": "农业综合Ⅱ"
+    },
+    {
+      "code": "SH.LIST0086",
+      "name": "黑色家电"
+    },
+    {
+      "code": "SH.LIST0935",
+      "name": "调味发酵品Ⅱ"
+    },
+    {
+      "code": "SH.LIST0047",
+      "name": "证券Ⅱ"
+    },
+    {
+      "code": "SH.LIST0006",
+      "name": "电力"
+    },
+    {
+      "code": "SH.LIST0095",
+      "name": "渔业"
+    },
+    {
+      "code": "SH.LIST0008",
+      "name": "多元金融"
+    },
+    {
+      "code": "SH.LIST0974",
+      "name": "化妆品"
+    },
+    {
+      "code": "SH.LIST0400",
+      "name": "种植业"
+    },
+    {
+      "code": "SH.LIST0004",
+      "name": "物流"
+    },
+    {
+      "code": "SH.LIST0936",
+      "name": "饰品"
+    },
+    {
+      "code": "SH.LIST0005",
+      "name": "航海装备Ⅱ"
+    },
+    {
+      "code": "SH.LIST0919",
+      "name": "特钢Ⅱ"
+    },
+    {
+      "code": "SH.LIST0080",
+      "name": "摩托车及其他"
+    },
+    {
+      "code": "SH.LIST0040",
+      "name": "贸易Ⅱ"
+    },
+    {
+      "code": "SH.LIST0961",
+      "name": "游戏Ⅱ"
+    },
+    {
+      "code": "SH.LIST0927",
+      "name": "厨卫电器"
+    },
+    {
+      "code": "SH.LIST0028",
+      "name": "房屋建设Ⅱ"
+    },
+    {
+      "code": "SH.LIST0013",
+      "name": "纺织制造"
+    },
+    {
+      "code": "SH.LIST0945",
+      "name": "专业服务"
+    },
+    {
+      "code": "SH.LIST0052",
+      "name": "金属新材料"
+    },
+    {
+      "code": "SH.LIST0944",
+      "name": "体育Ⅱ"
+    },
+    {
+      "code": "SH.LIST0041",
+      "name": "化学制品"
+    },
+    {
+      "code": "SH.LIST0937",
+      "name": "文娱用品"
+    },
+    {
+      "code": "SH.LIST0031",
+      "name": "工业金属"
+    },
+    {
+      "code": "SH.LIST0032",
+      "name": "光学光电子"
+    },
+    {
+      "code": "SH.LIST0076",
+      "name": "造纸"
+    },
+    {
+      "code": "SH.LIST0091",
+      "name": "一般零售"
+    },
+    {
+      "code": "SH.LIST0089",
+      "name": "通用设备"
+    },
+    {
+      "code": "SH.LIST0014",
+      "name": "地面兵装Ⅱ"
+    },
+    {
+      "code": "SH.LIST0096",
+      "name": "元件"
+    },
+    {
+      "code": "SH.LIST0020",
+      "name": "其他电源设备Ⅱ"
+    },
+    {
+      "code": "SH.LIST0017",
+      "name": "电机Ⅱ"
+    },
+    {
+      "code": "SH.LIST0915",
+      "name": "农化制品"
+    },
+    {
+      "code": "SH.LIST0058",
+      "name": "塑料"
+    },
+    {
+      "code": "SH.LIST0632",
+      "name": "服装家纺"
+    },
+    {
+      "code": "SH.LIST0959",
+      "name": "IT服务Ⅱ"
+    },
+    {
+      "code": "SH.LIST0969",
+      "name": "油气开采Ⅱ"
+    },
+    {
+      "code": "SH.LIST0051",
+      "name": "家居用品"
+    },
+    {
+      "code": "SH.LIST0968",
+      "name": "焦炭Ⅱ"
+    },
+    {
+      "code": "SH.LIST0045",
+      "name": "基础建设"
+    },
+    {
+      "code": "SH.LIST0077",
+      "name": "保险Ⅱ"
+    },
+    {
+      "code": "SH.LIST0025",
+      "name": "动物保健Ⅱ"
+    },
+    {
+      "code": "SH.LIST0090",
+      "name": "小金属"
+    },
+    {
+      "code": "SH.LIST0941",
+      "name": "房地产服务"
+    },
+    {
+      "code": "SH.LIST0082",
+      "name": "汽车服务"
+    },
+    {
+      "code": "SH.LIST0026",
+      "name": "房地产开发"
+    },
+    {
+      "code": "SH.LIST0960",
+      "name": "软件开发"
+    },
+    {
+      "code": "SH.LIST0933",
+      "name": "饮料乳品"
+    },
+    {
+      "code": "SH.LIST0942",
+      "name": "互联网电商"
+    },
+    {
+      "code": "SH.LIST0953",
+      "name": "光伏设备"
+    },
+    {
+      "code": "SH.LIST0939",
+      "name": "航空机场"
+    },
+    {
+      "code": "SH.LIST0931",
+      "name": "白酒Ⅱ"
+    },
+    {
+      "code": "SH.LIST0954",
+      "name": "电池"
+    },
+    {
+      "code": "SH.LIST0071",
+      "name": "医药商业"
+    },
+    {
+      "code": "SH.LIST0972",
+      "name": "环境治理"
+    },
+    {
+      "code": "SH.LIST0002",
+      "name": "半导体"
+    },
+    {
+      "code": "SH.LIST0925",
+      "name": "商用车"
+    },
+    {
+      "code": "SH.LIST0975",
+      "name": "医疗美容"
+    },
+    {
+      "code": "SH.LIST0934",
+      "name": "休闲食品"
+    },
+    {
+      "code": "SH.LIST0088",
+      "name": "通信服务"
+    },
+    {
+      "code": "SH.LIST0923",
+      "name": "电子化学品Ⅱ"
+    },
+    {
+      "code": "SH.LIST0977",
+      "name": "风电设备"
+    },
+    {
+      "code": "SH.LIST0924",
+      "name": "乘用车"
+    },
+    {
+      "code": "SH.LIST0940",
+      "name": "航运港口"
+    },
+    {
+      "code": "SH.LIST0042",
+      "name": "化学制药"
+    },
+    {
+      "code": "SH.LIST0048",
+      "name": "汽车零部件"
+    },
+    {
+      "code": "SH.LIST0964",
+      "name": "数字媒体"
+    },
+    {
+      "code": "SH.LIST0061",
+      "name": "通信设备"
+    },
+    {
+      "code": "SH.LIST0092",
+      "name": "医疗器械"
+    },
+    {
+      "code": "SH.LIST0049",
+      "name": "计算机设备"
+    },
+    {
+      "code": "SH.LIST0022",
+      "name": "消费电子"
+    },
+    {
+      "code": "SH.LIST0059",
+      "name": "生物制品"
+    },
+    {
+      "code": "SH.LIST0965",
+      "name": "出版"
+    },
+    {
+      "code": "SH.LIST0947",
+      "name": "教育"
+    },
+    {
+      "code": "SH.LIST0932",
+      "name": "非白酒"
+    },
+    {
+      "code": "SH.LIST0976",
+      "name": "旅游及景区"
+    },
+    {
+      "code": "SH.LIST0946",
+      "name": "酒店餐饮"
+    },
+    {
+      "code": "SH.LIST0068",
+      "name": "医疗服务"
+    },
+    {
+      "code": "SH.LIST0955",
+      "name": "电网设备"
+    },
+    {
+      "code": "SH.LIST0055",
+      "name": "食品加工"
+    },
+    {
+      "code": "SH.LIST0978",
+      "name": "环保设备Ⅱ"
+    },
+    {
+      "code": "SH.LIST0963",
+      "name": "影视院线"
+    },
+    {
+      "code": "SH.LIST0938",
+      "name": "铁路公路"
+    },
+    {
+      "code": "SH.LIST0956",
+      "name": "工程机械"
+    },
+    {
+      "code": "SH.LIST0074",
+      "name": "中药Ⅱ"
+    }
+  ]
+}

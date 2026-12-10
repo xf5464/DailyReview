@@ -17,6 +17,7 @@
   var pePercentileLoads = new Map();
 
   var CHART_IDS = [
+    'aShareIndustryDrawdown',
     'ngaDailyTopics', 'ngaDailyReplies',
     'marginTradeInvestors', 'marginAverageGuarantee', 'marginMarketCapRatio', 'marginTotalBalance', 'marginTradeRatio', 'marginDebtInvestors',
     'aSharePe', 'shTurnoverRate', 'szTurnoverRate',
@@ -28,6 +29,7 @@
   ];
 
   var TITLES = {
+    aShareIndustryDrawdown: '行业高点回撤',
     ngaDailyTopics: 'NGA 每日新帖',
     ngaDailyReplies: 'NGA 新帖累计回复',
     marginTradeInvestors: '参与交易的投资者数量',
@@ -84,6 +86,7 @@
   };
 
   var CATEGORIES = {
+    aShareIndustryDrawdown: 'A股行业',
     ngaDailyTopics: '论坛活跃度',
     ngaDailyReplies: '论坛活跃度',
     shTurnoverRate: '市场交易热度',
@@ -134,6 +137,7 @@
   };
 
   var DESCRIPTIONS = {
+    aShareIndustryDrawdown: '固定记录的131个富途行业指数。以当日收盘相对富途可用全历史最高盘中点位计算回撤，严格超过50%才入选；未核实与旧行情单独展示。',
     ngaDailyTopics: 'NGA 杂谈版（fid=510567）按北京时间统计每日新建主题数。今天为当日累计；缺失日期不补零；仅统计公开可见内容。',
     ngaDailyReplies: 'NGA 杂谈版（fid=510567）按发帖日分组，汇总这些新帖在采集时的累计回复数，含后续日期回复、不含首帖。历史值会更新；仅统计公开可见内容。',
     shTurnoverRate: '沪市主板A股与科创板成交额合计除以总市值合计，乘100%；不含B股，不是自由流通换手率。默认近三年中秩百分位，详情可改年数。',
@@ -370,6 +374,7 @@
       aShareMarginBalance: ['default', 'group_a_share'],
       aShareActiveMarketValueThs: ['default', 'group_a_share'],
       aShareIndustryConcentration: ['default', 'group_a_share'],
+      aShareIndustryDrawdown: ['default', 'group_a_share'],
       aShareSentimentThs: ['default', 'group_a_share'],
       aShareNewAccountsThs: ['default', 'group_a_share'],
       filmCinemaShareholders: ['default', 'group_a_share'],
@@ -2433,7 +2438,7 @@
   function createCard(chartId) {
     var source = chartById(chartId);
     var chart = filteredChart(source, refs.range.value);
-    if (source && source.chartType === 'economicCalendar') chart = Object.assign({}, source);
+    if (source && ['economicCalendar', 'industryDrawdownTable'].includes(source.chartType)) chart = Object.assign({}, source);
     var economicCalendarChart = chart && chart.chartType === 'economicCalendar';
     var calendarItems = economicCalendarChart ? selectedEconomicCalendarItems(chart) : [];
     var card = createElement('article', 'overall-chart-card');
@@ -2500,6 +2505,7 @@
     var stockTableChart = chart && chart.chartType === 'stockTable';
     var wideEtfTableChart = chart && chart.chartType === 'wideEtfTable';
     var valuationTableChart = chartId === 'aSharePe';
+    var industryDrawdown = chartId === 'aShareIndustryDrawdown';
     var availableStockRows = stockTableChart ? (chart.rows || []).filter(function (row) {
       return hasNumericValue(row.latestValue);
     }) : [];
@@ -2522,7 +2528,15 @@
       class: 'overall-chart', role: 'img', 'aria-label': TITLES[chartId] + '曲线'
     });
     var cardStockTable = null;
-    if (filmFinancing) {
+    if (industryDrawdown) {
+      cardStockTable = createElement('div', 'industry-drawdown-card');
+      if (chart && Array.isArray(chart.rows)) {
+        summary.textContent = '当日收盘较历史最高点回撤超过50%的行业指数';
+        window.IndustryDrawdownView.renderCard(cardStockTable, chart, function () { showDetail(chartId); });
+      } else {
+        cardStockTable.textContent = chart && chart.error || '行业回撤数据尚未加载';
+      }
+    } else if (filmFinancing) {
       cardStockTable = createElement('div', 'film-financing-card');
       var openFinancing = createElement('button', 'secondary-button', '查看电影融资');
       openFinancing.type = 'button';
@@ -2570,7 +2584,7 @@
       supplementLink.rel = 'noopener noreferrer';
       sourceLine.append(supplementLink);
     }
-    card.append(header, summary, filmFinancing || stockTableChart || wideEtfTableChart || valuationTableChart ? cardStockTable : svg, sourceLine);
+    card.append(header, summary, industryDrawdown || filmFinancing || stockTableChart || wideEtfTableChart || valuationTableChart ? cardStockTable : svg, sourceLine);
 
     card.addEventListener('dragstart', function (event) {
       draggedChartId = chartId;
@@ -2953,6 +2967,13 @@
   }
 
   function showDetail(id) {
+    if (id === 'aShareIndustryDrawdown') {
+      loadChartById(id).then(function (chart) {
+        if (chart && Array.isArray(chart.rows)) window.IndustryDrawdownView.open(chart);
+        else window.alert(chart && chart.error || '行业回撤数据尚未加载');
+      });
+      return;
+    }
     if (id === 'shTurnoverRate' || id === 'szTurnoverRate') {
       if (peHistoryController) peHistoryController.abort();
       ++peHistoryRequestId;

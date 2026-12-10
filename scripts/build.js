@@ -442,12 +442,13 @@ function addAssetVersions() {
   const stylesVersion = versionFor('styles.css');
   const marginThreshold = require('../site/film-margin-condition').threshold(process.env.CHINA_FILM_MARGIN_CHANGE_THRESHOLD);
   const shellVersion = contentHash([
-    'index.html', 'styles.css', 'app.js', 'film-margin-condition.js', 'forecast-gold-trend.js', 'forecast-ism-new-orders.js', 'fund-crowding-view.js', 'vendor/fflate.min.js', 'service-worker.js', 'manifest.webmanifest',
+    'index.html', 'styles.css', 'app.js', 'industry-drawdown-view.js', 'film-margin-condition.js', 'forecast-gold-trend.js', 'forecast-ism-new-orders.js', 'fund-crowding-view.js', 'vendor/fflate.min.js', 'service-worker.js', 'manifest.webmanifest',
     'toy-icon-a1190c863e-180.png', 'toy-icon-a1190c863e-192.png', 'toy-icon-a1190c863e-512.png',
   ].map((fileName) => fs.readFileSync(path.join(outputDirectory, fileName))).join('\n') + ':' + marginThreshold);
   const html = fs.readFileSync(indexPath, 'utf8')
     .replace('href="styles.css"', `href="styles.css?v=${stylesVersion}"`)
     .replace('src="fund-crowding-view.js"', `src="fund-crowding-view.js?v=${versionFor('fund-crowding-view.js')}"`)
+    .replace('src="industry-drawdown-view.js"', `src="industry-drawdown-view.js?v=${versionFor('industry-drawdown-view.js')}"`)
     .replace('name="china-film-margin-threshold" content="2000"', `name="china-film-margin-threshold" content="${marginThreshold}"`)
     .replace('src="film-margin-condition.js"', `src="film-margin-condition.js?v=${versionFor('film-margin-condition.js')}"`)
     .replace('src="app.js"', `src="app.js?v=${appVersion}"`)
@@ -534,6 +535,9 @@ async function build() {
     }
   });
   writeJson(historyCachePath, { schemaVersion: 1, charts: nextChartCache });
+  // Like the financing snapshots below, this dataset is refreshed separately.
+  // Keep it outside the macro collector/cache and its incremental policy report.
+  outlook.charts.push(require('./industry-drawdown').readChart());
   // Financing-market charts are loaded from a separately refreshed official snapshot.
   // Missing observations remain empty instead of being fabricated or copied from
   // unrelated financing-balance statistics.
