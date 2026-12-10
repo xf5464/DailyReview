@@ -29,13 +29,18 @@ jobs:
     if: ${{ !cancelled() }}
     uses: ./.github/workflows/refresh-a-share-turnover.yml
     secrets: inherit
-  reader:
+  industry_etf:
     needs: turnover
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/refresh-industry-etf.yml
+    secrets: inherit
+  reader:
+    needs: industry_etf
     if: ${{ !cancelled() }}
     uses: ./.github/workflows/refresh-reader.yml
     secrets: inherit
   publish:
-    needs: [film, financing, turnover, reader]
+    needs: [film, financing, turnover, industry_etf, reader]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:

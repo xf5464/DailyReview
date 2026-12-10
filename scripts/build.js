@@ -494,6 +494,8 @@ async function build() {
   }
   publishDataset('filmStockMargin', 'film-stock-margin.json',
     fs.readFileSync(path.join(__dirname, 'data', 'film-stock-margin.json')));
+  publishDataset('industryEtf', 'industry-etf.json',
+    fs.readFileSync(path.join(__dirname, 'data', 'industry-etf.json')));
 
 
   process.stdout.write('Fetching the 30-year macro dataset...\n');

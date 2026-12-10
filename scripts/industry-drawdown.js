@@ -46,7 +46,7 @@ function buildChart(source, baseline, options = {}) {
   });
   const verified = rows.filter(row => row.status === 'verified');
   const matched = verified.filter(row => rules.matches(row, 50, 12));
-  return { id: ID, title: '行业高点回撤', chartType: 'industryDrawdownTable', frequency: '日度',
+  const chart = { id: ID, title: '行业高点回撤', chartType: 'industryDrawdownTable', frequency: '日度',
     unit: '个', decimals: 0, disablePercentile: true, asOf, highBasis: 'highest-close',
     sourceName: '东方财富行业板块 / 复用行业资金集中度历史', sourceUrl: SOURCE_URL,
     threshold: 50, windowMonths: 12, totalCount: rows.length, verifiedCount: verified.length,
@@ -54,6 +54,8 @@ function buildChart(source, baseline, options = {}) {
     items: asOf ? [{ date: asOf, value: matched.length }] : [], error: asOf ? null : '暂无行业历史数据',
     partial: verified.length !== rows.length, dataFallback: Boolean(source?.dataFallback),
     historyNote: '历史最高收盘取现有同口径历史范围，各板块覆盖起点见明细，不是盘中最高点。' };
+  const etfModule = require('./industry-etf');
+  return etfModule.attach(chart, options.etfSnapshot === undefined ? etfModule.readSnapshot() : options.etfSnapshot);
 }
 
 if (require.main === module) {
