@@ -11,6 +11,8 @@ const APP_SHELL = [
   'index.html',
   'styles.css',
   'app.js',
+  'industry-drawdown-view.js',
+  'industry-drawdown-rules.js',
   'film-margin-condition.js',
   'fund-crowding-view.js',
   'vendor/fflate.min.js',

@@ -1,0 +1,152 @@
+(function (root) {
+  'use strict';
+  var rules = typeof module !== 'undefined' && module.exports ? require('./industry-drawdown-rules') : root.IndustryDrawdownRules;
+  function selectRows(chart, mode, query, key, descending, threshold, months) {
+    var text = String(query || '').trim().toLowerCase();
+    return (chart && chart.rows || []).map(function (row) {
+      return Object.assign({}, row, { peakAgeDays: rules.ageDays(row.highDate, row.date) });
+    }).filter(function (row) {
+      return (mode === 'all' || (mode === 'unavailable' ? row.status !== 'verified' :
+        rules.matches(row, threshold, months))) &&
+        (!text || (row.name + ' ' + row.code).toLowerCase().includes(text));
+    }).slice().sort(function (a, b) {
+      var left = a[key], right = b[key];
+      var leftMissing = left === null || left === undefined;
+      var rightMissing = right === null || right === undefined;
+      if (leftMissing !== rightMissing) return leftMissing ? 1 : -1;
+      var value = typeof left === 'number' && typeof right === 'number' ? left - right :
+        String(left || '').localeCompare(String(right || ''), 'zh-CN');
+      return (descending ? -value : value) || a.code.localeCompare(b.code);
+    });
+  }
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function integer(value) {
+    return typeof value === 'number' && Number.isFinite(value) ? value.toLocaleString('zh-CN', { maximumFractionDigits: 0 }) : '--';
+  }
+  function reason(row) {
+    if (row.error === 'invalid_history') return '历史数据异常';
+    if (row.error === 'missing_history') return '历史数据缺失';
+    return row.status === 'stale' ? '非本期行情' : '行情未能核实';
+  }
+  function table(rows, key, descending, onSort, threshold, months) {
+    var result = element('table', 'industry-drawdown-table');
+    var head = element('thead');
+    var header = element('tr');
+    [['name', '行业指数'], ['close', '收盘'], ['high', '最高收盘'], ['drawdown', '回撤'], ['peakAgeDays', '距高点时间']].forEach(function (column) {
+      var th = element('th');
+      th.scope = 'col';
+      if (key === column[0]) th.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+      var button = element('button', 'industry-drawdown-sort', column[1] +
+        (key === column[0] ? descending ? ' ↓' : ' ↑' : ''));
+      button.type = 'button';
+      button.addEventListener('click', function () { onSort(column[0]); });
+      th.append(button); header.append(th);
+    });
+    head.append(header); result.append(head);
+    var body = element('tbody');
+    rows.forEach(function (row) {
+      var tr = element('tr');
+      var name = element('th', '', row.name);
+      name.scope = 'row';
+      var source = element('small', '', row.code);
+      name.append(source);
+      if (row.status !== 'verified') name.append(element('small', 'industry-drawdown-warning', reason(row)));
+      var close = element('td', '', integer(row.close));
+      if (row.date) close.append(element('small', '', row.date));
+      var high = element('td', '', integer(row.high));
+      if (row.high !== null) {
+        high.append(element('small', '', row.highDate || '日期暂缺'));
+        high.title = '东方财富历史覆盖：' + row.coverageStart + ' 至 ' + row.coverageEnd;
+      }
+      var age = element('td', 'industry-drawdown-age', rules.ageLabel(row.highDate, row.date));
+      if (row.peakAgeDays !== null) age.title = row.highDate + ' 至 ' + row.date + '，共' + row.peakAgeDays + '天';
+      tr.append(name, close, high, element('td', rules.matches(row, threshold, months) ? 'industry-drawdown-deep' : '',
+        typeof row.drawdown === 'number' ? row.drawdown.toFixed(2) + '%' : '--'), age);
+      body.append(tr);
+    });
+    if (!rows.length) {
+      var empty = element('td', 'empty-cell', '当前筛选无符合项目');
+      empty.colSpan = 5;
+      var line = element('tr'); line.append(empty); body.append(line);
+    }
+    result.append(body); return result;
+  }
+  function summary(chart, threshold, months) {
+    var selected = rules.options(threshold, months);
+    var windowLabel = rules.windows.find(function (item) { return item.months === selected.months; }).label;
+    var count = selectRows(chart, 'matched', '', 'drawdown', true, selected.threshold, selected.months).length;
+    return '数据日期 ' + chart.asOf + ' · 已核实 ' + chart.verifiedCount + '/' + chart.totalCount +
+      ' · 回撤≥' + selected.threshold + '%且距高点≤' + windowLabel + '：' + count + '个 · 未核实 ' + chart.unavailableCount + '个';
+  }
+  function renderCard(target, chart, onOpen) {
+    target.replaceChildren(element('p', 'industry-drawdown-summary', summary(chart)));
+    var rows = selectRows(chart, 'matched', '', 'drawdown', true).slice(0, 5);
+    var list = element('div', 'industry-drawdown-preview');
+    rows.forEach(function (row) {
+      var line = element('div');
+      line.append(element('span', '', row.name), element('strong', 'industry-drawdown-deep', row.drawdown.toFixed(2) + '%'));
+      list.append(line);
+    });
+    if (!rows.length) list.append(element('p', '', '已核实板块中暂无回撤≥50%且距高点≤1年的项目'));
+    var button = element('button', 'secondary-button', '查看全部行业回撤');
+    button.type = 'button'; button.addEventListener('click', onOpen);
+    target.append(list, button);
+  }
+  function open(chart) {
+    var existing = document.getElementById('industryDrawdownDialog');
+    if (existing) existing.remove();
+    var dialog = element('dialog', 'industry-drawdown-dialog');
+    dialog.id = 'industryDrawdownDialog'; dialog.setAttribute('aria-labelledby', 'industryDrawdownTitle');
+    var panel = element('div', 'industry-drawdown-panel');
+    var header = element('div', 'industry-detail-header');
+    var title = element('h2', '', '行业高点回撤'); title.id = 'industryDrawdownTitle';
+    var close = element('button', 'dialog-close-button', '×');
+    close.type = 'button'; close.setAttribute('aria-label', '关闭行业回撤');
+    close.addEventListener('click', function () { dialog.close(); });
+    header.append(title, close);
+    var controls = element('div', 'industry-drawdown-controls');
+    var mode = element('select'); mode.setAttribute('aria-label', '行业回撤筛选');
+    [['matched', '符合筛选条件'], ['all', '全部' + chart.totalCount + '个板块'], ['unavailable', '未核实 / 旧数据']].forEach(function (item) {
+      var option = element('option', '', item[1]); option.value = item[0]; mode.append(option);
+    });
+    var search = element('input'); search.type = 'search'; search.placeholder = '搜索行业或代码'; search.setAttribute('aria-label', '搜索行业或代码');
+    var thresholdLabel = element('label', '', '最小回撤');
+    var threshold = element('select'); threshold.setAttribute('aria-label', '最小回撤');
+    rules.thresholds.forEach(function (value) {
+      var option = element('option', '', value + '%'); option.value = String(value); threshold.append(option);
+    });
+    threshold.value = '50'; thresholdLabel.append(threshold);
+    var windowLabel = element('label', '', '距高点不超过');
+    var windowSelect = element('select'); windowSelect.setAttribute('aria-label', '距高点时间范围');
+    rules.windows.forEach(function (item) {
+      var option = element('option', '', item.label); option.value = String(item.months); windowSelect.append(option);
+    });
+    windowSelect.value = '12'; windowLabel.append(windowSelect);
+    controls.append(mode, search, thresholdLabel, windowLabel);
+    var status = element('p', 'industry-drawdown-summary', summary(chart)); status.setAttribute('role', 'status');
+    var note = element('p', 'industry-drawdown-note', '复用东方财富行业资金集中度的固定' + chart.totalCount +
+      '个板块与历史缓存。回撤＝1－收盘÷历史最高收盘；大于等于所选跌幅且高点日期距该行行情日不超过所选时长才入选。时间窗口不会重算历史高点。高点取现有完整历史范围，覆盖起点见高点提示。缺失或旧行情不参与筛选。');
+    var wrap = element('div'); var sortKey = 'drawdown'; var descending = true;
+    function render() {
+      var rows = selectRows(chart, mode.value, search.value, sortKey, descending, threshold.value, windowSelect.value);
+      status.textContent = summary(chart, threshold.value, windowSelect.value) + ' · 当前显示 ' + rows.length + '个';
+      threshold.disabled = windowSelect.disabled = mode.value !== 'matched';
+      wrap.replaceChildren(table(rows, sortKey, descending, function (key) {
+        descending = key === sortKey ? !descending : key !== 'name'; sortKey = key; render();
+      }, threshold.value, windowSelect.value));
+    }
+    mode.addEventListener('change', render); search.addEventListener('input', render);
+    threshold.addEventListener('change', render); windowSelect.addEventListener('change', render);
+    panel.append(header, status, note, controls, wrap); dialog.append(panel); document.body.append(dialog);
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+    render(); dialog.showModal(); close.focus({ preventScroll: true });
+  }
+  var api = { selectRows: selectRows, summary: summary, renderCard: renderCard, open: open };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.IndustryDrawdownView = api;
+})(typeof window !== 'undefined' ? window : globalThis);
