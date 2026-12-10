@@ -23,24 +23,24 @@ test('verifies actual tracked index and fund identity from the product disclosur
 });
 test('largest market cap wins across eligible industry indices, regardless of record order',async()=>{
  const previous={profiles:{159001:profile('159001'),159002:profile('159002')}};
- const result=await collect(previous,boards,{now,quotes:[quote('159001',20),quote('159002',100)],fetchImpl:()=>{throw Error('metadata should be cached');}});
+ const result=await collect(previous,boards,{now,includeSimilarity:false,quotes:[quote('159001',20),quote('159002',100)],fetchImpl:()=>{throw Error('metadata should be cached');}});
  assert.equal(result.rows[0].etf.code,'159002');assert.equal(result.rows[0].etf.marketCap,100);assert.equal(result.rows[1].status,'no_verified_match');
 });
 test('a failed larger candidate prevents claiming a smaller product is the largest',async()=>{
- const result=await collect({profiles:{159001:profile('159001')}},boards,{now,quotes:[quote('159001',10),quote('159002',100)],fetchImpl:async()=>{throw Error('timeout');}});
+ const result=await collect({profiles:{159001:profile('159001')}},boards,{now,includeSimilarity:false,quotes:[quote('159001',10),quote('159002',100)],fetchImpl:async()=>{throw Error('timeout');}});
  assert.equal(result.rows[0].status,'unavailable');assert.equal(result.rows[0].etf,null);
 });
 test('a similarly named ETF with a different index or overseas underlying is not a match',async()=>{
  const previous={profiles:{159001:profile('159001','中证银行指数'),159002:profile('159002','恒生电池指数',{fundType:'QDII-股票'}),159003:profile('159003')}};
- const result=await collect(previous,boards,{now,quotes:[quote('159001',500),quote('159002',400),quote('159003',30)]});
+ const result=await collect(previous,boards,{now,includeSimilarity:false,quotes:[quote('159001',500),quote('159002',400),quote('159003',30)]});
  assert.equal(result.rows[0].etf.code,'159003');
 });
 test('missing cap sorts before known caps and blocks ranking after index verification',async()=>{
- const result=await collect({profiles:{159001:profile('159001'),159002:profile('159002')}},boards,{now,quotes:[quote('159001',50),quote('159002',null)]});
+ const result=await collect({profiles:{159001:profile('159001'),159002:profile('159002')}},boards,{now,includeSimilarity:false,quotes:[quote('159001',50),quote('159002',null)]});
  assert.equal(result.rows[0].status,'unavailable');
 });
 test('future/old quote dates are never relabeled as the latest date',async()=>{
- const result=await collect({profiles:{159001:profile('159001'),159002:profile('159002')}},boards,{now,quotes:[quote('159001',50),quote('159002',100,'2026-12-11')]});
+ const result=await collect({profiles:{159001:profile('159001'),159002:profile('159002')}},boards,{now,includeSimilarity:false,quotes:[quote('159001',50),quote('159002',100,'2026-12-11')]});
  assert.equal(result.asOf,'2026-12-10');assert.equal(result.rows[0].status,'unavailable');
 });
 test('attached ETF dates stay independent of index dates and absence remains explicit',()=>{

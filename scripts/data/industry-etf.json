@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-10T12:42:52.868Z",
+  "checkedAt": "2026-12-10T13:08:52.147Z",
   "asOf": "2026-12-10",
   "source": "eastmoney",
   "ranking": "exchange-total-market-cap",
   "catalogueTotal": 1693,
-  "note": "相关行业ETF，实际跟踪指数不同于东方财富BK板块。按已定义行业候选范围内场内总市值比较，不使用成交额、份额或净资产代替。",
+  "note": "相关行业ETF，实际跟踪指数不同于东方财富BK板块。按已定义行业候选范围内场内总市值比较，不使用成交额、份额或净资产代替。 相近行业兜底基于完整成分/权重，先选覆盖率综合分最高指数，再选同指数市值最大ETF；数据日期独立披露。",
   "rows": [
     {
       "boardCode": "BK0734",
@@ -26,7 +26,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159755.html",
         "indexName": "国证新能源车电池指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159755.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 30
@@ -34,8 +34,46 @@
     {
       "boardCode": "BK1015",
       "industry": "能源金属",
-      "etf": null,
-      "status": "no_verified_match",
+      "etf": {
+        "code": "562800",
+        "name": "稀有金属ETF嘉实",
+        "marketCap": 3162907974,
+        "date": "2026-12-10",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh562800.html",
+        "indexName": "中证稀有金属主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_562800.html",
+        "matchKind": "similar-industry",
+        "similarity": {
+          "overlapCount": 8,
+          "boardCount": 12,
+          "indexCount": 50,
+          "boardCoverage": 0.6666666666666666,
+          "weightCoverage": 0.19689999999999996,
+          "jaccard": 0.14814814814814814,
+          "score": 0.3040104990929092,
+          "eligible": true,
+          "boardDate": "2026-12-10",
+          "indexDate": "2026-11-30",
+          "indexMembersDate": "2026-12-10",
+          "boardSourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1015&fields=f12%2Cf13%2Cf14",
+          "indexSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/930632closeweight.xls",
+          "matchedCodes": [
+            "000762",
+            "002192",
+            "002240",
+            "002460",
+            "002466",
+            "002738",
+            "002756",
+            "603799"
+          ]
+        },
+        "indexCode": "930632",
+        "comparisonScope": 7,
+        "comparisonPartial": false
+      },
+      "status": "verified",
       "candidateCount": 0
     },
     {
@@ -50,7 +88,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159870.html",
         "indexName": "细分化工",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159870.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 14
@@ -74,7 +112,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159870.html",
         "indexName": "细分化工",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159870.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 14
@@ -98,7 +136,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh560080.html",
         "indexName": "中证中药指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_560080.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 4
@@ -129,7 +167,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159326.html",
         "indexName": "中证电网设备主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159326.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 6
@@ -174,7 +212,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh562800.html",
         "indexName": "中证稀有金属主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_562800.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 13
@@ -191,7 +229,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159997.html",
         "indexName": "中证电子指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159997.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 2
@@ -208,7 +246,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159732.html",
         "indexName": "国证消费电子主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159732.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 7
@@ -239,7 +277,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh517520.html",
         "indexName": "中证沪深港黄金产业股票指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_517520.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 6
@@ -263,7 +301,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159566.html",
         "indexName": "国证储能电池指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159566.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 6
@@ -294,7 +332,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159565.html",
         "indexName": "中证汽车零部件主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159565.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 4
@@ -311,7 +349,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159859.html",
         "indexName": "国证生物医药指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159859.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 9
@@ -335,7 +373,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh512580.html",
         "indexName": "中证环保产业指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_512580.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 1
@@ -352,7 +390,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh512400.html",
         "indexName": "有色金属",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_512400.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 29
@@ -376,7 +414,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh561360.html",
         "indexName": "中证油气产业指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_561360.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 17
@@ -400,7 +438,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh515880.html",
         "indexName": "中证全指通信设备指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_515880.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 7
@@ -431,7 +469,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh515790.html",
         "indexName": "中证光伏产业指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_515790.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 17
@@ -455,7 +493,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159611.html",
         "indexName": "中证全指电力公用事业指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159611.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 23
@@ -486,7 +524,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159745.html",
         "indexName": "中证全指建筑材料指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159745.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 3
@@ -503,7 +541,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159865.html",
         "indexName": "中证畜牧养殖指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159865.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 26
@@ -527,7 +565,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh516840.html",
         "indexName": "中证全指汽车指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_516840.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 3
@@ -551,7 +589,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159745.html",
         "indexName": "中证全指建筑材料指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159745.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 3
@@ -568,7 +606,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159998.html",
         "indexName": "中证计算机主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159998.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 3
@@ -592,7 +630,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159883.html",
         "indexName": "中证全指医疗器械指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159883.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 8
@@ -609,7 +647,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159869.html",
         "indexName": "中证动漫游戏指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159869.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 4
@@ -626,7 +664,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh563010.html",
         "indexName": "中证电信主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_563010.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 3
@@ -657,7 +695,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159996.html",
         "indexName": "中证全指家用电器指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159996.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 11
@@ -674,7 +712,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz158027.html",
         "indexName": "中证工业互联网主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_158027.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 11
@@ -698,7 +736,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159159.html",
         "indexName": "中证全指公用事业指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159159.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 4
@@ -729,7 +767,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159852.html",
         "indexName": "中证软件服务指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159852.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 18
@@ -746,7 +784,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh516910.html",
         "indexName": "中证现代物流指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_516910.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 2
@@ -763,7 +801,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh560280.html",
         "indexName": "中证工程机械主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_560280.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 15
@@ -780,7 +818,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh516970.html",
         "indexName": "中证基建工程指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_516970.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 4
@@ -797,7 +835,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh515210.html",
         "indexName": "中证钢铁指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_515210.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 1
@@ -828,7 +866,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159736.html",
         "indexName": "中证食品饮料指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159736.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 15
@@ -852,7 +890,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh588170.html",
         "indexName": "上证科创板半导体材料设备主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_588170.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 49
@@ -883,7 +921,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh512880.html",
         "indexName": "中证全指证券公司指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_512880.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 27
@@ -900,7 +938,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh512200.html",
         "indexName": "中证全指房地产指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_512200.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 9
@@ -924,7 +962,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh512800.html",
         "indexName": "中证银行指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_512800.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 15
@@ -955,7 +993,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh512980.html",
         "indexName": "中证传媒指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_512980.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 4
@@ -972,7 +1010,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh515220.html",
         "indexName": "中证煤炭指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_515220.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 1
@@ -989,7 +1027,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159227.html",
         "indexName": "国证航天航空行业指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159227.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 9
@@ -1013,7 +1051,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh560710.html",
         "indexName": "中证智选船舶产业指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_560710.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 1
@@ -1037,7 +1075,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sz159766.html",
         "indexName": "中证旅游主题指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_159766.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 2
@@ -1054,7 +1092,7 @@
         "quoteUrl": "https://quote.eastmoney.com/sh512690.html",
         "indexName": "中证酒指数",
         "profileUrl": "https://fundf10.eastmoney.com/jbgk_512690.html",
-        "matchKind": "related-industry"
+        "matchKind": "same-industry"
       },
       "status": "verified",
       "candidateCount": 1
@@ -1301,6 +1339,14 @@
       "checkedAt": "2026-12-10T12:40:40.215Z",
       "sourceUrl": "https://fundf10.eastmoney.com/jbgk_159883.html"
     },
+    "159938": {
+      "code": "159938",
+      "indexName": "中证全指医药卫生指数",
+      "fundType": "指数型-股票",
+      "fullName": "广发中证全指医药卫生交易型开放式指数证券投资基金",
+      "checkedAt": "2026-12-10T13:05:31.042Z",
+      "sourceUrl": "https://fundf10.eastmoney.com/jbgk_159938.html"
+    },
     "159996": {
       "code": "159996",
       "indexName": "中证全指家用电器指数",
@@ -1324,6 +1370,22 @@
       "fullName": "天弘中证计算机主题交易型开放式指数证券投资基金",
       "checkedAt": "2026-12-10T12:40:40.215Z",
       "sourceUrl": "https://fundf10.eastmoney.com/jbgk_159998.html"
+    },
+    "512010": {
+      "code": "512010",
+      "indexName": "沪深300医药卫生指数",
+      "fundType": "指数型-股票",
+      "fullName": "易方达沪深300医药卫生交易型开放式指数证券投资基金",
+      "checkedAt": "2026-12-10T13:05:31.042Z",
+      "sourceUrl": "https://fundf10.eastmoney.com/jbgk_512010.html"
+    },
+    "512170": {
+      "code": "512170",
+      "indexName": "中证医疗指数",
+      "fundType": "指数型-股票",
+      "fullName": "华宝中证医疗交易型开放式指数证券投资基金",
+      "checkedAt": "2026-12-10T13:05:31.042Z",
+      "sourceUrl": "https://fundf10.eastmoney.com/jbgk_512170.html"
     },
     "512200": {
       "code": "512200",
@@ -1573,5 +1635,4406 @@
       "checkedAt": "2026-12-10T12:40:40.215Z",
       "sourceUrl": "https://fundf10.eastmoney.com/jbgk_588170.html"
     }
+  },
+  "similarityVersion": 1,
+  "similarityEvidence": {
+    "indices": {
+      "399989": {
+        "indexCode": "399989",
+        "indexName": "中证医疗指数",
+        "date": "2026-11-30",
+        "membersDate": "2026-12-10",
+        "members": [
+          {
+            "code": "002044",
+            "weight": 1.676
+          },
+          {
+            "code": "002223",
+            "weight": 2.093
+          },
+          {
+            "code": "002432",
+            "weight": 1.995
+          },
+          {
+            "code": "002821",
+            "weight": 3.749
+          },
+          {
+            "code": "002901",
+            "weight": 0.393
+          },
+          {
+            "code": "300003",
+            "weight": 1.804
+          },
+          {
+            "code": "300015",
+            "weight": 4.996
+          },
+          {
+            "code": "300049",
+            "weight": 1.393
+          },
+          {
+            "code": "300244",
+            "weight": 1.154
+          },
+          {
+            "code": "300253",
+            "weight": 1.395
+          },
+          {
+            "code": "300298",
+            "weight": 0.726
+          },
+          {
+            "code": "300347",
+            "weight": 2.796
+          },
+          {
+            "code": "300363",
+            "weight": 1.102
+          },
+          {
+            "code": "300529",
+            "weight": 1.066
+          },
+          {
+            "code": "300595",
+            "weight": 0.648
+          },
+          {
+            "code": "300633",
+            "weight": 0.471
+          },
+          {
+            "code": "300676",
+            "weight": 1.25
+          },
+          {
+            "code": "300677",
+            "weight": 2.562
+          },
+          {
+            "code": "300759",
+            "weight": 5.757
+          },
+          {
+            "code": "300760",
+            "weight": 10.821
+          },
+          {
+            "code": "300832",
+            "weight": 2.883
+          },
+          {
+            "code": "300888",
+            "weight": 0.804
+          },
+          {
+            "code": "300896",
+            "weight": 1.49
+          },
+          {
+            "code": "301267",
+            "weight": 0.415
+          },
+          {
+            "code": "301293",
+            "weight": 0.864
+          },
+          {
+            "code": "301363",
+            "weight": 0.454
+          },
+          {
+            "code": "600055",
+            "weight": 0.482
+          },
+          {
+            "code": "600529",
+            "weight": 1.434
+          },
+          {
+            "code": "600645",
+            "weight": 0.731
+          },
+          {
+            "code": "600763",
+            "weight": 1.303
+          },
+          {
+            "code": "603014",
+            "weight": 0.165
+          },
+          {
+            "code": "603127",
+            "weight": 2.132
+          },
+          {
+            "code": "603259",
+            "weight": 13.836
+          },
+          {
+            "code": "603301",
+            "weight": 1.308
+          },
+          {
+            "code": "603456",
+            "weight": 1.034
+          },
+          {
+            "code": "603658",
+            "weight": 0.799
+          },
+          {
+            "code": "603882",
+            "weight": 0.97
+          },
+          {
+            "code": "688016",
+            "weight": 0.737
+          },
+          {
+            "code": "688029",
+            "weight": 1.114
+          },
+          {
+            "code": "688050",
+            "weight": 0.684
+          },
+          {
+            "code": "688068",
+            "weight": 0.51
+          },
+          {
+            "code": "688114",
+            "weight": 1.633
+          },
+          {
+            "code": "688131",
+            "weight": 1.713
+          },
+          {
+            "code": "688271",
+            "weight": 6.956
+          },
+          {
+            "code": "688289",
+            "weight": 0.62
+          },
+          {
+            "code": "688301",
+            "weight": 2.099
+          },
+          {
+            "code": "688351",
+            "weight": 0.309
+          },
+          {
+            "code": "688363",
+            "weight": 0.949
+          },
+          {
+            "code": "688617",
+            "weight": 3.016
+          },
+          {
+            "code": "920982",
+            "weight": 0.707
+          }
+        ],
+        "complete": true,
+        "checkedAt": "2026-12-10T13:07:27.224Z",
+        "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/399989closeweight.xls",
+        "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/399989cons.xls"
+      },
+      "399995": {
+        "indexCode": "399995",
+        "indexName": "中证基建工程指数",
+        "date": "2026-11-30",
+        "membersDate": "2026-12-10",
+        "members": [
+          {
+            "code": "000032",
+            "weight": 1.328
+          },
+          {
+            "code": "000628",
+            "weight": 1.853
+          },
+          {
+            "code": "000928",
+            "weight": 0.869
+          },
+          {
+            "code": "001267",
+            "weight": 1.662
+          },
+          {
+            "code": "002051",
+            "weight": 0.729
+          },
+          {
+            "code": "002060",
+            "weight": 0.65
+          },
+          {
+            "code": "002061",
+            "weight": 0.826
+          },
+          {
+            "code": "002062",
+            "weight": 1.085
+          },
+          {
+            "code": "002081",
+            "weight": 1.645
+          },
+          {
+            "code": "002140",
+            "weight": 0.481
+          },
+          {
+            "code": "002163",
+            "weight": 0.732
+          },
+          {
+            "code": "002541",
+            "weight": 1.544
+          },
+          {
+            "code": "002761",
+            "weight": 0.865
+          },
+          {
+            "code": "002941",
+            "weight": 0.807
+          },
+          {
+            "code": "300048",
+            "weight": 0.874
+          },
+          {
+            "code": "300284",
+            "weight": 0.669
+          },
+          {
+            "code": "301091",
+            "weight": 0.63
+          },
+          {
+            "code": "301632",
+            "weight": 0.169
+          },
+          {
+            "code": "600039",
+            "weight": 4.387
+          },
+          {
+            "code": "600170",
+            "weight": 2.171
+          },
+          {
+            "code": "600284",
+            "weight": 0.609
+          },
+          {
+            "code": "600477",
+            "weight": 0.682
+          },
+          {
+            "code": "600496",
+            "weight": 0.918
+          },
+          {
+            "code": "600502",
+            "weight": 0.857
+          },
+          {
+            "code": "600629",
+            "weight": 1.535
+          },
+          {
+            "code": "600667",
+            "weight": 3.72
+          },
+          {
+            "code": "600820",
+            "weight": 2.179
+          },
+          {
+            "code": "600846",
+            "weight": 0.568
+          },
+          {
+            "code": "600970",
+            "weight": 1.816
+          },
+          {
+            "code": "601068",
+            "weight": 0.231
+          },
+          {
+            "code": "601117",
+            "weight": 5.026
+          },
+          {
+            "code": "601133",
+            "weight": 0.557
+          },
+          {
+            "code": "601186",
+            "weight": 5.173
+          },
+          {
+            "code": "601226",
+            "weight": 0.481
+          },
+          {
+            "code": "601390",
+            "weight": 8.44
+          },
+          {
+            "code": "601611",
+            "weight": 2.037
+          },
+          {
+            "code": "601618",
+            "weight": 3.548
+          },
+          {
+            "code": "601668",
+            "weight": 11.249
+          },
+          {
+            "code": "601669",
+            "weight": 7.385
+          },
+          {
+            "code": "601789",
+            "weight": 0.667
+          },
+          {
+            "code": "601800",
+            "weight": 4.089
+          },
+          {
+            "code": "601868",
+            "weight": 6.27
+          },
+          {
+            "code": "603098",
+            "weight": 0.407
+          },
+          {
+            "code": "603163",
+            "weight": 0.346
+          },
+          {
+            "code": "603257",
+            "weight": 0.306
+          },
+          {
+            "code": "603929",
+            "weight": 1.509
+          },
+          {
+            "code": "603979",
+            "weight": 3.595
+          },
+          {
+            "code": "605167",
+            "weight": 0.604
+          },
+          {
+            "code": "605289",
+            "weight": 0.817
+          },
+          {
+            "code": "605598",
+            "weight": 0.402
+          }
+        ],
+        "complete": true,
+        "checkedAt": "2026-12-10T13:07:40.200Z",
+        "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/399995closeweight.xls",
+        "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/399995cons.xls"
+      },
+      "930632": {
+        "indexCode": "930632",
+        "indexName": "中证稀有金属主题指数",
+        "date": "2026-11-30",
+        "membersDate": "2026-12-10",
+        "members": [
+          {
+            "code": "000060",
+            "weight": 1.532
+          },
+          {
+            "code": "000155",
+            "weight": 1.084
+          },
+          {
+            "code": "000629",
+            "weight": 1.226
+          },
+          {
+            "code": "000657",
+            "weight": 3.699
+          },
+          {
+            "code": "000762",
+            "weight": 0.718
+          },
+          {
+            "code": "000792",
+            "weight": 7.557
+          },
+          {
+            "code": "000795",
+            "weight": 0.549
+          },
+          {
+            "code": "000831",
+            "weight": 3.053
+          },
+          {
+            "code": "000960",
+            "weight": 2.209
+          },
+          {
+            "code": "000962",
+            "weight": 1.137
+          },
+          {
+            "code": "000970",
+            "weight": 0.923
+          },
+          {
+            "code": "001280",
+            "weight": 0.809
+          },
+          {
+            "code": "002056",
+            "weight": 1.312
+          },
+          {
+            "code": "002057",
+            "weight": 0.387
+          },
+          {
+            "code": "002149",
+            "weight": 1.125
+          },
+          {
+            "code": "002167",
+            "weight": 0.774
+          },
+          {
+            "code": "002176",
+            "weight": 1.238
+          },
+          {
+            "code": "002192",
+            "weight": 0.939
+          },
+          {
+            "code": "002240",
+            "weight": 1.358
+          },
+          {
+            "code": "002378",
+            "weight": 1.036
+          },
+          {
+            "code": "002428",
+            "weight": 4.081
+          },
+          {
+            "code": "002460",
+            "weight": 4.073
+          },
+          {
+            "code": "002466",
+            "weight": 3.605
+          },
+          {
+            "code": "002497",
+            "weight": 1.412
+          },
+          {
+            "code": "002738",
+            "weight": 2.457
+          },
+          {
+            "code": "002756",
+            "weight": 1.313
+          },
+          {
+            "code": "002978",
+            "weight": 0.323
+          },
+          {
+            "code": "300127",
+            "weight": 0.27
+          },
+          {
+            "code": "300224",
+            "weight": 0.764
+          },
+          {
+            "code": "300390",
+            "weight": 2.103
+          },
+          {
+            "code": "300748",
+            "weight": 1.627
+          },
+          {
+            "code": "300811",
+            "weight": 1.555
+          },
+          {
+            "code": "301622",
+            "weight": 0.206
+          },
+          {
+            "code": "600111",
+            "weight": 8.567
+          },
+          {
+            "code": "600206",
+            "weight": 2.703
+          },
+          {
+            "code": "600259",
+            "weight": 1.302
+          },
+          {
+            "code": "600366",
+            "weight": 0.744
+          },
+          {
+            "code": "600392",
+            "weight": 2.055
+          },
+          {
+            "code": "600456",
+            "weight": 0.687
+          },
+          {
+            "code": "600478",
+            "weight": 0.443
+          },
+          {
+            "code": "600549",
+            "weight": 4.013
+          },
+          {
+            "code": "600961",
+            "weight": 0.884
+          },
+          {
+            "code": "601958",
+            "weight": 1.613
+          },
+          {
+            "code": "603072",
+            "weight": 0.283
+          },
+          {
+            "code": "603663",
+            "weight": 0.902
+          },
+          {
+            "code": "603799",
+            "weight": 5.227
+          },
+          {
+            "code": "603993",
+            "weight": 11.57
+          },
+          {
+            "code": "688122",
+            "weight": 2.012
+          },
+          {
+            "code": "688190",
+            "weight": 0.302
+          },
+          {
+            "code": "688750",
+            "weight": 0.239
+          }
+        ],
+        "complete": true,
+        "checkedAt": "2026-12-10T13:05:46.578Z",
+        "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/930632closeweight.xls",
+        "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930632cons.xls"
+      },
+      "000819": {
+        "indexCode": "000819",
+        "indexName": "中证有色金属指数",
+        "date": "2026-11-30",
+        "membersDate": "2026-12-10",
+        "members": [
+          {
+            "code": "000060",
+            "weight": 0.927
+          },
+          {
+            "code": "000408",
+            "weight": 3.109
+          },
+          {
+            "code": "000426",
+            "weight": 1.932
+          },
+          {
+            "code": "000630",
+            "weight": 2.257
+          },
+          {
+            "code": "000657",
+            "weight": 2.238
+          },
+          {
+            "code": "000688",
+            "weight": 0.537
+          },
+          {
+            "code": "000737",
+            "weight": 0.585
+          },
+          {
+            "code": "000807",
+            "weight": 2.754
+          },
+          {
+            "code": "000831",
+            "weight": 1.848
+          },
+          {
+            "code": "000878",
+            "weight": 1.156
+          },
+          {
+            "code": "000933",
+            "weight": 2.144
+          },
+          {
+            "code": "000960",
+            "weight": 1.337
+          },
+          {
+            "code": "000975",
+            "weight": 2.469
+          },
+          {
+            "code": "001280",
+            "weight": 0.49
+          },
+          {
+            "code": "002155",
+            "weight": 1.232
+          },
+          {
+            "code": "002203",
+            "weight": 1.111
+          },
+          {
+            "code": "002378",
+            "weight": 0.627
+          },
+          {
+            "code": "002460",
+            "weight": 2.465
+          },
+          {
+            "code": "002466",
+            "weight": 2.181
+          },
+          {
+            "code": "002532",
+            "weight": 2.034
+          },
+          {
+            "code": "002716",
+            "weight": 1.029
+          },
+          {
+            "code": "002738",
+            "weight": 1.487
+          },
+          {
+            "code": "002756",
+            "weight": 0.795
+          },
+          {
+            "code": "300748",
+            "weight": 0.985
+          },
+          {
+            "code": "300811",
+            "weight": 0.941
+          },
+          {
+            "code": "600111",
+            "weight": 5.184
+          },
+          {
+            "code": "600219",
+            "weight": 1.807
+          },
+          {
+            "code": "600259",
+            "weight": 0.788
+          },
+          {
+            "code": "600301",
+            "weight": 0.716
+          },
+          {
+            "code": "600362",
+            "weight": 1.97
+          },
+          {
+            "code": "600392",
+            "weight": 1.244
+          },
+          {
+            "code": "600489",
+            "weight": 3.26
+          },
+          {
+            "code": "600497",
+            "weight": 1.307
+          },
+          {
+            "code": "600547",
+            "weight": 2.799
+          },
+          {
+            "code": "600549",
+            "weight": 2.428
+          },
+          {
+            "code": "600595",
+            "weight": 0.822
+          },
+          {
+            "code": "600711",
+            "weight": 1.512
+          },
+          {
+            "code": "600988",
+            "weight": 3.97
+          },
+          {
+            "code": "601020",
+            "weight": 0.504
+          },
+          {
+            "code": "601069",
+            "weight": 0.363
+          },
+          {
+            "code": "601168",
+            "weight": 2.724
+          },
+          {
+            "code": "601212",
+            "weight": 0.853
+          },
+          {
+            "code": "601600",
+            "weight": 3.879
+          },
+          {
+            "code": "601899",
+            "weight": 11.708
+          },
+          {
+            "code": "601958",
+            "weight": 0.976
+          },
+          {
+            "code": "603688",
+            "weight": 0.568
+          },
+          {
+            "code": "603799",
+            "weight": 3.163
+          },
+          {
+            "code": "603979",
+            "weight": 1.161
+          },
+          {
+            "code": "603993",
+            "weight": 7.002
+          },
+          {
+            "code": "688102",
+            "weight": 0.623
+          }
+        ],
+        "complete": true,
+        "checkedAt": "2026-12-10T13:06:24.818Z",
+        "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000819closeweight.xls",
+        "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000819cons.xls"
+      },
+      "000827": {
+        "indexCode": "000827",
+        "indexName": "中证环保产业指数",
+        "date": "2026-11-30",
+        "membersDate": "2026-12-10",
+        "members": [
+          {
+            "code": "000009",
+            "weight": 0.527
+          },
+          {
+            "code": "000155",
+            "weight": 0.481
+          },
+          {
+            "code": "000537",
+            "weight": 0.246
+          },
+          {
+            "code": "000591",
+            "weight": 0.541
+          },
+          {
+            "code": "000598",
+            "weight": 0.505
+          },
+          {
+            "code": "000685",
+            "weight": 0.34
+          },
+          {
+            "code": "000958",
+            "weight": 0.643
+          },
+          {
+            "code": "000973",
+            "weight": 0.317
+          },
+          {
+            "code": "001289",
+            "weight": 0.097
+          },
+          {
+            "code": "001301",
+            "weight": 0.435
+          },
+          {
+            "code": "002056",
+            "weight": 0.582
+          },
+          {
+            "code": "002074",
+            "weight": 1.11
+          },
+          {
+            "code": "002129",
+            "weight": 1.207
+          },
+          {
+            "code": "002202",
+            "weight": 1.752
+          },
+          {
+            "code": "002266",
+            "weight": 0.523
+          },
+          {
+            "code": "002335",
+            "weight": 0.589
+          },
+          {
+            "code": "002340",
+            "weight": 1.281
+          },
+          {
+            "code": "002459",
+            "weight": 0.498
+          },
+          {
+            "code": "002487",
+            "weight": 0.485
+          },
+          {
+            "code": "002506",
+            "weight": 0.462
+          },
+          {
+            "code": "002518",
+            "weight": 0.281
+          },
+          {
+            "code": "002709",
+            "weight": 1.649
+          },
+          {
+            "code": "002812",
+            "weight": 1.148
+          },
+          {
+            "code": "002850",
+            "weight": 1.444
+          },
+          {
+            "code": "003035",
+            "weight": 0.248
+          },
+          {
+            "code": "003816",
+            "weight": 1.688
+          },
+          {
+            "code": "300014",
+            "weight": 3.189
+          },
+          {
+            "code": "300037",
+            "weight": 1.233
+          },
+          {
+            "code": "300070",
+            "weight": 0.302
+          },
+          {
+            "code": "300073",
+            "weight": 0.644
+          },
+          {
+            "code": "300140",
+            "weight": 0.209
+          },
+          {
+            "code": "300274",
+            "weight": 5.207
+          },
+          {
+            "code": "300316",
+            "weight": 1.014
+          },
+          {
+            "code": "300390",
+            "weight": 0.933
+          },
+          {
+            "code": "300409",
+            "weight": 0.453
+          },
+          {
+            "code": "300438",
+            "weight": 0.584
+          },
+          {
+            "code": "300450",
+            "weight": 1.42
+          },
+          {
+            "code": "300457",
+            "weight": 0.295
+          },
+          {
+            "code": "300568",
+            "weight": 0.695
+          },
+          {
+            "code": "300724",
+            "weight": 0.665
+          },
+          {
+            "code": "300750",
+            "weight": 7.537
+          },
+          {
+            "code": "300751",
+            "weight": 1.067
+          },
+          {
+            "code": "300757",
+            "weight": 1.478
+          },
+          {
+            "code": "300763",
+            "weight": 0.485
+          },
+          {
+            "code": "300776",
+            "weight": 0.495
+          },
+          {
+            "code": "300779",
+            "weight": 0.288
+          },
+          {
+            "code": "300827",
+            "weight": 0.377
+          },
+          {
+            "code": "300850",
+            "weight": 0.29
+          },
+          {
+            "code": "300919",
+            "weight": 0.651
+          },
+          {
+            "code": "300953",
+            "weight": 0.726
+          },
+          {
+            "code": "301155",
+            "weight": 0.158
+          },
+          {
+            "code": "301238",
+            "weight": 0.136
+          },
+          {
+            "code": "301358",
+            "weight": 0.999
+          },
+          {
+            "code": "301511",
+            "weight": 0.86
+          },
+          {
+            "code": "600008",
+            "weight": 0.555
+          },
+          {
+            "code": "600025",
+            "weight": 0.977
+          },
+          {
+            "code": "600032",
+            "weight": 0.214
+          },
+          {
+            "code": "600072",
+            "weight": 0.333
+          },
+          {
+            "code": "600236",
+            "weight": 0.502
+          },
+          {
+            "code": "600292",
+            "weight": 0.223
+          },
+          {
+            "code": "600323",
+            "weight": 0.704
+          },
+          {
+            "code": "600388",
+            "weight": 0.764
+          },
+          {
+            "code": "600438",
+            "weight": 1.489
+          },
+          {
+            "code": "600674",
+            "weight": 1.648
+          },
+          {
+            "code": "600732",
+            "weight": 0.893
+          },
+          {
+            "code": "600886",
+            "weight": 1.784
+          },
+          {
+            "code": "600900",
+            "weight": 15.271
+          },
+          {
+            "code": "600905",
+            "weight": 2.077
+          },
+          {
+            "code": "600930",
+            "weight": 0.627
+          },
+          {
+            "code": "600956",
+            "weight": 0.087
+          },
+          {
+            "code": "600995",
+            "weight": 0.499
+          },
+          {
+            "code": "601012",
+            "weight": 3.074
+          },
+          {
+            "code": "601016",
+            "weight": 0.527
+          },
+          {
+            "code": "601615",
+            "weight": 0.608
+          },
+          {
+            "code": "601865",
+            "weight": 0.332
+          },
+          {
+            "code": "601985",
+            "weight": 3.678
+          },
+          {
+            "code": "603063",
+            "weight": 0.413
+          },
+          {
+            "code": "603092",
+            "weight": 0.056
+          },
+          {
+            "code": "603568",
+            "weight": 0.479
+          },
+          {
+            "code": "603659",
+            "weight": 0.898
+          },
+          {
+            "code": "603806",
+            "weight": 0.534
+          },
+          {
+            "code": "605117",
+            "weight": 1.82
+          },
+          {
+            "code": "688005",
+            "weight": 0.379
+          },
+          {
+            "code": "688006",
+            "weight": 0.184
+          },
+          {
+            "code": "688116",
+            "weight": 0.497
+          },
+          {
+            "code": "688147",
+            "weight": 0.537
+          },
+          {
+            "code": "688223",
+            "weight": 0.72
+          },
+          {
+            "code": "688303",
+            "weight": 0.53
+          },
+          {
+            "code": "688349",
+            "weight": 0.303
+          },
+          {
+            "code": "688390",
+            "weight": 0.346
+          },
+          {
+            "code": "688411",
+            "weight": 0.809
+          },
+          {
+            "code": "688472",
+            "weight": 0.502
+          },
+          {
+            "code": "688503",
+            "weight": 0.405
+          },
+          {
+            "code": "688516",
+            "weight": 0.309
+          },
+          {
+            "code": "688567",
+            "weight": 0.285
+          },
+          {
+            "code": "688599",
+            "weight": 0.588
+          },
+          {
+            "code": "688660",
+            "weight": 0.169
+          },
+          {
+            "code": "688726",
+            "weight": 0.303
+          },
+          {
+            "code": "688778",
+            "weight": 0.323
+          },
+          {
+            "code": "920185",
+            "weight": 0.274
+          }
+        ],
+        "complete": true,
+        "checkedAt": "2026-12-10T13:06:40.362Z",
+        "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000827closeweight.xls",
+        "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000827cons.xls"
+      },
+      "000991": {
+        "indexCode": "000991",
+        "indexName": "中证全指医药卫生指数",
+        "date": "2026-11-30",
+        "membersDate": "2026-12-10",
+        "members": [
+          {
+            "code": "000403",
+            "weight": 0.251
+          },
+          {
+            "code": "000423",
+            "weight": 0.991
+          },
+          {
+            "code": "000513",
+            "weight": 0.448
+          },
+          {
+            "code": "000538",
+            "weight": 2.086
+          },
+          {
+            "code": "000623",
+            "weight": 0.707
+          },
+          {
+            "code": "000661",
+            "weight": 1.007
+          },
+          {
+            "code": "000739",
+            "weight": 0.498
+          },
+          {
+            "code": "000766",
+            "weight": 0.484
+          },
+          {
+            "code": "000963",
+            "weight": 0.922
+          },
+          {
+            "code": "000999",
+            "weight": 0.734
+          },
+          {
+            "code": "002001",
+            "weight": 1.661
+          },
+          {
+            "code": "002007",
+            "weight": 0.542
+          },
+          {
+            "code": "002019",
+            "weight": 0.262
+          },
+          {
+            "code": "002020",
+            "weight": 0.293
+          },
+          {
+            "code": "002044",
+            "weight": 0.595
+          },
+          {
+            "code": "002223",
+            "weight": 0.743
+          },
+          {
+            "code": "002252",
+            "weight": 0.927
+          },
+          {
+            "code": "002262",
+            "weight": 0.61
+          },
+          {
+            "code": "002287",
+            "weight": 0.088
+          },
+          {
+            "code": "002294",
+            "weight": 0.651
+          },
+          {
+            "code": "002317",
+            "weight": 0.687
+          },
+          {
+            "code": "002399",
+            "weight": 0.143
+          },
+          {
+            "code": "002422",
+            "weight": 2.166
+          },
+          {
+            "code": "002432",
+            "weight": 0.709
+          },
+          {
+            "code": "002603",
+            "weight": 0.541
+          },
+          {
+            "code": "002653",
+            "weight": 0.884
+          },
+          {
+            "code": "002755",
+            "weight": 0.185
+          },
+          {
+            "code": "002773",
+            "weight": 0.322
+          },
+          {
+            "code": "002821",
+            "weight": 1.332
+          },
+          {
+            "code": "002901",
+            "weight": 0.14
+          },
+          {
+            "code": "300003",
+            "weight": 0.641
+          },
+          {
+            "code": "300009",
+            "weight": 0.383
+          },
+          {
+            "code": "300015",
+            "weight": 1.774
+          },
+          {
+            "code": "300049",
+            "weight": 0.495
+          },
+          {
+            "code": "300122",
+            "weight": 0.742
+          },
+          {
+            "code": "300142",
+            "weight": 0.697
+          },
+          {
+            "code": "300199",
+            "weight": 0.669
+          },
+          {
+            "code": "300347",
+            "weight": 0.993
+          },
+          {
+            "code": "300357",
+            "weight": 0.326
+          },
+          {
+            "code": "300529",
+            "weight": 0.379
+          },
+          {
+            "code": "300558",
+            "weight": 0.491
+          },
+          {
+            "code": "300573",
+            "weight": 0.357
+          },
+          {
+            "code": "300595",
+            "weight": 0.23
+          },
+          {
+            "code": "300601",
+            "weight": 0.318
+          },
+          {
+            "code": "300633",
+            "weight": 0.167
+          },
+          {
+            "code": "300676",
+            "weight": 0.444
+          },
+          {
+            "code": "300677",
+            "weight": 0.91
+          },
+          {
+            "code": "300759",
+            "weight": 2.045
+          },
+          {
+            "code": "300760",
+            "weight": 4.685
+          },
+          {
+            "code": "300832",
+            "weight": 1.024
+          },
+          {
+            "code": "300888",
+            "weight": 0.286
+          },
+          {
+            "code": "300896",
+            "weight": 0.529
+          },
+          {
+            "code": "301267",
+            "weight": 0.147
+          },
+          {
+            "code": "301293",
+            "weight": 0.307
+          },
+          {
+            "code": "301301",
+            "weight": 0.248
+          },
+          {
+            "code": "301363",
+            "weight": 0.161
+          },
+          {
+            "code": "301584",
+            "weight": 0.04
+          },
+          {
+            "code": "600056",
+            "weight": 0.27
+          },
+          {
+            "code": "600062",
+            "weight": 0.263
+          },
+          {
+            "code": "600085",
+            "weight": 0.7
+          },
+          {
+            "code": "600161",
+            "weight": 0.482
+          },
+          {
+            "code": "600196",
+            "weight": 1.172
+          },
+          {
+            "code": "600211",
+            "weight": 0.25
+          },
+          {
+            "code": "600216",
+            "weight": 0.303
+          },
+          {
+            "code": "600267",
+            "weight": 0.456
+          },
+          {
+            "code": "600276",
+            "weight": 9.473
+          },
+          {
+            "code": "600285",
+            "weight": 0.463
+          },
+          {
+            "code": "600329",
+            "weight": 0.465
+          },
+          {
+            "code": "600332",
+            "weight": 0.585
+          },
+          {
+            "code": "600380",
+            "weight": 0.481
+          },
+          {
+            "code": "600420",
+            "weight": 0.22
+          },
+          {
+            "code": "600436",
+            "weight": 1.672
+          },
+          {
+            "code": "600511",
+            "weight": 0.464
+          },
+          {
+            "code": "600521",
+            "weight": 0.735
+          },
+          {
+            "code": "600529",
+            "weight": 0.509
+          },
+          {
+            "code": "600535",
+            "weight": 0.463
+          },
+          {
+            "code": "600566",
+            "weight": 0.471
+          },
+          {
+            "code": "600739",
+            "weight": 0.386
+          },
+          {
+            "code": "600750",
+            "weight": 0.394
+          },
+          {
+            "code": "600763",
+            "weight": 0.463
+          },
+          {
+            "code": "600867",
+            "weight": 0.38
+          },
+          {
+            "code": "600998",
+            "weight": 0.579
+          },
+          {
+            "code": "601607",
+            "weight": 0.784
+          },
+          {
+            "code": "603014",
+            "weight": 0.059
+          },
+          {
+            "code": "603087",
+            "weight": 1.018
+          },
+          {
+            "code": "603127",
+            "weight": 0.757
+          },
+          {
+            "code": "603233",
+            "weight": 0.416
+          },
+          {
+            "code": "603259",
+            "weight": 16.436
+          },
+          {
+            "code": "603301",
+            "weight": 0.464
+          },
+          {
+            "code": "603392",
+            "weight": 0.347
+          },
+          {
+            "code": "603456",
+            "weight": 0.367
+          },
+          {
+            "code": "603658",
+            "weight": 0.284
+          },
+          {
+            "code": "603707",
+            "weight": 0.17
+          },
+          {
+            "code": "603858",
+            "weight": 0.334
+          },
+          {
+            "code": "603882",
+            "weight": 0.344
+          },
+          {
+            "code": "603883",
+            "weight": 0.289
+          },
+          {
+            "code": "603939",
+            "weight": 0.686
+          },
+          {
+            "code": "605507",
+            "weight": 0.255
+          },
+          {
+            "code": "688029",
+            "weight": 0.396
+          },
+          {
+            "code": "688050",
+            "weight": 0.243
+          },
+          {
+            "code": "688068",
+            "weight": 0.181
+          },
+          {
+            "code": "688114",
+            "weight": 0.58
+          },
+          {
+            "code": "688131",
+            "weight": 0.608
+          },
+          {
+            "code": "688166",
+            "weight": 0.359
+          },
+          {
+            "code": "688180",
+            "weight": 0.628
+          },
+          {
+            "code": "688192",
+            "weight": 0.526
+          },
+          {
+            "code": "688235",
+            "weight": 1.48
+          },
+          {
+            "code": "688266",
+            "weight": 0.664
+          },
+          {
+            "code": "688271",
+            "weight": 2.471
+          },
+          {
+            "code": "688278",
+            "weight": 0.311
+          },
+          {
+            "code": "688301",
+            "weight": 0.745
+          },
+          {
+            "code": "688331",
+            "weight": 0.716
+          },
+          {
+            "code": "688336",
+            "weight": 0.232
+          },
+          {
+            "code": "688382",
+            "weight": 0.235
+          },
+          {
+            "code": "688506",
+            "weight": 0.948
+          },
+          {
+            "code": "688520",
+            "weight": 0.166
+          },
+          {
+            "code": "688578",
+            "weight": 0.985
+          },
+          {
+            "code": "688617",
+            "weight": 1.071
+          },
+          {
+            "code": "920982",
+            "weight": 0.251
+          }
+        ],
+        "complete": true,
+        "checkedAt": "2026-12-10T13:07:04.130Z",
+        "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000991closeweight.xls",
+        "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000991cons.xls"
+      },
+      "000813": {
+        "indexCode": "000813",
+        "indexName": "中证细分化工产业主题指数",
+        "date": "2026-11-30",
+        "membersDate": "2026-12-10",
+        "members": [
+          {
+            "code": "000301",
+            "weight": 2.175
+          },
+          {
+            "code": "000408",
+            "weight": 4.247
+          },
+          {
+            "code": "000683",
+            "weight": 1.377
+          },
+          {
+            "code": "000703",
+            "weight": 2.042
+          },
+          {
+            "code": "000792",
+            "weight": 6.248
+          },
+          {
+            "code": "000830",
+            "weight": 0.97
+          },
+          {
+            "code": "000893",
+            "weight": 1.489
+          },
+          {
+            "code": "000902",
+            "weight": 0.808
+          },
+          {
+            "code": "002064",
+            "weight": 1.58
+          },
+          {
+            "code": "002145",
+            "weight": 0.875
+          },
+          {
+            "code": "002312",
+            "weight": 0.652
+          },
+          {
+            "code": "002407",
+            "weight": 2.168
+          },
+          {
+            "code": "002430",
+            "weight": 1.082
+          },
+          {
+            "code": "002493",
+            "weight": 2.815
+          },
+          {
+            "code": "002545",
+            "weight": 0.607
+          },
+          {
+            "code": "002601",
+            "weight": 2.101
+          },
+          {
+            "code": "002648",
+            "weight": 3.504
+          },
+          {
+            "code": "002683",
+            "weight": 1.054
+          },
+          {
+            "code": "002709",
+            "weight": 3.072
+          },
+          {
+            "code": "002812",
+            "weight": 2.138
+          },
+          {
+            "code": "002895",
+            "weight": 0.978
+          },
+          {
+            "code": "003022",
+            "weight": 0.504
+          },
+          {
+            "code": "300037",
+            "weight": 2.295
+          },
+          {
+            "code": "300487",
+            "weight": 1.338
+          },
+          {
+            "code": "300568",
+            "weight": 1.294
+          },
+          {
+            "code": "300699",
+            "weight": 1.017
+          },
+          {
+            "code": "301035",
+            "weight": 0.504
+          },
+          {
+            "code": "600096",
+            "weight": 2.791
+          },
+          {
+            "code": "600141",
+            "weight": 1.552
+          },
+          {
+            "code": "600143",
+            "weight": 2.187
+          },
+          {
+            "code": "600160",
+            "weight": 2.976
+          },
+          {
+            "code": "600309",
+            "weight": 11.167
+          },
+          {
+            "code": "600331",
+            "weight": 1.263
+          },
+          {
+            "code": "600346",
+            "weight": 2.695
+          },
+          {
+            "code": "600352",
+            "weight": 2.494
+          },
+          {
+            "code": "600378",
+            "weight": 1.428
+          },
+          {
+            "code": "600426",
+            "weight": 3.082
+          },
+          {
+            "code": "600486",
+            "weight": 1.117
+          },
+          {
+            "code": "600989",
+            "weight": 3.894
+          },
+          {
+            "code": "601208",
+            "weight": 2.164
+          },
+          {
+            "code": "601216",
+            "weight": 1.389
+          },
+          {
+            "code": "601233",
+            "weight": 2.416
+          },
+          {
+            "code": "603077",
+            "weight": 1.015
+          },
+          {
+            "code": "603225",
+            "weight": 1.216
+          },
+          {
+            "code": "603379",
+            "weight": 1.169
+          },
+          {
+            "code": "603650",
+            "weight": 1.112
+          },
+          {
+            "code": "603737",
+            "weight": 0.656
+          },
+          {
+            "code": "605589",
+            "weight": 1.673
+          },
+          {
+            "code": "688065",
+            "weight": 1.155
+          },
+          {
+            "code": "688295",
+            "weight": 0.458
+          }
+        ],
+        "complete": true,
+        "checkedAt": "2026-12-10T13:09:03.642Z",
+        "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000813closeweight.xls",
+        "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000813cons.xls"
+      }
+    },
+    "boards": {
+      "BK0734": {
+        "boardCode": "BK0734",
+        "asOf": "2026-12-10",
+        "codes": [
+          "900905",
+          "605599",
+          "603900",
+          "600916",
+          "600735",
+          "600612",
+          "600439",
+          "301177",
+          "300945",
+          "200026",
+          "200017",
+          "002867",
+          "002721",
+          "002574",
+          "002345",
+          "000026",
+          "000017"
+        ],
+        "checkedAt": "2026-12-10T13:07:47.303Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0734&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1015": {
+        "boardCode": "BK1015",
+        "asOf": "2026-12-10",
+        "codes": [
+          "603799",
+          "603399",
+          "301219",
+          "300618",
+          "002756",
+          "002738",
+          "002466",
+          "002460",
+          "002240",
+          "002192",
+          "001246",
+          "000762"
+        ],
+        "checkedAt": "2026-12-10T13:07:47.714Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1015&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0471": {
+        "boardCode": "BK0471",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920077",
+          "688722",
+          "688295",
+          "605166",
+          "603406",
+          "603382",
+          "603332",
+          "603225",
+          "603073",
+          "601113",
+          "600810",
+          "600370",
+          "600063",
+          "301057",
+          "300905",
+          "300876",
+          "002998",
+          "002427",
+          "002254",
+          "002206",
+          "002064",
+          "001369",
+          "000949",
+          "000936",
+          "000782",
+          "000677",
+          "000420"
+        ],
+        "checkedAt": "2026-12-10T13:07:48.113Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0471&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0731": {
+        "boardCode": "BK0731",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920866",
+          "920819",
+          "920159",
+          "605033",
+          "603970",
+          "603810",
+          "603639",
+          "603599",
+          "603585",
+          "603395",
+          "603360",
+          "603086",
+          "603077",
+          "600731",
+          "600691",
+          "600596",
+          "600486",
+          "600470",
+          "600426",
+          "600389",
+          "600331",
+          "600227",
+          "600141",
+          "600096",
+          "600078",
+          "301665",
+          "301035",
+          "300804",
+          "300796",
+          "300575",
+          "300505",
+          "300387",
+          "300261",
+          "200553",
+          "003042",
+          "002999",
+          "002942",
+          "002895",
+          "002749",
+          "002734",
+          "002588",
+          "002545",
+          "002539",
+          "002538",
+          "002513",
+          "002496",
+          "002470",
+          "002391",
+          "002312",
+          "002258",
+          "002250",
+          "002215",
+          "002170",
+          "001231",
+          "000912",
+          "000902",
+          "000893",
+          "000792",
+          "000731",
+          "000553",
+          "000525",
+          "000422",
+          "000408"
+        ],
+        "checkedAt": "2026-12-10T13:07:48.511Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0731&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1017": {
+        "boardCode": "BK1017",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920088",
+          "920019",
+          "605086",
+          "603979",
+          "603727",
+          "603619",
+          "603505",
+          "601899",
+          "601857",
+          "601808",
+          "601390",
+          "601225",
+          "601088",
+          "600968",
+          "600938",
+          "600871",
+          "600583",
+          "600339",
+          "600256",
+          "600028",
+          "300191",
+          "300164",
+          "300157",
+          "300084",
+          "002828",
+          "002683",
+          "002629",
+          "002554",
+          "002207",
+          "000758"
+        ],
+        "checkedAt": "2026-12-10T13:07:48.913Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1017&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0733": {
+        "boardCode": "BK0733",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920392",
+          "920163",
+          "603687",
+          "603022",
+          "601968",
+          "601515",
+          "600529",
+          "600210",
+          "301296",
+          "301223",
+          "301062",
+          "300501",
+          "003003",
+          "002969",
+          "002846",
+          "002831",
+          "002799",
+          "002787",
+          "002752",
+          "002735",
+          "002701",
+          "002599",
+          "002565",
+          "002374",
+          "002303",
+          "002228",
+          "002191",
+          "002014",
+          "000812",
+          "000659"
+        ],
+        "checkedAt": "2026-12-10T13:07:49.302Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0733&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0730": {
+        "boardCode": "BK0730",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920866",
+          "920819",
+          "920729",
+          "920656",
+          "688526",
+          "688298",
+          "688098",
+          "605033",
+          "603970",
+          "603810",
+          "603739",
+          "603639",
+          "603599",
+          "603585",
+          "603566",
+          "603360",
+          "603086",
+          "600731",
+          "600596",
+          "600486",
+          "600389",
+          "600226",
+          "600201",
+          "600195",
+          "301665",
+          "301035",
+          "300871",
+          "300804",
+          "300796",
+          "300575",
+          "300261",
+          "300119",
+          "200553",
+          "003042",
+          "002942",
+          "002868",
+          "002749",
+          "002734",
+          "002688",
+          "002513",
+          "002496",
+          "002391",
+          "002258",
+          "002250",
+          "002215",
+          "002100",
+          "001231",
+          "000553",
+          "000525"
+        ],
+        "checkedAt": "2026-12-10T13:07:50.087Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0730&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0454": {
+        "boardCode": "BK0454",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920469",
+          "920161",
+          "920089",
+          "920066",
+          "920056",
+          "920028",
+          "688718",
+          "688716",
+          "688669",
+          "688585",
+          "688386",
+          "688323",
+          "688219",
+          "688203",
+          "605589",
+          "605488",
+          "605008",
+          "603928",
+          "603879",
+          "603580",
+          "603330",
+          "603150",
+          "601208",
+          "600143",
+          "600135",
+          "301687",
+          "301686",
+          "301591",
+          "301565",
+          "301555",
+          "301538",
+          "301395",
+          "301237",
+          "301216",
+          "301196",
+          "301131",
+          "301092",
+          "301090",
+          "301019",
+          "301003",
+          "300995",
+          "300980",
+          "300920",
+          "300834",
+          "300806",
+          "300717",
+          "300716",
+          "300644",
+          "300586",
+          "300539",
+          "300538",
+          "300487",
+          "300478",
+          "300305",
+          "300243",
+          "300230",
+          "300221",
+          "300218",
+          "300180",
+          "002886",
+          "002838",
+          "002825",
+          "002768",
+          "002632",
+          "002585",
+          "002522",
+          "002395",
+          "002361",
+          "002324",
+          "002263",
+          "002108",
+          "001378",
+          "001359",
+          "001333",
+          "001255",
+          "000973",
+          "000920",
+          "000859"
+        ],
+        "checkedAt": "2026-12-10T13:07:50.490Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0454&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1030": {
+        "boardCode": "BK1030",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920100",
+          "920011",
+          "603988",
+          "603819",
+          "603728",
+          "603489",
+          "603370",
+          "603350",
+          "603344",
+          "603320",
+          "600580",
+          "600416",
+          "301502",
+          "301226",
+          "301023",
+          "300907",
+          "300660",
+          "300626",
+          "003021",
+          "002892",
+          "002823",
+          "002801",
+          "002576",
+          "002249",
+          "002196",
+          "002176",
+          "000922"
+        ],
+        "checkedAt": "2026-12-10T13:07:50.896Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1030&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0465": {
+        "boardCode": "BK0465",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920946",
+          "920735",
+          "920656",
+          "920566",
+          "920478",
+          "920367",
+          "920230",
+          "920017",
+          "900917",
+          "900904",
+          "688837",
+          "688799",
+          "688759",
+          "688758",
+          "688690",
+          "688658",
+          "688602",
+          "688578",
+          "688566",
+          "688553",
+          "688513",
+          "688505",
+          "688428",
+          "688382",
+          "688373",
+          "688356",
+          "688321",
+          "688302",
+          "688266",
+          "688247",
+          "688235",
+          "688221",
+          "688197",
+          "688192",
+          "688189",
+          "688176",
+          "688166",
+          "688091",
+          "688076",
+          "688062",
+          "605507",
+          "605177",
+          "605116",
+          "603811",
+          "603707",
+          "603676",
+          "603669",
+          "603538",
+          "603520",
+          "603367",
+          "603351",
+          "603229",
+          "603207",
+          "603168",
+          "601089",
+          "600851",
+          "600812",
+          "600789",
+          "600774",
+          "600664",
+          "600624",
+          "600613",
+          "600521",
+          "600513",
+          "600488",
+          "600420",
+          "600380",
+          "600276",
+          "600267",
+          "600216",
+          "600196",
+          "600079",
+          "600062",
+          "301569",
+          "301507",
+          "301301",
+          "301281",
+          "301277",
+          "301263",
+          "301258",
+          "301246",
+          "301211",
+          "301130",
+          "301089",
+          "301075",
+          "301065",
+          "300966",
+          "300765",
+          "300723",
+          "300705",
+          "300702",
+          "300636",
+          "300584",
+          "300583",
+          "300573",
+          "300558",
+          "300497",
+          "300452",
+          "300436",
+          "300434",
+          "300401",
+          "300381",
+          "300267",
+          "300255",
+          "300254",
+          "300233",
+          "300204",
+          "300199",
+          "300194",
+          "300111",
+          "300110",
+          "300086",
+          "300016",
+          "300006",
+          "003020",
+          "002940",
+          "002923",
+          "002900",
+          "002872",
+          "002826",
+          "002817",
+          "002793",
+          "002755",
+          "002742",
+          "002693",
+          "002675",
+          "002653",
+          "002550",
+          "002437",
+          "002422",
+          "002399",
+          "002393",
+          "002370",
+          "002365",
+          "002332",
+          "002294",
+          "002262",
+          "002102",
+          "002099",
+          "002082",
+          "002038",
+          "002020",
+          "002019",
+          "002004",
+          "001367",
+          "000963",
+          "000953",
+          "000952",
+          "000931",
+          "000919",
+          "000915",
+          "000908",
+          "000813",
+          "000788",
+          "000766",
+          "000756",
+          "000739",
+          "000597",
+          "000566",
+          "000513",
+          "000153"
+        ],
+        "checkedAt": "2026-12-10T13:07:52.082Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0465&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1032": {
+        "boardCode": "BK1032",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920200",
+          "688660",
+          "688349",
+          "603985",
+          "603507",
+          "603248",
+          "603218",
+          "603092",
+          "603063",
+          "601615",
+          "601218",
+          "601026",
+          "600072",
+          "301557",
+          "301456",
+          "301232",
+          "301163",
+          "301155",
+          "301040",
+          "300904",
+          "300850",
+          "300772",
+          "300690",
+          "300569",
+          "300443",
+          "300185",
+          "300129",
+          "002531",
+          "002487",
+          "002202",
+          "000809"
+        ],
+        "checkedAt": "2026-12-10T13:07:52.478Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1032&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0910": {
+        "boardCode": "BK0910",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920931",
+          "920895",
+          "920856",
+          "920855",
+          "920810",
+          "920781",
+          "920717",
+          "920703",
+          "920608",
+          "920553",
+          "920475",
+          "920455",
+          "920395",
+          "920298",
+          "920284",
+          "920229",
+          "920158",
+          "920126",
+          "920112",
+          "920093",
+          "920091",
+          "920080",
+          "920061",
+          "920026",
+          "920025",
+          "900947",
+          "900925",
+          "900924",
+          "688835",
+          "688813",
+          "688789",
+          "688755",
+          "688700",
+          "688648",
+          "688633",
+          "688630",
+          "688596",
+          "688531",
+          "688529",
+          "688420",
+          "688400",
+          "688383",
+          "688377",
+          "688312",
+          "688211",
+          "688162",
+          "688128",
+          "688113",
+          "688092",
+          "688071",
+          "688022",
+          "605286",
+          "605259",
+          "603966",
+          "603956",
+          "603901",
+          "603895",
+          "603855",
+          "603800",
+          "603789",
+          "603698",
+          "603656",
+          "603488",
+          "603391",
+          "603356",
+          "603337",
+          "603325",
+          "603321",
+          "603289",
+          "603173",
+          "603169",
+          "603159",
+          "603135",
+          "603095",
+          "603081",
+          "603076",
+          "603036",
+          "603029",
+          "603012",
+          "603011",
+          "601798",
+          "601717",
+          "601608",
+          "601399",
+          "601369",
+          "601106",
+          "601091",
+          "601038",
+          "600980",
+          "600894",
+          "600843",
+          "600835",
+          "600582",
+          "600579",
+          "600560",
+          "600545",
+          "600501",
+          "600499",
+          "600444",
+          "600397",
+          "600320",
+          "600302",
+          "600262",
+          "600232",
+          "600169",
+          "301661",
+          "301601",
+          "301598",
+          "301533",
+          "301392",
+          "301338",
+          "301260",
+          "301200",
+          "301158",
+          "301138",
+          "301128",
+          "301105",
+          "301083",
+          "301063",
+          "301056",
+          "301053",
+          "301013",
+          "300988",
+          "300971",
+          "300950",
+          "300931",
+          "300902",
+          "300879",
+          "300865",
+          "300837",
+          "300836",
+          "300833",
+          "300823",
+          "300813",
+          "300756",
+          "300669",
+          "300549",
+          "300540",
+          "300521",
+          "300512",
+          "300509",
+          "300499",
+          "300480",
+          "300472",
+          "300471",
+          "300435",
+          "300415",
+          "300412",
+          "300411",
+          "300382",
+          "300307",
+          "300293",
+          "300281",
+          "300195",
+          "300159",
+          "300151",
+          "300103",
+          "300099",
+          "300095",
+          "300092",
+          "300084",
+          "300004",
+          "003036",
+          "002960",
+          "002890",
+          "002837",
+          "002833",
+          "002816",
+          "002786",
+          "002779",
+          "002774",
+          "002757",
+          "002730",
+          "002722",
+          "002691",
+          "002690",
+          "002689",
+          "002667",
+          "002611",
+          "002595",
+          "002564",
+          "002535",
+          "002529",
+          "002527",
+          "002526",
+          "002523",
+          "002490",
+          "002483",
+          "002367",
+          "002353",
+          "002337",
+          "002278",
+          "002209",
+          "002204",
+          "002073",
+          "002031",
+          "002021",
+          "002009",
+          "002006",
+          "001400",
+          "001395",
+          "001360",
+          "001332",
+          "001288",
+          "001277",
+          "001256",
+          "001225",
+          "000856",
+          "000852"
+        ],
+        "checkedAt": "2026-12-10T13:07:54.055Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0910&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0470": {
+        "boardCode": "BK0470",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920553",
+          "920394",
+          "920121",
+          "920075",
+          "605500",
+          "605377",
+          "605007",
+          "603863",
+          "603733",
+          "603607",
+          "603499",
+          "603429",
+          "603284",
+          "603165",
+          "603058",
+          "600966",
+          "600963",
+          "600793",
+          "600567",
+          "600433",
+          "600356",
+          "600308",
+          "600235",
+          "600103",
+          "301469",
+          "301355",
+          "300883",
+          "200488",
+          "002836",
+          "002831",
+          "002799",
+          "002521",
+          "002511",
+          "002235",
+          "002229",
+          "002117",
+          "002078",
+          "002067",
+          "002012",
+          "001279",
+          "000488"
+        ],
+        "checkedAt": "2026-12-10T13:07:54.457Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0470&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0458": {
+        "boardCode": "BK0458",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920961",
+          "920879",
+          "920685",
+          "920651",
+          "920509",
+          "920476",
+          "920407",
+          "920363",
+          "920029",
+          "688828",
+          "688808",
+          "688768",
+          "688665",
+          "688628",
+          "688627",
+          "688622",
+          "688610",
+          "688600",
+          "688583",
+          "688528",
+          "688337",
+          "688115",
+          "688112",
+          "688056",
+          "688001",
+          "605056",
+          "603700",
+          "603662",
+          "603100",
+          "301689",
+          "301528",
+          "301413",
+          "301360",
+          "301303",
+          "301197",
+          "301129",
+          "301006",
+          "300906",
+          "300897",
+          "300862",
+          "300720",
+          "300667",
+          "300572",
+          "300567",
+          "300557",
+          "300553",
+          "300515",
+          "300466",
+          "300445",
+          "300417",
+          "300371",
+          "300370",
+          "300354",
+          "300349",
+          "300306",
+          "300259",
+          "300203",
+          "300165",
+          "300112",
+          "300066",
+          "300007",
+          "002849",
+          "002819",
+          "002767",
+          "002175"
+        ],
+        "checkedAt": "2026-12-10T13:07:54.847Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0458&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0545": {
+        "boardCode": "BK0545",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920961",
+          "920950",
+          "920943",
+          "920879",
+          "920870",
+          "920833",
+          "920807",
+          "920725",
+          "920720",
+          "920693",
+          "920689",
+          "920685",
+          "920679",
+          "920662",
+          "920651",
+          "920570",
+          "920510",
+          "920509",
+          "920505",
+          "920476",
+          "920407",
+          "920363",
+          "920260",
+          "920238",
+          "920223",
+          "920186",
+          "920177",
+          "920169",
+          "920124",
+          "920117",
+          "920082",
+          "920029",
+          "920002",
+          "688828",
+          "688827",
+          "688808",
+          "688768",
+          "688697",
+          "688665",
+          "688628",
+          "688627",
+          "688622",
+          "688610",
+          "688600",
+          "688583",
+          "688577",
+          "688558",
+          "688557",
+          "688528",
+          "688448",
+          "688433",
+          "688379",
+          "688360",
+          "688355",
+          "688337",
+          "688333",
+          "688308",
+          "688305",
+          "688257",
+          "688115",
+          "688112",
+          "688059",
+          "688056",
+          "688028",
+          "688001",
+          "605100",
+          "605060",
+          "605056",
+          "603969",
+          "603915",
+          "603912",
+          "603757",
+          "603700",
+          "603699",
+          "603667",
+          "603662",
+          "603617",
+          "603400",
+          "603339",
+          "603331",
+          "603308",
+          "603279",
+          "603278",
+          "603277",
+          "603270",
+          "603269",
+          "603187",
+          "603131",
+          "603109",
+          "603100",
+          "603090",
+          "603088",
+          "603028",
+          "601882",
+          "601177",
+          "601002",
+          "600992",
+          "600889",
+          "600860",
+          "600783",
+          "600592",
+          "600558",
+          "600343",
+          "600243",
+          "600202",
+          "600172",
+          "600114",
+          "301699",
+          "301689",
+          "301677",
+          "301616",
+          "301603",
+          "301596",
+          "301559",
+          "301548",
+          "301528",
+          "301525",
+          "301468",
+          "301448",
+          "301413",
+          "301399",
+          "301377",
+          "301368",
+          "301360",
+          "301353",
+          "301317",
+          "301311",
+          "301309",
+          "301303",
+          "301273",
+          "301272",
+          "301268",
+          "301261",
+          "301255",
+          "301197",
+          "301160",
+          "301151",
+          "301137",
+          "301129",
+          "301125",
+          "301107",
+          "301070",
+          "301043",
+          "301032",
+          "301028",
+          "301018",
+          "301006",
+          "300992",
+          "300990",
+          "300985",
+          "300984",
+          "300946",
+          "300943",
+          "300906",
+          "300897",
+          "300885",
+          "300862",
+          "300861",
+          "300838",
+          "300828",
+          "300818",
+          "300817",
+          "300809",
+          "300780",
+          "300720",
+          "300718",
+          "300700",
+          "300667",
+          "300606",
+          "300572",
+          "300567",
+          "300557",
+          "300554",
+          "300553",
+          "300515",
+          "300503",
+          "300488",
+          "300470",
+          "300466",
+          "300445",
+          "300441",
+          "300421",
+          "300420",
+          "300417",
+          "300402",
+          "300371",
+          "300370",
+          "300354",
+          "300349",
+          "300306",
+          "300263",
+          "300260",
+          "300259",
+          "300257",
+          "300228",
+          "300203",
+          "300193",
+          "300179",
+          "300165",
+          "300161",
+          "300157",
+          "300154",
+          "300145",
+          "300126",
+          "300112",
+          "300091",
+          "300066",
+          "300007",
+          "200530",
+          "003025",
+          "002943",
+          "002931",
+          "002903",
+          "002896",
+          "002884",
+          "002877",
+          "002871",
+          "002849",
+          "002843",
+          "002819",
+          "002795",
+          "002767",
+          "002760",
+          "002686",
+          "002639",
+          "002633",
+          "002598",
+          "002559",
+          "002530",
+          "002520",
+          "002514",
+          "002445",
+          "002444",
+          "002438",
+          "002347",
+          "002342",
+          "002282",
+          "002272",
+          "002248",
+          "002175",
+          "002164",
+          "002158",
+          "002132",
+          "002131",
+          "002122",
+          "002046",
+          "002026",
+          "001696",
+          "001379",
+          "001306",
+          "001237",
+          "000880",
+          "000837",
+          "000811",
+          "000777",
+          "000530",
+          "000410",
+          "000039"
+        ],
+        "checkedAt": "2026-12-10T13:07:56.826Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0545&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1020": {
+        "boardCode": "BK1020",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920971",
+          "920832",
+          "920719",
+          "920675",
+          "920175",
+          "920083",
+          "688598",
+          "688300",
+          "605086",
+          "603826",
+          "603688",
+          "603612",
+          "301716",
+          "301595",
+          "301071",
+          "001296"
+        ],
+        "checkedAt": "2026-12-10T13:07:57.228Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1020&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0436": {
+        "boardCode": "BK0436",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920527",
+          "920262",
+          "900905",
+          "605599",
+          "605189",
+          "605180",
+          "605138",
+          "605055",
+          "605003",
+          "603958",
+          "603908",
+          "603900",
+          "603889",
+          "603877",
+          "603839",
+          "603808",
+          "603665",
+          "603608",
+          "603587",
+          "603558",
+          "603557",
+          "603518",
+          "603511",
+          "603365",
+          "603307",
+          "603130",
+          "603116",
+          "603055",
+          "603001",
+          "601718",
+          "601599",
+          "601566",
+          "601339",
+          "600987",
+          "600916",
+          "600735",
+          "600630",
+          "600612",
+          "600527",
+          "600493",
+          "600448",
+          "600439",
+          "600400",
+          "600398",
+          "600177",
+          "600156",
+          "600137",
+          "600107",
+          "301276",
+          "301177",
+          "301088",
+          "301066",
+          "300979",
+          "300952",
+          "300945",
+          "300918",
+          "300901",
+          "300877",
+          "300840",
+          "300819",
+          "300591",
+          "300577",
+          "300005",
+          "200726",
+          "200026",
+          "200017",
+          "003041",
+          "003016",
+          "002875",
+          "002867",
+          "002832",
+          "002780",
+          "002763",
+          "002762",
+          "002721",
+          "002687",
+          "002674",
+          "002656",
+          "002634",
+          "002574",
+          "002569",
+          "002563",
+          "002494",
+          "002486",
+          "002485",
+          "002404",
+          "002397",
+          "002394",
+          "002345",
+          "002327",
+          "002293",
+          "002269",
+          "002193",
+          "002154",
+          "002144",
+          "002098",
+          "002083",
+          "002042",
+          "002029",
+          "002003",
+          "001390",
+          "001312",
+          "001234",
+          "001209",
+          "000955",
+          "000850",
+          "000726",
+          "000026",
+          "000017"
+        ],
+        "checkedAt": "2026-12-10T13:07:58.025Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0436&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1018": {
+        "boardCode": "BK1018",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920834",
+          "920694",
+          "920665",
+          "920225",
+          "920188",
+          "920098",
+          "605183",
+          "603650",
+          "603033",
+          "301459",
+          "301300",
+          "300767",
+          "300731",
+          "300587",
+          "300320",
+          "300121",
+          "002753",
+          "002442",
+          "002381",
+          "002224",
+          "002068",
+          "001325",
+          "001207"
+        ],
+        "checkedAt": "2026-12-10T13:07:58.418Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1018&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1039": {
+        "boardCode": "BK1039",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920526",
+          "920189",
+          "688683",
+          "688603",
+          "688550",
+          "688549",
+          "688548",
+          "688545",
+          "688371",
+          "688359",
+          "688268",
+          "688150",
+          "688106",
+          "688035",
+          "688019",
+          "603931",
+          "603435",
+          "603078",
+          "603002",
+          "600330",
+          "301630",
+          "301489",
+          "301319",
+          "300684",
+          "300655",
+          "300576",
+          "300537",
+          "300481",
+          "300429",
+          "300398",
+          "300346",
+          "300285",
+          "300236",
+          "300054",
+          "002741",
+          "002643",
+          "002584"
+        ],
+        "checkedAt": "2026-12-10T13:07:59.188Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1039&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1043": {
+        "boardCode": "BK1043",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920753",
+          "920160",
+          "920122",
+          "920039",
+          "688757",
+          "688334",
+          "603373",
+          "603183",
+          "603060",
+          "601965",
+          "600861",
+          "600826",
+          "600662",
+          "301632",
+          "301508",
+          "301449",
+          "301289",
+          "301228",
+          "301169",
+          "301115",
+          "300962",
+          "300938",
+          "300887",
+          "300860",
+          "300797",
+          "300795",
+          "300662",
+          "300416",
+          "300215",
+          "300012",
+          "003008",
+          "002967",
+          "002057"
+        ],
+        "checkedAt": "2026-12-10T13:07:59.589Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1043&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1028": {
+        "boardCode": "BK1028",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920014",
+          "920010",
+          "900913",
+          "605368",
+          "605169",
+          "605090",
+          "603706",
+          "603689",
+          "603393",
+          "603318",
+          "603080",
+          "603053",
+          "601139",
+          "600917",
+          "600903",
+          "600803",
+          "600681",
+          "600635",
+          "600617",
+          "600333",
+          "300483",
+          "300332",
+          "002911",
+          "002700",
+          "002267",
+          "002259",
+          "001331",
+          "001299",
+          "000669",
+          "000593",
+          "000407"
+        ],
+        "checkedAt": "2026-12-10T13:07:59.988Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1028&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0740": {
+        "boardCode": "BK0740",
+        "asOf": "2026-12-10",
+        "codes": [
+          "605098",
+          "603377",
+          "600730",
+          "600661",
+          "600455",
+          "300688",
+          "300492",
+          "300359",
+          "300338",
+          "300192",
+          "300010",
+          "003032",
+          "002659",
+          "002607",
+          "002093",
+          "000526"
+        ],
+        "checkedAt": "2026-12-10T13:08:00.386Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0740&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0429": {
+        "boardCode": "BK0429",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920541",
+          "920058",
+          "920027",
+          "900946",
+          "900916",
+          "900915",
+          "689009",
+          "688569",
+          "688459",
+          "688367",
+          "688285",
+          "688187",
+          "688015",
+          "688009",
+          "605298",
+          "605001",
+          "603787",
+          "603776",
+          "603766",
+          "603680",
+          "603529",
+          "603508",
+          "603500",
+          "603489",
+          "603129",
+          "603111",
+          "601890",
+          "601766",
+          "601633",
+          "601002",
+          "600967",
+          "600893",
+          "600818",
+          "600760",
+          "600733",
+          "600686",
+          "600685",
+          "600679",
+          "600528",
+          "600495",
+          "600418",
+          "600166",
+          "600150",
+          "600104",
+          "600099",
+          "600066",
+          "600038",
+          "600006",
+          "301345",
+          "301322",
+          "301048",
+          "301016",
+          "300994",
+          "300960",
+          "300923",
+          "300906",
+          "300851",
+          "300594",
+          "300462",
+          "300455",
+          "300351",
+          "300150",
+          "300011",
+          "200017",
+          "002972",
+          "002480",
+          "002296",
+          "002161",
+          "002105",
+          "001696",
+          "001324",
+          "000957",
+          "000951",
+          "000925",
+          "000913",
+          "000800",
+          "000625",
+          "000550",
+          "000338",
+          "000008"
+        ],
+        "checkedAt": "2026-12-10T13:08:01.161Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0429&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0440": {
+        "boardCode": "BK0440",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920765",
+          "920445",
+          "920132",
+          "688087",
+          "605268",
+          "605155",
+          "605099",
+          "603992",
+          "603898",
+          "603848",
+          "603838",
+          "603833",
+          "603818",
+          "603816",
+          "603801",
+          "603725",
+          "603709",
+          "603661",
+          "603615",
+          "603610",
+          "603600",
+          "603408",
+          "603389",
+          "603385",
+          "603326",
+          "603313",
+          "603272",
+          "603226",
+          "603221",
+          "603216",
+          "603208",
+          "603195",
+          "603180",
+          "603021",
+          "603008",
+          "601996",
+          "600337",
+          "301588",
+          "301575",
+          "301501",
+          "301376",
+          "301356",
+          "301336",
+          "301227",
+          "301193",
+          "301113",
+          "301061",
+          "301055",
+          "301004",
+          "300993",
+          "300749",
+          "300729",
+          "300640",
+          "300616",
+          "003012",
+          "003011",
+          "002918",
+          "002853",
+          "002798",
+          "002790",
+          "002631",
+          "002615",
+          "002572",
+          "002571",
+          "002489",
+          "002162",
+          "002094",
+          "002084",
+          "001386",
+          "001356",
+          "001323",
+          "001322",
+          "001221",
+          "001216",
+          "001211",
+          "000910"
+        ],
+        "checkedAt": "2026-12-10T13:08:01.599Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0440&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1045": {
+        "boardCode": "BK1045",
+        "asOf": "2026-12-10",
+        "codes": [
+          "603506",
+          "600743",
+          "600724",
+          "600684",
+          "600322",
+          "600136",
+          "300917",
+          "200056",
+          "002968",
+          "002822",
+          "002285",
+          "002188",
+          "001914",
+          "000736",
+          "000560",
+          "000056"
+        ],
+        "checkedAt": "2026-12-10T13:08:02.072Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1045&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0725": {
+        "boardCode": "BK0725",
+        "asOf": "2026-12-10",
+        "codes": [
+          "605287",
+          "603828",
+          "603137",
+          "603030",
+          "601886",
+          "600234",
+          "300621",
+          "300506",
+          "002989",
+          "002963",
+          "002856",
+          "002830",
+          "002811",
+          "002789",
+          "002713",
+          "002620",
+          "002482",
+          "002375",
+          "002163",
+          "002081",
+          "002047"
+        ],
+        "checkedAt": "2026-12-10T13:08:02.470Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0725&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0726": {
+        "boardCode": "BK0726",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920892",
+          "920873",
+          "920427",
+          "920208",
+          "920149",
+          "920003",
+          "603909",
+          "603860",
+          "603458",
+          "603357",
+          "603257",
+          "603153",
+          "603018",
+          "603017",
+          "600846",
+          "600720",
+          "600667",
+          "600629",
+          "301505",
+          "301390",
+          "301365",
+          "301167",
+          "301136",
+          "301058",
+          "301038",
+          "301027",
+          "301024",
+          "300989",
+          "300983",
+          "300977",
+          "300844",
+          "300826",
+          "300778",
+          "300746",
+          "300732",
+          "300675",
+          "300668",
+          "300635",
+          "300564",
+          "300500",
+          "300284",
+          "003013",
+          "002949",
+          "002883",
+          "000779"
+        ],
+        "checkedAt": "2026-12-10T13:08:02.875Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0726&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0727": {
+        "boardCode": "BK0727",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920670",
+          "688796",
+          "688710",
+          "688621",
+          "688315",
+          "688265",
+          "688238",
+          "688222",
+          "688202",
+          "688131",
+          "688073",
+          "688046",
+          "603882",
+          "603456",
+          "603259",
+          "603127",
+          "603122",
+          "603108",
+          "600763",
+          "600721",
+          "600568",
+          "301520",
+          "301509",
+          "301333",
+          "301293",
+          "301267",
+          "301257",
+          "301239",
+          "301230",
+          "301201",
+          "301103",
+          "301096",
+          "301060",
+          "300759",
+          "300725",
+          "300683",
+          "300676",
+          "300404",
+          "300363",
+          "300347",
+          "300244",
+          "300149",
+          "300143",
+          "300015",
+          "002821",
+          "002622",
+          "002524",
+          "002219",
+          "002173",
+          "002172",
+          "002044",
+          "000710",
+          "000516",
+          "000504"
+        ],
+        "checkedAt": "2026-12-10T13:08:03.276Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0727&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1038": {
+        "boardCode": "BK1038",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920438",
+          "920001",
+          "688826",
+          "688781",
+          "688538",
+          "688502",
+          "688496",
+          "688378",
+          "688322",
+          "688307",
+          "688299",
+          "688195",
+          "688181",
+          "688127",
+          "688079",
+          "688055",
+          "688010",
+          "605588",
+          "605218",
+          "603773",
+          "603703",
+          "603685",
+          "603679",
+          "603297",
+          "600707",
+          "600703",
+          "600552",
+          "600071",
+          "301479",
+          "301421",
+          "301379",
+          "301321",
+          "301183",
+          "301106",
+          "301045",
+          "300940",
+          "300939",
+          "300909",
+          "300889",
+          "300808",
+          "300752",
+          "300708",
+          "300701",
+          "300632",
+          "300582",
+          "300566",
+          "300545",
+          "300489",
+          "300389",
+          "300331",
+          "300323",
+          "300303",
+          "300301",
+          "300296",
+          "300269",
+          "300241",
+          "300232",
+          "300219",
+          "300162",
+          "300120",
+          "300102",
+          "300088",
+          "300076",
+          "200725",
+          "200045",
+          "200020",
+          "003019",
+          "003015",
+          "002992",
+          "002983",
+          "002962",
+          "002955",
+          "002952",
+          "002876",
+          "002845",
+          "002745",
+          "002654",
+          "002587",
+          "002456",
+          "002449",
+          "002387",
+          "002289",
+          "002273",
+          "002222",
+          "002217",
+          "002137",
+          "002106",
+          "002036",
+          "001399",
+          "001373",
+          "001308",
+          "000727",
+          "000725",
+          "000536",
+          "000509",
+          "000100",
+          "000050",
+          "000045",
+          "000020"
+        ],
+        "checkedAt": "2026-12-10T13:08:04.039Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1038&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0539": {
+        "boardCode": "BK0539",
+        "asOf": "2026-12-10",
+        "codes": [
+          "900922",
+          "600881",
+          "600805",
+          "600770",
+          "600689",
+          "600682",
+          "600673",
+          "600620",
+          "600458",
+          "600051",
+          "200025",
+          "002758",
+          "002575",
+          "002420",
+          "002316",
+          "000833",
+          "000753",
+          "000632",
+          "000523",
+          "000421",
+          "000025",
+          "000009"
+        ],
+        "checkedAt": "2026-12-10T13:08:04.441Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0539&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0546": {
+        "boardCode": "BK0546",
+        "asOf": "2026-12-10",
+        "codes": [
+          "900918",
+          "605006",
+          "603256",
+          "601636",
+          "601112",
+          "600876",
+          "600819",
+          "600586",
+          "600293",
+          "600176",
+          "301526",
+          "300196",
+          "200012",
+          "002613",
+          "002201",
+          "002080",
+          "000012"
+        ],
+        "checkedAt": "2026-12-10T13:08:05.595Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0546&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0738": {
+        "boardCode": "BK0738",
+        "asOf": "2026-12-10",
+        "codes": [
+          "603300",
+          "603123",
+          "603093",
+          "600927",
+          "600901",
+          "600830",
+          "600816",
+          "600643",
+          "600517",
+          "600390",
+          "600318",
+          "600120",
+          "600053",
+          "300773",
+          "002961",
+          "002647",
+          "002423",
+          "001236",
+          "000987",
+          "000935",
+          "000617",
+          "000567",
+          "000563",
+          "000532",
+          "000415"
+        ],
+        "checkedAt": "2026-12-10T13:08:05.995Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0738&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1042": {
+        "boardCode": "BK1042",
+        "asOf": "2026-12-10",
+        "codes": [
+          "900943",
+          "605266",
+          "603939",
+          "603883",
+          "603716",
+          "603368",
+          "603233",
+          "601607",
+          "600998",
+          "600833",
+          "600829",
+          "600713",
+          "600511",
+          "600272",
+          "600056",
+          "301584",
+          "301408",
+          "301126",
+          "301017",
+          "301015",
+          "300937",
+          "200028",
+          "002788",
+          "002727",
+          "002589",
+          "002462",
+          "002390",
+          "000950",
+          "000705",
+          "000411",
+          "000078",
+          "000028"
+        ],
+        "checkedAt": "2026-12-10T13:08:06.398Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1042&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1016": {
+        "boardCode": "BK1016",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920030",
+          "900927",
+          "600822",
+          "600653",
+          "600386",
+          "600335",
+          "301215",
+          "300825",
+          "000757"
+        ],
+        "checkedAt": "2026-12-10T13:08:06.803Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1016&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0484": {
+        "boardCode": "BK0484",
+        "asOf": "2026-12-10",
+        "codes": [
+          "603071",
+          "601061",
+          "600981",
+          "600739",
+          "600725",
+          "600710",
+          "600287",
+          "600278",
+          "600128",
+          "600058",
+          "002183",
+          "002091",
+          "002072",
+          "000701",
+          "000151"
+        ],
+        "checkedAt": "2026-12-10T13:08:07.207Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0484&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK1035": {
+        "boardCode": "BK1035",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920982",
+          "920176",
+          "920165",
+          "920123",
+          "688363",
+          "605009",
+          "603983",
+          "603630",
+          "603605",
+          "603238",
+          "603193",
+          "603059",
+          "600315",
+          "600249",
+          "600223",
+          "301371",
+          "301108",
+          "301009",
+          "300957",
+          "300955",
+          "300896",
+          "300888",
+          "300856",
+          "300849",
+          "300740",
+          "300658",
+          "300132",
+          "003006",
+          "002612",
+          "002511",
+          "002243",
+          "001328",
+          "001206",
+          "000615"
+        ],
+        "checkedAt": "2026-12-10T13:08:07.605Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK1035&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0474": {
+        "boardCode": "BK0474",
+        "asOf": "2026-12-10",
+        "codes": [
+          "601628",
+          "601601",
+          "601336",
+          "601319",
+          "601318"
+        ],
+        "checkedAt": "2026-12-10T13:08:07.993Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0474&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0421": {
+        "boardCode": "BK0421",
+        "asOf": "2026-12-10",
+        "codes": [
+          "900914",
+          "900903",
+          "603069",
+          "601816",
+          "601518",
+          "601333",
+          "601188",
+          "601107",
+          "601006",
+          "600834",
+          "600650",
+          "600611",
+          "600561",
+          "600548",
+          "600377",
+          "600368",
+          "600350",
+          "600269",
+          "600125",
+          "600106",
+          "600035",
+          "600033",
+          "600020",
+          "600012",
+          "200429",
+          "002357",
+          "001965",
+          "001317",
+          "001213",
+          "000900",
+          "000886",
+          "000828",
+          "000755",
+          "000557",
+          "000548",
+          "000429"
+        ],
+        "checkedAt": "2026-12-10T13:08:08.392Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0421&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0450": {
+        "boardCode": "BK0450",
+        "asOf": "2026-12-10",
+        "codes": [
+          "920571",
+          "900938",
+          "603565",
+          "603209",
+          "603167",
+          "603162",
+          "601975",
+          "601919",
+          "601880",
+          "601872",
+          "601866",
+          "601326",
+          "601298",
+          "601228",
+          "601083",
+          "601022",
+          "601018",
+          "601008",
+          "601000",
+          "600798",
+          "600751",
+          "600717",
+          "600428",
+          "600279",
+          "600179",
+          "600026",
+          "600018",
+          "600017",
+          "201872",
+          "002320",
+          "002040",
+          "001872",
+          "001205",
+          "000905",
+          "000582",
+          "000520",
+          "000088"
+        ],
+        "checkedAt": "2026-12-10T13:08:08.797Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0450&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0420": {
+        "boardCode": "BK0420",
+        "asOf": "2026-12-10",
+        "codes": [
+          "900945",
+          "603885",
+          "601111",
+          "601021",
+          "600897",
+          "600515",
+          "600221",
+          "600115",
+          "600029",
+          "600009",
+          "600004",
+          "002928",
+          "000099",
+          "000089"
+        ],
+        "checkedAt": "2026-12-10T13:08:09.200Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0420&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      },
+      "BK0482": {
+        "boardCode": "BK0482",
+        "asOf": "2026-12-10",
+        "codes": [
+          "900923",
+          "605188",
+          "603708",
+          "603682",
+          "603101",
+          "601933",
+          "601828",
+          "601366",
+          "601116",
+          "601086",
+          "601010",
+          "600865",
+          "600859",
+          "600858",
+          "600857",
+          "600838",
+          "600828",
+          "600827",
+          "600824",
+          "600814",
+          "600790",
+          "600785",
+          "600778",
+          "600738",
+          "600729",
+          "600712",
+          "600697",
+          "600694",
+          "600693",
+          "600655",
+          "600628",
+          "600605",
+          "600415",
+          "600327",
+          "600280",
+          "600113",
+          "300947",
+          "200058",
+          "002818",
+          "002697",
+          "002561",
+          "002419",
+          "002356",
+          "002344",
+          "002277",
+          "002251",
+          "002187",
+          "002177",
+          "000882",
+          "000785",
+          "000759",
+          "000715",
+          "000679",
+          "000564",
+          "000501",
+          "000419",
+          "000417",
+          "000061",
+          "000058",
+          "000007"
+        ],
+        "checkedAt": "2026-12-10T13:08:09.599Z",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3ABK0482&fields=f12%2Cf13%2Cf14",
+        "complete": true
+      }
+    },
+    "failures": [],
+    "candidateIndices": 7,
+    "method": "harmonic-board-and-index-weight-coverage",
+    "minimumBoardCoverage": 0.3,
+    "minimumWeightCoverage": 0.15
   }
 }
