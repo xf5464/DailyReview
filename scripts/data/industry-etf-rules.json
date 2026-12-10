@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "matchKind": "related-industry",
+  "rules": [
+    {
+      "boardCode": "BK1033",
+      "industry": "电池",
+      "namePattern": "电池",
+      "indexPattern": "电池"
+    },
+    {
+      "boardCode": "BK1015",
+      "industry": "能源金属",
+      "namePattern": "能源金属|新能源金属",
+      "indexPattern": "能源金属|新能源金属"
+    },
+    {
+      "boardCode": "BK1019",
+      "industry": "化学原料",
+      "namePattern": "化工|化学原料",
+      "indexPattern": "化工|化学原料",
+      "excludePattern": "石油"
+    },
+    {
+      "boardCode": "BK0538",
+      "industry": "化学制品",
+      "namePattern": "化工|化学制品",
+      "indexPattern": "化工|化学制品",
+      "excludePattern": "石油"
+    },
+    {
+      "boardCode": "BK0731",
+      "industry": "化肥行业",
+      "namePattern": "化肥",
+      "indexPattern": "化肥"
+    },
+    {
+      "boardCode": "BK1040",
+      "industry": "中药",
+      "namePattern": "中药",
+      "indexPattern": "中药",
+      "excludePattern": "创新药"
+    },
+    {
+      "boardCode": "BK0457",
+      "industry": "电网设备",
+      "namePattern": "电网|电力设备",
+      "indexPattern": "电网"
+    },
+    {
+      "boardCode": "BK0730",
+      "industry": "农药兽药",
+      "namePattern": "农药|兽药",
+      "indexPattern": "农药|兽药"
+    },
+    {
+      "boardCode": "BK0465",
+      "industry": "化学制药",
+      "namePattern": "化学制药",
+      "indexPattern": "化学制药"
+    },
+    {
+      "boardCode": "BK1027",
+      "industry": "小金属",
+      "namePattern": "稀有金属|小金属",
+      "indexPattern": "稀有金属|小金属"
+    },
+    {
+      "boardCode": "BK0459",
+      "industry": "电子元件",
+      "namePattern": "^电子ETF|电子元件",
+      "indexPattern": "电子元件|电子",
+      "excludePattern": "半导体|芯片|消费电子"
+    },
+    {
+      "boardCode": "BK1037",
+      "industry": "消费电子",
+      "namePattern": "消费电子",
+      "indexPattern": "消费电子"
+    },
+    {
+      "boardCode": "BK1032",
+      "industry": "风电设备",
+      "namePattern": "风电",
+      "indexPattern": "风电"
+    },
+    {
+      "boardCode": "BK0910",
+      "industry": "专用设备",
+      "namePattern": "专用设备",
+      "indexPattern": "专用设备"
+    },
+    {
+      "boardCode": "BK0732",
+      "industry": "贵金属",
+      "namePattern": "黄金股|黄金股票|贵金属股票",
+      "indexPattern": "黄金产业|黄金股票|贵金属"
+    },
+    {
+      "boardCode": "BK1034",
+      "industry": "电源设备",
+      "namePattern": "储能|电源设备",
+      "indexPattern": "储能|电源设备"
+    },
+    {
+      "boardCode": "BK0481",
+      "industry": "汽车零部件",
+      "namePattern": "汽车零部件|汽车配件",
+      "indexPattern": "汽车零部件|汽车配件"
+    },
+    {
+      "boardCode": "BK1044",
+      "industry": "生物制品",
+      "namePattern": "生物医药|生物科技|生物技术",
+      "indexPattern": "生物医药|生物科技|生物技术"
+    },
+    {
+      "boardCode": "BK0728",
+      "industry": "环保行业",
+      "namePattern": "环保|环境",
+      "indexPattern": "环保|环境"
+    },
+    {
+      "boardCode": "BK0478",
+      "industry": "有色金属",
+      "namePattern": "有色",
+      "indexPattern": "有色金属|有色矿业"
+    },
+    {
+      "boardCode": "BK0436",
+      "industry": "纺织服装",
+      "namePattern": "纺织|服装",
+      "indexPattern": "纺织|服装"
+    },
+    {
+      "boardCode": "BK0464",
+      "industry": "石油行业",
+      "namePattern": "石油|油气",
+      "indexPattern": "石油|油气"
+    },
+    {
+      "boardCode": "BK0448",
+      "industry": "通信设备",
+      "namePattern": "通信设备|通信ETF|通信龙头",
+      "indexPattern": "通信设备|通信技术|通信主题"
+    },
+    {
+      "boardCode": "BK1039",
+      "industry": "电子化学品",
+      "namePattern": "电子化学品",
+      "indexPattern": "电子化学品"
+    },
+    {
+      "boardCode": "BK1031",
+      "industry": "光伏设备",
+      "namePattern": "光伏",
+      "indexPattern": "光伏"
+    },
+    {
+      "boardCode": "BK1028",
+      "industry": "燃气",
+      "namePattern": "燃气",
+      "indexPattern": "燃气"
+    },
+    {
+      "boardCode": "BK0428",
+      "industry": "电力行业",
+      "namePattern": "电力",
+      "indexPattern": "电力",
+      "excludePattern": "电力设备|电网|电池"
+    },
+    {
+      "boardCode": "BK0740",
+      "industry": "教育",
+      "namePattern": "教育",
+      "indexPattern": "教育"
+    },
+    {
+      "boardCode": "BK0429",
+      "industry": "交运设备",
+      "namePattern": "轨道交通|高铁",
+      "indexPattern": "轨道交通|高铁"
+    },
+    {
+      "boardCode": "BK0476",
+      "industry": "装修建材",
+      "namePattern": "建材",
+      "indexPattern": "建筑材料|建材|水泥"
+    },
+    {
+      "boardCode": "BK0433",
+      "industry": "农牧饲渔",
+      "namePattern": "农业|农牧|畜牧|养殖",
+      "indexPattern": "农业|农牧|畜牧|养殖"
+    },
+    {
+      "boardCode": "BK1029",
+      "industry": "汽车整车",
+      "namePattern": "汽车ETF|汽车龙头|汽车整车",
+      "indexPattern": "全指汽车|汽车产业|汽车主题|汽车整车",
+      "excludePattern": "新能源|电动车|智能|零部件"
+    },
+    {
+      "boardCode": "BK1045",
+      "industry": "房地产服务",
+      "namePattern": "房地产服务",
+      "indexPattern": "房地产服务"
+    },
+    {
+      "boardCode": "BK0424",
+      "industry": "水泥建材",
+      "namePattern": "建材|水泥",
+      "indexPattern": "建筑材料|建材|水泥"
+    },
+    {
+      "boardCode": "BK0735",
+      "industry": "计算机设备",
+      "namePattern": "计算机",
+      "indexPattern": "计算机"
+    },
+    {
+      "boardCode": "BK1041",
+      "industry": "医疗器械",
+      "namePattern": "医疗器械",
+      "indexPattern": "医疗器械"
+    },
+    {
+      "boardCode": "BK1046",
+      "industry": "游戏",
+      "namePattern": "游戏|动漫",
+      "indexPattern": "游戏|动漫"
+    },
+    {
+      "boardCode": "BK0736",
+      "industry": "通信服务",
+      "namePattern": "电信|通信服务",
+      "indexPattern": "电信|通信服务"
+    },
+    {
+      "boardCode": "BK0727",
+      "industry": "医疗服务",
+      "namePattern": "医疗服务",
+      "indexPattern": "医疗服务"
+    },
+    {
+      "boardCode": "BK0456",
+      "industry": "家电行业",
+      "namePattern": "家电",
+      "indexPattern": "家电|家用电器",
+      "excludePattern": "家居"
+    },
+    {
+      "boardCode": "BK0447",
+      "industry": "互联网服务",
+      "namePattern": "互联网",
+      "indexPattern": "互联网",
+      "excludePattern": "港|恒生|海外|全球|中国互联"
+    },
+    {
+      "boardCode": "BK1038",
+      "industry": "光学光电子",
+      "namePattern": "光学|光电子",
+      "indexPattern": "光学|光电子"
+    },
+    {
+      "boardCode": "BK0427",
+      "industry": "公用事业",
+      "namePattern": "公用事业",
+      "indexPattern": "公用事业"
+    },
+    {
+      "boardCode": "BK0737",
+      "industry": "软件开发",
+      "namePattern": "软件",
+      "indexPattern": "软件"
+    },
+    {
+      "boardCode": "BK0422",
+      "industry": "物流行业",
+      "namePattern": "物流|快递",
+      "indexPattern": "物流|快递"
+    },
+    {
+      "boardCode": "BK0739",
+      "industry": "工程机械",
+      "namePattern": "工程机械",
+      "indexPattern": "工程机械"
+    },
+    {
+      "boardCode": "BK0425",
+      "industry": "工程建设",
+      "namePattern": "建筑|基建",
+      "indexPattern": "建筑|基建工程"
+    },
+    {
+      "boardCode": "BK0479",
+      "industry": "钢铁行业",
+      "namePattern": "钢铁",
+      "indexPattern": "钢铁"
+    },
+    {
+      "boardCode": "BK1042",
+      "industry": "医药商业",
+      "namePattern": "医药商业|医药流通",
+      "indexPattern": "医药商业|医药流通"
+    },
+    {
+      "boardCode": "BK0438",
+      "industry": "食品饮料",
+      "namePattern": "食品|饮料",
+      "indexPattern": "食品|饮料",
+      "excludePattern": "酒类|白酒|酒指数"
+    },
+    {
+      "boardCode": "BK1036",
+      "industry": "半导体",
+      "namePattern": "半导体|芯片",
+      "indexPattern": "半导体|芯片"
+    },
+    {
+      "boardCode": "BK1035",
+      "industry": "美容护理",
+      "namePattern": "美容|美妆|化妆品",
+      "indexPattern": "美容|美妆|化妆品"
+    },
+    {
+      "boardCode": "BK0473",
+      "industry": "证券",
+      "namePattern": "证券|券商",
+      "indexPattern": "证券公司|证券行业|证券主题",
+      "excludePattern": "证券保险|证券与保险"
+    },
+    {
+      "boardCode": "BK0451",
+      "industry": "房地产开发",
+      "namePattern": "地产",
+      "indexPattern": "地产"
+    },
+    {
+      "boardCode": "BK0474",
+      "industry": "保险",
+      "namePattern": "保险",
+      "indexPattern": "保险",
+      "excludePattern": "证券保险|证券与保险|非银行金融"
+    },
+    {
+      "boardCode": "BK0475",
+      "industry": "银行",
+      "namePattern": "银行",
+      "indexPattern": "银行"
+    },
+    {
+      "boardCode": "BK0421",
+      "industry": "铁路公路",
+      "namePattern": "铁路|公路",
+      "indexPattern": "铁路|公路",
+      "excludePattern": "高铁|交通设备"
+    },
+    {
+      "boardCode": "BK0450",
+      "industry": "航运港口",
+      "namePattern": "航运|港口",
+      "indexPattern": "航运|港口"
+    },
+    {
+      "boardCode": "BK0486",
+      "industry": "文化传媒",
+      "namePattern": "传媒",
+      "indexPattern": "传媒"
+    },
+    {
+      "boardCode": "BK0437",
+      "industry": "煤炭行业",
+      "namePattern": "煤炭",
+      "indexPattern": "煤炭"
+    },
+    {
+      "boardCode": "BK0480",
+      "industry": "航天航空",
+      "namePattern": "航空航天|航天航空|航空装备|航天",
+      "indexPattern": "航空航天|航天航空|航空装备|航天",
+      "excludePattern": "机场|民航"
+    },
+    {
+      "boardCode": "BK0420",
+      "industry": "航空机场",
+      "namePattern": "机场|航空ETF|民航",
+      "indexPattern": "航空机场|民用航空|航空运输"
+    },
+    {
+      "boardCode": "BK0729",
+      "industry": "船舶制造",
+      "namePattern": "船舶|造船",
+      "indexPattern": "船舶|造船"
+    },
+    {
+      "boardCode": "BK0482",
+      "industry": "商业百货",
+      "namePattern": "零售|商业",
+      "indexPattern": "零售|商业"
+    },
+    {
+      "boardCode": "BK0485",
+      "industry": "旅游酒店",
+      "namePattern": "旅游|酒店",
+      "indexPattern": "旅游|酒店"
+    },
+    {
+      "boardCode": "BK0477",
+      "industry": "酿酒行业",
+      "namePattern": "酒ETF|白酒|酒类",
+      "indexPattern": "酒|白酒"
+    }
+  ]
+}
