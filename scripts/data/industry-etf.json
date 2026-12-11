@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-10T13:08:52.147Z",
-  "asOf": "2026-12-10",
+  "checkedAt": "2026-12-11T10:18:48.572Z",
+  "asOf": "2026-12-11",
   "source": "eastmoney",
   "ranking": "exchange-total-market-cap",
   "catalogueTotal": 1693,
@@ -20,8 +20,8 @@
       "etf": {
         "code": "159755",
         "name": "电池ETF广发",
-        "marketCap": 4916979150,
-        "date": "2026-12-10",
+        "marketCap": 4908407416,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159755.html",
         "indexName": "国证新能源车电池指数",
@@ -37,8 +37,8 @@
       "etf": {
         "code": "562800",
         "name": "稀有金属ETF嘉实",
-        "marketCap": 3162907974,
-        "date": "2026-12-10",
+        "marketCap": 3111893329,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh562800.html",
         "indexName": "中证稀有金属主题指数",
@@ -82,8 +82,8 @@
       "etf": {
         "code": "159870",
         "name": "化工ETF鹏华",
-        "marketCap": 7956355132,
-        "date": "2026-12-10",
+        "marketCap": 8068569811,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159870.html",
         "indexName": "细分化工",
@@ -106,8 +106,8 @@
       "etf": {
         "code": "159870",
         "name": "化工ETF鹏华",
-        "marketCap": 7956355132,
-        "date": "2026-12-10",
+        "marketCap": 8068569811,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159870.html",
         "indexName": "细分化工",
@@ -130,8 +130,8 @@
       "etf": {
         "code": "560080",
         "name": "中药ETF汇添富",
-        "marketCap": 2102959178,
-        "date": "2026-12-10",
+        "marketCap": 2100202118,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh560080.html",
         "indexName": "中证中药指数",
@@ -161,8 +161,8 @@
       "etf": {
         "code": "159326",
         "name": "电网设备ETF华夏",
-        "marketCap": 13133880955,
-        "date": "2026-12-10",
+        "marketCap": 13104909159,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159326.html",
         "indexName": "中证电网设备主题指数",
@@ -206,8 +206,8 @@
       "etf": {
         "code": "562800",
         "name": "稀有金属ETF嘉实",
-        "marketCap": 3162907974,
-        "date": "2026-12-10",
+        "marketCap": 3111893329,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh562800.html",
         "indexName": "中证稀有金属主题指数",
@@ -223,8 +223,8 @@
       "etf": {
         "code": "159997",
         "name": "电子ETF天弘",
-        "marketCap": 1048121704,
-        "date": "2026-12-10",
+        "marketCap": 1017275292,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159997.html",
         "indexName": "中证电子指数",
@@ -240,8 +240,8 @@
       "etf": {
         "code": "159732",
         "name": "消费电子ETF华夏",
-        "marketCap": 1884066050,
-        "date": "2026-12-10",
+        "marketCap": 1843622884,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159732.html",
         "indexName": "国证消费电子主题指数",
@@ -271,8 +271,8 @@
       "etf": {
         "code": "517520",
         "name": "黄金股ETF永赢",
-        "marketCap": 11599265458,
-        "date": "2026-12-10",
+        "marketCap": 11251069344,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh517520.html",
         "indexName": "中证沪深港黄金产业股票指数",
@@ -295,8 +295,8 @@
       "etf": {
         "code": "159566",
         "name": "储能电池ETF易方达",
-        "marketCap": 2907953326,
-        "date": "2026-12-10",
+        "marketCap": 2874732229,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159566.html",
         "indexName": "国证储能电池指数",
@@ -326,8 +326,8 @@
       "etf": {
         "code": "159565",
         "name": "汽车零部件ETF易方达",
-        "marketCap": 149979351,
-        "date": "2026-12-10",
+        "marketCap": 150879742,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159565.html",
         "indexName": "中证汽车零部件主题指数",
@@ -343,8 +343,8 @@
       "etf": {
         "code": "159859",
         "name": "生物医药ETF天弘",
-        "marketCap": 3953251840,
-        "date": "2026-12-10",
+        "marketCap": 3912001257,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159859.html",
         "indexName": "国证生物医药指数",
@@ -367,8 +367,8 @@
       "etf": {
         "code": "512580",
         "name": "环保ETF广发",
-        "marketCap": 527557424,
-        "date": "2026-12-10",
+        "marketCap": 525326738,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512580.html",
         "indexName": "中证环保产业指数",
@@ -384,8 +384,8 @@
       "etf": {
         "code": "512400",
         "name": "有色金属ETF南方",
-        "marketCap": 15036952060,
-        "date": "2026-12-10",
+        "marketCap": 14734645503,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512400.html",
         "indexName": "有色金属",
@@ -408,8 +408,8 @@
       "etf": {
         "code": "561360",
         "name": "石油ETF国泰",
-        "marketCap": 1334064732,
-        "date": "2026-12-10",
+        "marketCap": 1321834956,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh561360.html",
         "indexName": "中证油气产业指数",
@@ -432,8 +432,8 @@
       "etf": {
         "code": "515880",
         "name": "通信ETF国泰",
-        "marketCap": 23932133599,
-        "date": "2026-12-10",
+        "marketCap": 23522537180,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh515880.html",
         "indexName": "中证全指通信设备指数",
@@ -463,8 +463,8 @@
       "etf": {
         "code": "515790",
         "name": "光伏ETF华泰柏瑞",
-        "marketCap": 4013382015,
-        "date": "2026-12-10",
+        "marketCap": 3964138064,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh515790.html",
         "indexName": "中证光伏产业指数",
@@ -487,8 +487,8 @@
       "etf": {
         "code": "159611",
         "name": "电力ETF广发",
-        "marketCap": 7717690138,
-        "date": "2026-12-10",
+        "marketCap": 7740389226,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159611.html",
         "indexName": "中证全指电力公用事业指数",
@@ -518,8 +518,8 @@
       "etf": {
         "code": "159745",
         "name": "建材ETF国泰",
-        "marketCap": 460598812,
-        "date": "2026-12-10",
+        "marketCap": 462520500,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159745.html",
         "indexName": "中证全指建筑材料指数",
@@ -535,8 +535,8 @@
       "etf": {
         "code": "159865",
         "name": "养殖ETF国泰",
-        "marketCap": 6414007820,
-        "date": "2026-12-10",
+        "marketCap": 6459588346,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159865.html",
         "indexName": "中证畜牧养殖指数",
@@ -559,8 +559,8 @@
       "etf": {
         "code": "516840",
         "name": "汽车ETF南方",
-        "marketCap": 81054219,
-        "date": "2026-12-10",
+        "marketCap": 81179496,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh516840.html",
         "indexName": "中证全指汽车指数",
@@ -583,8 +583,8 @@
       "etf": {
         "code": "159745",
         "name": "建材ETF国泰",
-        "marketCap": 460598812,
-        "date": "2026-12-10",
+        "marketCap": 462520500,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159745.html",
         "indexName": "中证全指建筑材料指数",
@@ -600,8 +600,8 @@
       "etf": {
         "code": "159998",
         "name": "计算机ETF天弘",
-        "marketCap": 1363031601,
-        "date": "2026-12-10",
+        "marketCap": 1311657029,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159998.html",
         "indexName": "中证计算机主题指数",
@@ -624,8 +624,8 @@
       "etf": {
         "code": "159883",
         "name": "医疗器械ETF永赢",
-        "marketCap": 3899248312,
-        "date": "2026-12-10",
+        "marketCap": 3955740557,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159883.html",
         "indexName": "中证全指医疗器械指数",
@@ -641,8 +641,8 @@
       "etf": {
         "code": "159869",
         "name": "游戏ETF华夏",
-        "marketCap": 7161999990,
-        "date": "2026-12-10",
+        "marketCap": 7192573610,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159869.html",
         "indexName": "中证动漫游戏指数",
@@ -658,8 +658,8 @@
       "etf": {
         "code": "563010",
         "name": "电信ETF易方达",
-        "marketCap": 170367588,
-        "date": "2026-12-10",
+        "marketCap": 168112855,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh563010.html",
         "indexName": "中证电信主题指数",
@@ -689,8 +689,8 @@
       "etf": {
         "code": "159996",
         "name": "家电ETF国泰",
-        "marketCap": 662974439,
-        "date": "2026-12-10",
+        "marketCap": 674638310,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159996.html",
         "indexName": "中证全指家用电器指数",
@@ -706,8 +706,8 @@
       "etf": {
         "code": "158027",
         "name": "工业互联网ETF易方达",
-        "marketCap": 116779004,
-        "date": "2026-12-10",
+        "marketCap": 114541859,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz158027.html",
         "indexName": "中证工业互联网主题指数",
@@ -730,8 +730,8 @@
       "etf": {
         "code": "159159",
         "name": "公用事业ETF国投瑞银",
-        "marketCap": 98194449,
-        "date": "2026-12-10",
+        "marketCap": 98583724,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159159.html",
         "indexName": "中证全指公用事业指数",
@@ -761,8 +761,8 @@
       "etf": {
         "code": "159852",
         "name": "软件ETF嘉实",
-        "marketCap": 8527267990,
-        "date": "2026-12-10",
+        "marketCap": 8275797137,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159852.html",
         "indexName": "中证软件服务指数",
@@ -778,8 +778,8 @@
       "etf": {
         "code": "516910",
         "name": "物流ETF富国",
-        "marketCap": 65138070,
-        "date": "2026-12-10",
+        "marketCap": 65427361,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh516910.html",
         "indexName": "中证现代物流指数",
@@ -795,8 +795,8 @@
       "etf": {
         "code": "560280",
         "name": "工程机械ETF广发",
-        "marketCap": 1118402428,
-        "date": "2026-12-10",
+        "marketCap": 1088131176,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh560280.html",
         "indexName": "中证工程机械主题指数",
@@ -813,7 +813,7 @@
         "code": "516970",
         "name": "基建ETF广发",
         "marketCap": 1092251646,
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh516970.html",
         "indexName": "中证基建工程指数",
@@ -829,8 +829,8 @@
       "etf": {
         "code": "515210",
         "name": "钢铁ETF国泰",
-        "marketCap": 747628357,
-        "date": "2026-12-10",
+        "marketCap": 746888131,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh515210.html",
         "indexName": "中证钢铁指数",
@@ -860,8 +860,8 @@
       "etf": {
         "code": "159736",
         "name": "食品饮料ETF天弘",
-        "marketCap": 4704208028,
-        "date": "2026-12-10",
+        "marketCap": 4732764028,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159736.html",
         "indexName": "中证食品饮料指数",
@@ -884,8 +884,8 @@
       "etf": {
         "code": "588170",
         "name": "科创半导体ETF华夏",
-        "marketCap": 66745460490,
-        "date": "2026-12-10",
+        "marketCap": 64978432655,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh588170.html",
         "indexName": "上证科创板半导体材料设备主题指数",
@@ -915,8 +915,8 @@
       "etf": {
         "code": "512880",
         "name": "证券ETF国泰",
-        "marketCap": 50203191711,
-        "date": "2026-12-10",
+        "marketCap": 49842017670,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512880.html",
         "indexName": "中证全指证券公司指数",
@@ -932,8 +932,8 @@
       "etf": {
         "code": "512200",
         "name": "房地产ETF南方",
-        "marketCap": 3385807617,
-        "date": "2026-12-10",
+        "marketCap": 3370262128,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512200.html",
         "indexName": "中证全指房地产指数",
@@ -956,8 +956,8 @@
       "etf": {
         "code": "512800",
         "name": "银行ETF华宝",
-        "marketCap": 11244732107,
-        "date": "2026-12-10",
+        "marketCap": 11257212387,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512800.html",
         "indexName": "中证银行指数",
@@ -987,8 +987,8 @@
       "etf": {
         "code": "512980",
         "name": "传媒ETF广发",
-        "marketCap": 5120822508,
-        "date": "2026-12-10",
+        "marketCap": 5114084583,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512980.html",
         "indexName": "中证传媒指数",
@@ -1004,8 +1004,8 @@
       "etf": {
         "code": "515220",
         "name": "煤炭ETF国泰",
-        "marketCap": 6327480563,
-        "date": "2026-12-10",
+        "marketCap": 6354428947,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh515220.html",
         "indexName": "中证煤炭指数",
@@ -1021,8 +1021,8 @@
       "etf": {
         "code": "159227",
         "name": "航空航天ETF华夏",
-        "marketCap": 3769950879,
-        "date": "2026-12-10",
+        "marketCap": 3715771944,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159227.html",
         "indexName": "国证航天航空行业指数",
@@ -1045,8 +1045,8 @@
       "etf": {
         "code": "560710",
         "name": "船舶ETF富国",
-        "marketCap": 1240756740,
-        "date": "2026-12-10",
+        "marketCap": 1229120100,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh560710.html",
         "indexName": "中证智选船舶产业指数",
@@ -1069,8 +1069,8 @@
       "etf": {
         "code": "159766",
         "name": "旅游ETF富国",
-        "marketCap": 2694844497,
-        "date": "2026-12-10",
+        "marketCap": 2686937215,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159766.html",
         "indexName": "中证旅游主题指数",
@@ -1086,8 +1086,8 @@
       "etf": {
         "code": "512690",
         "name": "酒ETF鹏华",
-        "marketCap": 14418152882,
-        "date": "2026-12-10",
+        "marketCap": 14328968431,
+        "date": "2026-12-11",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512690.html",
         "indexName": "中证酒指数",
@@ -2275,6 +2275,218 @@
         "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/930632closeweight.xls",
         "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/930632cons.xls"
       },
+      "000813": {
+        "indexCode": "000813",
+        "indexName": "中证细分化工产业主题指数",
+        "date": "2026-11-30",
+        "membersDate": "2026-12-10",
+        "members": [
+          {
+            "code": "000301",
+            "weight": 2.175
+          },
+          {
+            "code": "000408",
+            "weight": 4.247
+          },
+          {
+            "code": "000683",
+            "weight": 1.377
+          },
+          {
+            "code": "000703",
+            "weight": 2.042
+          },
+          {
+            "code": "000792",
+            "weight": 6.248
+          },
+          {
+            "code": "000830",
+            "weight": 0.97
+          },
+          {
+            "code": "000893",
+            "weight": 1.489
+          },
+          {
+            "code": "000902",
+            "weight": 0.808
+          },
+          {
+            "code": "002064",
+            "weight": 1.58
+          },
+          {
+            "code": "002145",
+            "weight": 0.875
+          },
+          {
+            "code": "002312",
+            "weight": 0.652
+          },
+          {
+            "code": "002407",
+            "weight": 2.168
+          },
+          {
+            "code": "002430",
+            "weight": 1.082
+          },
+          {
+            "code": "002493",
+            "weight": 2.815
+          },
+          {
+            "code": "002545",
+            "weight": 0.607
+          },
+          {
+            "code": "002601",
+            "weight": 2.101
+          },
+          {
+            "code": "002648",
+            "weight": 3.504
+          },
+          {
+            "code": "002683",
+            "weight": 1.054
+          },
+          {
+            "code": "002709",
+            "weight": 3.072
+          },
+          {
+            "code": "002812",
+            "weight": 2.138
+          },
+          {
+            "code": "002895",
+            "weight": 0.978
+          },
+          {
+            "code": "003022",
+            "weight": 0.504
+          },
+          {
+            "code": "300037",
+            "weight": 2.295
+          },
+          {
+            "code": "300487",
+            "weight": 1.338
+          },
+          {
+            "code": "300568",
+            "weight": 1.294
+          },
+          {
+            "code": "300699",
+            "weight": 1.017
+          },
+          {
+            "code": "301035",
+            "weight": 0.504
+          },
+          {
+            "code": "600096",
+            "weight": 2.791
+          },
+          {
+            "code": "600141",
+            "weight": 1.552
+          },
+          {
+            "code": "600143",
+            "weight": 2.187
+          },
+          {
+            "code": "600160",
+            "weight": 2.976
+          },
+          {
+            "code": "600309",
+            "weight": 11.167
+          },
+          {
+            "code": "600331",
+            "weight": 1.263
+          },
+          {
+            "code": "600346",
+            "weight": 2.695
+          },
+          {
+            "code": "600352",
+            "weight": 2.494
+          },
+          {
+            "code": "600378",
+            "weight": 1.428
+          },
+          {
+            "code": "600426",
+            "weight": 3.082
+          },
+          {
+            "code": "600486",
+            "weight": 1.117
+          },
+          {
+            "code": "600989",
+            "weight": 3.894
+          },
+          {
+            "code": "601208",
+            "weight": 2.164
+          },
+          {
+            "code": "601216",
+            "weight": 1.389
+          },
+          {
+            "code": "601233",
+            "weight": 2.416
+          },
+          {
+            "code": "603077",
+            "weight": 1.015
+          },
+          {
+            "code": "603225",
+            "weight": 1.216
+          },
+          {
+            "code": "603379",
+            "weight": 1.169
+          },
+          {
+            "code": "603650",
+            "weight": 1.112
+          },
+          {
+            "code": "603737",
+            "weight": 0.656
+          },
+          {
+            "code": "605589",
+            "weight": 1.673
+          },
+          {
+            "code": "688065",
+            "weight": 1.155
+          },
+          {
+            "code": "688295",
+            "weight": 0.458
+          }
+        ],
+        "complete": true,
+        "checkedAt": "2026-12-10T13:09:03.642Z",
+        "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000813closeweight.xls",
+        "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000813cons.xls"
+      },
       "000819": {
         "indexCode": "000819",
         "indexName": "中证有色金属指数",
@@ -3386,218 +3598,6 @@
         "checkedAt": "2026-12-10T13:07:04.130Z",
         "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000991closeweight.xls",
         "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000991cons.xls"
-      },
-      "000813": {
-        "indexCode": "000813",
-        "indexName": "中证细分化工产业主题指数",
-        "date": "2026-11-30",
-        "membersDate": "2026-12-10",
-        "members": [
-          {
-            "code": "000301",
-            "weight": 2.175
-          },
-          {
-            "code": "000408",
-            "weight": 4.247
-          },
-          {
-            "code": "000683",
-            "weight": 1.377
-          },
-          {
-            "code": "000703",
-            "weight": 2.042
-          },
-          {
-            "code": "000792",
-            "weight": 6.248
-          },
-          {
-            "code": "000830",
-            "weight": 0.97
-          },
-          {
-            "code": "000893",
-            "weight": 1.489
-          },
-          {
-            "code": "000902",
-            "weight": 0.808
-          },
-          {
-            "code": "002064",
-            "weight": 1.58
-          },
-          {
-            "code": "002145",
-            "weight": 0.875
-          },
-          {
-            "code": "002312",
-            "weight": 0.652
-          },
-          {
-            "code": "002407",
-            "weight": 2.168
-          },
-          {
-            "code": "002430",
-            "weight": 1.082
-          },
-          {
-            "code": "002493",
-            "weight": 2.815
-          },
-          {
-            "code": "002545",
-            "weight": 0.607
-          },
-          {
-            "code": "002601",
-            "weight": 2.101
-          },
-          {
-            "code": "002648",
-            "weight": 3.504
-          },
-          {
-            "code": "002683",
-            "weight": 1.054
-          },
-          {
-            "code": "002709",
-            "weight": 3.072
-          },
-          {
-            "code": "002812",
-            "weight": 2.138
-          },
-          {
-            "code": "002895",
-            "weight": 0.978
-          },
-          {
-            "code": "003022",
-            "weight": 0.504
-          },
-          {
-            "code": "300037",
-            "weight": 2.295
-          },
-          {
-            "code": "300487",
-            "weight": 1.338
-          },
-          {
-            "code": "300568",
-            "weight": 1.294
-          },
-          {
-            "code": "300699",
-            "weight": 1.017
-          },
-          {
-            "code": "301035",
-            "weight": 0.504
-          },
-          {
-            "code": "600096",
-            "weight": 2.791
-          },
-          {
-            "code": "600141",
-            "weight": 1.552
-          },
-          {
-            "code": "600143",
-            "weight": 2.187
-          },
-          {
-            "code": "600160",
-            "weight": 2.976
-          },
-          {
-            "code": "600309",
-            "weight": 11.167
-          },
-          {
-            "code": "600331",
-            "weight": 1.263
-          },
-          {
-            "code": "600346",
-            "weight": 2.695
-          },
-          {
-            "code": "600352",
-            "weight": 2.494
-          },
-          {
-            "code": "600378",
-            "weight": 1.428
-          },
-          {
-            "code": "600426",
-            "weight": 3.082
-          },
-          {
-            "code": "600486",
-            "weight": 1.117
-          },
-          {
-            "code": "600989",
-            "weight": 3.894
-          },
-          {
-            "code": "601208",
-            "weight": 2.164
-          },
-          {
-            "code": "601216",
-            "weight": 1.389
-          },
-          {
-            "code": "601233",
-            "weight": 2.416
-          },
-          {
-            "code": "603077",
-            "weight": 1.015
-          },
-          {
-            "code": "603225",
-            "weight": 1.216
-          },
-          {
-            "code": "603379",
-            "weight": 1.169
-          },
-          {
-            "code": "603650",
-            "weight": 1.112
-          },
-          {
-            "code": "603737",
-            "weight": 0.656
-          },
-          {
-            "code": "605589",
-            "weight": 1.673
-          },
-          {
-            "code": "688065",
-            "weight": 1.155
-          },
-          {
-            "code": "688295",
-            "weight": 0.458
-          }
-        ],
-        "complete": true,
-        "checkedAt": "2026-12-10T13:09:03.642Z",
-        "sourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/closeweight/000813closeweight.xls",
-        "membersSourceUrl": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000813cons.xls"
       }
     },
     "boards": {
@@ -6037,6 +6037,5 @@
     "minimumBoardCoverage": 0.3,
     "minimumWeightCoverage": 0.15
   },
-  "refreshError": "HTTP 502",
-  "attemptedAt": "2026-12-11T07:19:36.395Z"
+  "attemptedAt": "2026-12-11T10:18:48.572Z"
 }
