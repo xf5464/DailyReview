@@ -6036,5 +6036,7 @@
     "method": "harmonic-board-and-index-weight-coverage",
     "minimumBoardCoverage": 0.3,
     "minimumWeightCoverage": 0.15
-  }
+  },
+  "refreshError": "HTTP 502",
+  "attemptedAt": "2026-12-11T07:19:36.395Z"
 }
