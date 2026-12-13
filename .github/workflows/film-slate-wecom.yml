@@ -1,0 +1,77 @@
+name: Send film slate updates to the film financing WeCom group
+
+on:
+  push:
+    branches: [codex/market-report-wecom]
+    paths:
+      - .github/workflows/film-slate-wecom.yml
+      - reports/film-slate-wecom.sealed.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film-slate-wecom
+  cancel-in-progress: false
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify sender key or forward a new sealed update
+        env:
+          WECHAT_WEBHOOK: ${{ secrets.MARKET_WECHAT_WEBHOOK }}
+        run: |
+          node <<'NODE'
+          const c = require("node:crypto");
+          const fs = require("node:fs");
+          const { execFileSync } = require("node:child_process");
+          const context = Buffer.from("DailyReview film-slate WeCom envelope v1");
+          const path = "reports/film-slate-wecom.sealed.json";
+          (async () => {
+            const hook = (process.env.WECHAT_WEBHOOK || "").trim();
+            const url = new URL(hook);
+            if (url.origin !== "https://qyapi.weixin.qq.com" || url.pathname !== "/cgi-bin/webhook/send" ||
+                !/^[a-f0-9-]{36}$/i.test(url.searchParams.get("key") || "")) throw Error("Invalid dedicated group configuration");
+            const seed = c.createHmac("sha256", url.searchParams.get("key")).update(context).digest();
+            const privateKey = c.createPrivateKey({key:Buffer.concat([Buffer.from("302e020100300506032b656e04220420","hex"),seed]),format:"der",type:"pkcs8"});
+            const publicKey = c.createPublicKey(privateKey);
+            const derive = (a,b) => Buffer.from(c.hkdfSync("sha256",c.diffieHellman({privateKey:a,publicKey:b}),Buffer.alloc(0),context,32));
+            const decrypt = box => {
+              const ephemeral = c.createPublicKey({key:Buffer.from(box.from,"base64"),format:"der",type:"spki"});
+              const d=c.createDecipheriv("aes-256-gcm",derive(privateKey,ephemeral),Buffer.from(box.iv,"base64"),{authTagLength:16});
+              d.setAAD(context);
+              d.setAuthTag(Buffer.from(box.tag,"base64"));
+              return Buffer.concat([d.update(Buffer.from(box.data,"base64")),d.final()]).toString("utf8");
+            };
+            const changed = execFileSync("git",["diff-tree","--no-commit-id","--name-only","-r","HEAD"],{encoding:"utf8"}).trim().split("\n");
+            if (changed.includes(".github/workflows/film-slate-wecom.yml")) {
+              const pair=c.generateKeyPairSync("x25519");
+              const iv=c.randomBytes(12);
+              const cipher=c.createCipheriv("aes-256-gcm",derive(pair.privateKey,publicKey),iv);
+              cipher.setAAD(context);
+              const box={from:pair.publicKey.export({format:"der",type:"spki"}).toString("base64"),iv:iv.toString("base64"),
+                data:Buffer.concat([cipher.update("transport self-test"),cipher.final()]).toString("base64"),tag:cipher.getAuthTag().toString("base64")};
+              if (decrypt(box)!=="transport self-test") throw Error("Relay self-test failed");
+              console.log("Film slate relay public key: "+publicKey.export({format:"der",type:"spki"}).toString("base64"));
+              console.log("Local encryption self-test passed; nothing sent to WeCom.");
+              return;
+            }
+            if (changed.length!==1 || changed[0]!==path) throw Error("Not a dedicated film slate payload commit");
+            const raw=fs.readFileSync(path,"utf8");
+            if(raw.length>5000) throw Error("Oversized envelope");
+            const box=JSON.parse(raw);
+            if (box.v!==1) throw Error("Unsupported envelope format");
+            const content=decrypt(box);
+            if(!content.trim() || Buffer.byteLength(content,"utf8")>2000) throw Error("Invalid film slate message length");
+            const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(20000),
+              body:JSON.stringify({msgtype:"text",text:{content}})});
+            if(!response.ok || (await response.json()).errcode!==0) throw Error("WeCom rejected the message");
+            console.log("Film slate: WeCom accepted the message (errcode=0).");
+          })().catch(() => { console.error("Film slate relay failed; verify group delivery before retrying."); process.exitCode=1; });
+          NODE
