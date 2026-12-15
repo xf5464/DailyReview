@@ -6037,5 +6037,6 @@
     "minimumBoardCoverage": 0.3,
     "minimumWeightCoverage": 0.15
   },
-  "attemptedAt": "2026-12-14T07:18:53.345Z"
+  "attemptedAt": "2026-12-15T07:19:00.625Z",
+  "refreshError": "HTTP 502"
 }
