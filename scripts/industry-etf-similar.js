@@ -129,8 +129,19 @@ async function augment(snapshot,previous,{quotes,getProfile,fetchImpl,now=new Da
  await mapLimited(snapshot.rows,3,matchRow);
  // THS has a different classification; never reuse BK membership evidence.
  // When no valid fallback index exists, skip all THS constituent requests.
- if(eligible.length)await mapLimited(snapshot.thsRows||[],1,matchRow);
- else for(const row of snapshot.thsRows||[])if(row.etf)row.etf.matchKind='same-industry';
+ const thsRows=snapshot.thsRows||[];
+ for(const row of thsRows)if(row.etf)row.etf.matchKind='same-industry';
+ if(eligible.length){
+  const pending=thsRows.filter(row=>!row.etf&&row.status==='no_verified_match');
+  const cached=pending.filter(row=>prior.boards?.[row.boardCode]&&age(prior.boards[row.boardCode].asOf,asOf)<=7);
+  // Reuse current constituent proofs; cap new THS pagination to avoid delaying
+  // other data collection. Rotate unfinished rows by last attempted date.
+  const attempts={...(prior.thsAttempts||{})};evidence.thsAttempts=attempts;
+  const missing=pending.filter(row=>!cached.includes(row)).sort((a,b)=>(attempts[a.boardCode]||'').localeCompare(attempts[b.boardCode]||'')||a.boardCode.localeCompare(b.boardCode));
+  await mapLimited(cached,1,matchRow);
+  for(const row of missing.slice(0,5)){attempts[row.boardCode]=asOf;await matchRow(row);}
+  for(const row of missing.slice(5))row.similarityError='同花顺相近行业成分待核实';
+ } else if(evidence.failures.length)for(const row of thsRows)if(!row.etf&&row.status==='no_verified_match')row.similarityError='相近行业候选指数待核实';
  snapshot.similarityVersion=1;snapshot.similarityEvidence=evidence;
  snapshot.note+=' 相近行业兜底基于完整成分/权重，先选覆盖率综合分最高指数，再选同指数市值最大ETF；数据日期独立披露。';
  return snapshot;

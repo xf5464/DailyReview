@@ -16,9 +16,9 @@ try{saved=JSON.parse(fs.readFileSync(temp,'utf8'));}catch{}
  for(const b of boardList){
   if(saved[b.code]?.date===target&&saved[b.code]?.name===b.name)continue;
   try{
-   const response=await fetch('https://d.10jqka.com.cn/v4/line/bk_'+b.code+'/01/all.js',{headers:{'User-Agent':'Mozilla/5.0',Referer:t.SOURCE_URL},signal:AbortSignal.timeout(25000)});
+   const response=await fetch('https://d.10jqka.com.cn/v4/line/bk_'+b.code+'/01/last6000.js',{headers:{'User-Agent':'Mozilla/5.0',Referer:t.SOURCE_URL},signal:AbortSignal.timeout(25000)});
    if(!response.ok){const e=Error('HTTP '+response.status);e.status=response.status;throw e;}
-   const summary=t.summarize(b,t.parseAll(await response.text(),b),target);
+   const summary=t.summarize(b,t.parseRecent(await response.text(),b,'last6000'),target);
    if(summary.date!==target)throw Error('目标日未核实');
    saved[b.code]=summary;fs.mkdirSync(path.dirname(temp),{recursive:true});fs.writeFileSync(temp,JSON.stringify(saved));failures=0;
   }catch(e){console.error(b.code,e.message);if(e.status===429||e.status===403||++failures>=3)break;}

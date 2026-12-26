@@ -1,0 +1,906 @@
+{
+  "source": "ths-industry",
+  "asOf": "2026-12-25",
+  "rows": [
+    {
+      "code": "881101",
+      "name": "种植业与林业",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 3605.202,
+      "high": 5302.476,
+      "highDate": "2026-03-04",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881102",
+      "name": "养殖业",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2524.5,
+      "high": 3836.853,
+      "highDate": "2015-06-12",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881103",
+      "name": "农产品加工",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 3182.268,
+      "high": 4667.105,
+      "highDate": "2025-11-13",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881105",
+      "name": "煤炭开采加工",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2547.086,
+      "high": 3316.861,
+      "highDate": "2026-06-04",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881107",
+      "name": "油气开采及服务",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1401.049,
+      "high": 2603.11,
+      "highDate": "2026-03-04",
+      "sampleCount": 4679
+    },
+    {
+      "code": "881108",
+      "name": "化学原料",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2590.465,
+      "high": 3993.231,
+      "highDate": "2026-03-13",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881109",
+      "name": "化学制品",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 5680.246,
+      "high": 8367.479,
+      "highDate": "2026-02-27",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881112",
+      "name": "钢铁",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1218.729,
+      "high": 2141.623,
+      "highDate": "2015-06-15",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881114",
+      "name": "金属新材料",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 11003.205,
+      "high": 18039.661,
+      "highDate": "2026-06-22",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881115",
+      "name": "建筑材料",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 4484.915,
+      "high": 6751.384,
+      "highDate": "2026-02-25",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881116",
+      "name": "建筑装饰",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 3261.199,
+      "high": 5984.835,
+      "highDate": "2015-06-12",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881117",
+      "name": "通用设备",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 7657.569,
+      "high": 10604.503,
+      "highDate": "2026-05-19",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881118",
+      "name": "专用设备",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 5799.642,
+      "high": 8745.119,
+      "highDate": "2026-02-27",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881121",
+      "name": "半导体",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 11867.706,
+      "high": 22839.899,
+      "highDate": "2026-06-30",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881122",
+      "name": "光学光电子",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 4151.353,
+      "high": 6537.223,
+      "highDate": "2026-07-01",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881123",
+      "name": "其他电子",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 14826.266,
+      "high": 25912.898,
+      "highDate": "2026-06-22",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881124",
+      "name": "消费电子",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 9588.411,
+      "high": 14399.575,
+      "highDate": "2026-05-25",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881125",
+      "name": "汽车整车",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2100.925,
+      "high": 3544.524,
+      "highDate": "2025-11-13",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881126",
+      "name": "汽车零部件",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 5009.892,
+      "high": 7693.899,
+      "highDate": "2026-01-23",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881128",
+      "name": "汽车服务及其他",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 962.316,
+      "high": 2016.797,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881129",
+      "name": "通信设备",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 6608.93,
+      "high": 10975.231,
+      "highDate": "2026-05-13",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881130",
+      "name": "计算机设备",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 3424.304,
+      "high": 6579.759,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881131",
+      "name": "白色家电",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 6818.498,
+      "high": 9052.516,
+      "highDate": "2026-05-19",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881132",
+      "name": "黑色家电",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 4090.223,
+      "high": 5534.481,
+      "highDate": "2015-06-17",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881133",
+      "name": "饮料制造",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 4471.121,
+      "high": 5634.838,
+      "highDate": "2025-11-13",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881134",
+      "name": "食品加工制造",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 4356.472,
+      "high": 6604.298,
+      "highDate": "2020-08-31",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881135",
+      "name": "纺织制造",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1999.402,
+      "high": 3808.305,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881136",
+      "name": "服装家纺",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2484.252,
+      "high": 4345.955,
+      "highDate": "2015-12-30",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881137",
+      "name": "造纸",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1685.043,
+      "high": 2746.052,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881138",
+      "name": "包装印刷",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 3561.992,
+      "high": 5203.384,
+      "highDate": "2026-01-23",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881139",
+      "name": "家居用品",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 3370.658,
+      "high": 6174.613,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881140",
+      "name": "化学制药",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 5106.217,
+      "high": 7482.531,
+      "highDate": "2025-08-25",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881141",
+      "name": "中药",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2742.01,
+      "high": 5482.015,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881142",
+      "name": "生物制品",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 5033.07,
+      "high": 9778.783,
+      "highDate": "2020-08-03",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881143",
+      "name": "医药商业",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 4105.846,
+      "high": 8208.19,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881144",
+      "name": "医疗器械",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 9299.98,
+      "high": 15288.132,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881145",
+      "name": "电力",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1650.899,
+      "high": 2478.313,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881146",
+      "name": "燃气",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1656.23,
+      "high": 3258.608,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881148",
+      "name": "港口航运",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1208.329,
+      "high": 1948.345,
+      "highDate": "2015-06-15",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881149",
+      "name": "公路铁路运输",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1302.975,
+      "high": 1517.774,
+      "highDate": "2015-06-15",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881151",
+      "name": "机场航运",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1712.77,
+      "high": 3339.472,
+      "highDate": "2015-06-15",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881152",
+      "name": "物流",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 4486.389,
+      "high": 7742.209,
+      "highDate": "2015-11-26",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881153",
+      "name": "房地产",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1265.768,
+      "high": 4006.811,
+      "highDate": "2015-06-12",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881155",
+      "name": "银行",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1462.721,
+      "high": 1482.33,
+      "highDate": "2026-11-17",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881156",
+      "name": "保险",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1988.863,
+      "high": 4594.574,
+      "highDate": "2015-06-12",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881157",
+      "name": "证券",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1271.476,
+      "high": 3096.775,
+      "highDate": "2015-06-08",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881158",
+      "name": "零售",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1587.264,
+      "high": 3095.452,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881159",
+      "name": "贸易",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2094.094,
+      "high": 6134.782,
+      "highDate": "2015-06-12",
+      "sampleCount": 4685
+    },
+    {
+      "code": "881160",
+      "name": "旅游及酒店",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2448.469,
+      "high": 3940.923,
+      "highDate": "2015-06-12",
+      "sampleCount": 4714
+    },
+    {
+      "code": "881162",
+      "name": "通信服务",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2143.475,
+      "high": 8695.559,
+      "highDate": "2015-06-11",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881164",
+      "name": "文化传媒",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 2416.073,
+      "high": 6647.334,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881165",
+      "name": "综合",
+      "coverageStart": "2007-08-01",
+      "date": "2026-12-25",
+      "close": 1764.655,
+      "high": 3773.923,
+      "highDate": "2015-06-12",
+      "sampleCount": 4716
+    },
+    {
+      "code": "881166",
+      "name": "军工装备",
+      "coverageStart": "2015-01-05",
+      "date": "2026-12-25",
+      "close": 1651.243,
+      "high": 3032.412,
+      "highDate": "2026-01-12",
+      "sampleCount": 2912
+    },
+    {
+      "code": "881167",
+      "name": "非金属材料",
+      "coverageStart": "2014-11-03",
+      "date": "2026-12-25",
+      "close": 21476.663,
+      "high": 42390.777,
+      "highDate": "2026-06-22",
+      "sampleCount": 2952
+    },
+    {
+      "code": "881168",
+      "name": "工业金属",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 3232.691,
+      "high": 5648.152,
+      "highDate": "2026-01-29",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881169",
+      "name": "贵金属",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 4100.859,
+      "high": 8688.693,
+      "highDate": "2026-01-29",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881170",
+      "name": "小金属",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 6328.084,
+      "high": 11385.918,
+      "highDate": "2026-03-02",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881171",
+      "name": "自动化设备",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 23351.755,
+      "high": 34145.112,
+      "highDate": "2026-06-18",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881172",
+      "name": "电子化学品",
+      "coverageStart": "2010-02-12",
+      "date": "2026-12-25",
+      "close": 57380.737,
+      "high": 132305.201,
+      "highDate": "2026-07-01",
+      "sampleCount": 4092
+    },
+    {
+      "code": "881173",
+      "name": "小家电",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 4025.131,
+      "high": 5209.47,
+      "highDate": "2025-08-25",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881174",
+      "name": "厨卫电器",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 4860.942,
+      "high": 8445.712,
+      "highDate": "2017-11-13",
+      "sampleCount": 4123
+    },
+    {
+      "code": "881175",
+      "name": "医疗服务",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 17537.941,
+      "high": 24271.16,
+      "highDate": "2021-06-28",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881177",
+      "name": "互联网电商",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 7035.924,
+      "high": 10921.163,
+      "highDate": "2020-10-21",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881178",
+      "name": "教育",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 3459.131,
+      "high": 7614.416,
+      "highDate": "2015-11-26",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881179",
+      "name": "其他社会服务",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 15667.506,
+      "high": 22954.649,
+      "highDate": "2026-01-23",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881180",
+      "name": "石油加工贸易",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 2945.749,
+      "high": 4579.34,
+      "highDate": "2026-03-03",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881181",
+      "name": "环境治理",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 3160.082,
+      "high": 6344.159,
+      "highDate": "2015-06-12",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881182",
+      "name": "美容护理",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 4101.317,
+      "high": 6805.636,
+      "highDate": "2021-06-01",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881263",
+      "name": "农化制品",
+      "coverageStart": "2014-01-02",
+      "date": "2026-12-25",
+      "close": 3997.835,
+      "high": 6352.94,
+      "highDate": "2026-03-13",
+      "sampleCount": 3155
+    },
+    {
+      "code": "881264",
+      "name": "化学纤维",
+      "coverageStart": "2014-01-02",
+      "date": "2026-12-25",
+      "close": 2957.246,
+      "high": 4806.651,
+      "highDate": "2015-06-12",
+      "sampleCount": 3155
+    },
+    {
+      "code": "881265",
+      "name": "塑料制品",
+      "coverageStart": "2014-01-02",
+      "date": "2026-12-25",
+      "close": 8513.923,
+      "high": 12269.369,
+      "highDate": "2026-06-22",
+      "sampleCount": 3155
+    },
+    {
+      "code": "881266",
+      "name": "橡胶制品",
+      "coverageStart": "2014-01-02",
+      "date": "2026-12-25",
+      "close": 10840.262,
+      "high": 17223.735,
+      "highDate": "2026-01-23",
+      "sampleCount": 3155
+    },
+    {
+      "code": "881267",
+      "name": "能源金属",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 20276.967,
+      "high": 49360.024,
+      "highDate": "2021-09-10",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881268",
+      "name": "工程机械",
+      "coverageStart": "2018-11-26",
+      "date": "2026-12-25",
+      "close": 2751.031,
+      "high": 3760.116,
+      "highDate": "2026-01-23",
+      "sampleCount": 1962
+    },
+    {
+      "code": "881269",
+      "name": "轨交设备",
+      "coverageStart": "2018-11-26",
+      "date": "2026-12-25",
+      "close": 888.077,
+      "high": 1348.652,
+      "highDate": "2019-04-17",
+      "sampleCount": 1962
+    },
+    {
+      "code": "881270",
+      "name": "元件",
+      "coverageStart": "2014-01-02",
+      "date": "2026-12-25",
+      "close": 17341.285,
+      "high": 31237.855,
+      "highDate": "2026-06-25",
+      "sampleCount": 3155
+    },
+    {
+      "code": "881271",
+      "name": "IT服务",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 10184.729,
+      "high": 16626.338,
+      "highDate": "2026-01-14",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881272",
+      "name": "软件开发",
+      "coverageStart": "2018-11-26",
+      "date": "2026-12-25",
+      "close": 1714.838,
+      "high": 2752.896,
+      "highDate": "2026-01-14",
+      "sampleCount": 1962
+    },
+    {
+      "code": "881273",
+      "name": "白酒",
+      "coverageStart": "2018-11-26",
+      "date": "2026-12-25",
+      "close": 2070.066,
+      "high": 6037.049,
+      "highDate": "2021-06-07",
+      "sampleCount": 1962
+    },
+    {
+      "code": "881274",
+      "name": "影视院线",
+      "coverageStart": "2018-11-26",
+      "date": "2026-12-25",
+      "close": 1245.121,
+      "high": 2160.595,
+      "highDate": "2026-02-10",
+      "sampleCount": 1962
+    },
+    {
+      "code": "881275",
+      "name": "游戏",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 7781.251,
+      "high": 15280.66,
+      "highDate": "2016-11-22",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881276",
+      "name": "军工电子",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 9057.561,
+      "high": 17830.767,
+      "highDate": "2026-01-12",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881277",
+      "name": "电机",
+      "coverageStart": "2018-11-26",
+      "date": "2026-12-25",
+      "close": 2933.091,
+      "high": 4263.188,
+      "highDate": "2026-05-26",
+      "sampleCount": 1962
+    },
+    {
+      "code": "881278",
+      "name": "电网设备",
+      "coverageStart": "2014-01-02",
+      "date": "2026-12-25",
+      "close": 4942.546,
+      "high": 8292.907,
+      "highDate": "2026-03-10",
+      "sampleCount": 3156
+    },
+    {
+      "code": "881279",
+      "name": "光伏设备",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 5017.565,
+      "high": 14828.124,
+      "highDate": "2022-08-18",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881280",
+      "name": "风电设备",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 3134.296,
+      "high": 6718.864,
+      "highDate": "2021-11-22",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881281",
+      "name": "电池",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 14179.855,
+      "high": 26339.173,
+      "highDate": "2021-11-29",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881282",
+      "name": "其他电源设备",
+      "coverageStart": "2010-01-04",
+      "date": "2026-12-25",
+      "close": 4322.843,
+      "high": 7976.264,
+      "highDate": "2026-05-13",
+      "sampleCount": 4124
+    },
+    {
+      "code": "881283",
+      "name": "多元金融",
+      "coverageStart": "2018-11-26",
+      "date": "2026-12-25",
+      "close": 931.155,
+      "high": 1379.178,
+      "highDate": "2026-01-12",
+      "sampleCount": 1962
+    },
+    {
+      "code": "881284",
+      "name": "环保设备",
+      "coverageStart": "2018-11-26",
+      "date": "2026-12-25",
+      "close": 998.609,
+      "high": 1635.61,
+      "highDate": "2026-05-13",
+      "sampleCount": 1962
+    }
+  ]
+}

@@ -144,7 +144,12 @@ async function refresh({previous,baseline=readBaseline(),now=new Date(),fetchImp
     try{
       const last=parseRecent(await request(b,'last',fetchImpl),b);
       try{list[i]=extend(b,last,cutoff);}
-      catch{await new Promise(r=>setTimeout(r,delayMs));list[i]=summarize(b,parseAll(await request(b,'all',fetchImpl),b),cutoff);}
+      catch{
+        await new Promise(r=>setTimeout(r,delayMs));
+        const full=parseRecent(await request(b,'last6000',fetchImpl),b,'last6000');
+        if(full.points.length===full.total)list[i]=summarize(b,full,cutoff);
+        else{await new Promise(r=>setTimeout(r,delayMs));list[i]=summarize(b,parseAll(await request(b,'all',fetchImpl),b),cutoff);}
+      }
       failures=0;
     }catch(e){errors[b.code]=e.message;if(e.status===403||e.status===429||++failures>=3)break;}
     await new Promise(r=>setTimeout(r,delayMs));

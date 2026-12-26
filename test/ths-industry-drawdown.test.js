@@ -66,3 +66,14 @@ test('THS single-page membership proof checks board identity and stock ranks',as
  await assert.rejects(fetchBoard('881274',d,fake));
  await assert.rejects(fetchBoard('881267',d,async()=>new Response(html.replace('<td>2</td>','<td>3</td>'))));
 });
+test('production baseline uses the frozen 90 THS industries and complete verified source dates',()=>{
+ const rows=t.readBaseline();
+ assert.equal(rows.length,90);
+ const chart=t.buildChart(rows,{etfSnapshot:null});
+ assert.equal(chart.verifiedCount,90);assert.equal(chart.unavailableCount,0);
+ assert.equal(chart.rows.filter(r=>r.name==='影视院线').length,1);
+ assert.equal(chart.rows.filter(r=>r.name==='游戏').length,1);
+ const later=new Date(chart.asOf);later.setUTCDate(later.getUTCDate()+1);
+ const stale=t.buildChart(rows,{asOf:later.toISOString().slice(0,10),etfSnapshot:null});
+ assert.equal(stale.verifiedCount,0);assert.equal(stale.unavailableCount,90);
+});
