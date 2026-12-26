@@ -50,3 +50,19 @@ test('source error leaves verified date unchanged and retries next run',async()=
  const next=await t.refresh({baseline:[old],previous:bad,now:new Date('2026-12-26T03:00:00Z'),expectedDate:'2026-12-25',delayMs:0,etfSnapshot:null,fetchImpl:async()=>({ok:true,text:async()=>jsonp('last',recent)})});
  assert.equal(next.verifiedCount,1);assert.equal(next.rows[0].date,'2026-12-25');
 });
+test('historical high outside selected window is not silently truncated',()=>{
+ const h={points:[['2020-01-03',120],['2026-01-05',100],['2026-12-25',48]],total:3,start:'2020-01-03'};
+ const s=t.summarize(b,h,'2026-12-25');
+ const c=t.buildChart([s],{etfSnapshot:null});
+ assert.equal(c.rows[0].drawdown,60);assert.equal(c.matchedCount,0);assert.equal(c.rows[0].highDate,'2020-01-03');
+});
+test('THS single-page membership proof checks board identity and stock ranks',async()=>{
+ const {fetchBoard}=require('../scripts/industry-etf-similar');
+ const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const html='<input type="hidden" id="clid" value=\'881267\'><table class="m-table m-pager-table"><tbody><tr><td>1</td><td><a>603799</a></td></tr><tr><td>2</td><td><a>002460</a></td></tr></tbody></table>';
+ const fake=async()=>new Response(html);
+ const row=await fetchBoard('881267',d,fake);
+ assert.deepEqual(row.codes,['603799','002460']);assert.equal(row.complete,true);
+ await assert.rejects(fetchBoard('881274',d,fake));
+ await assert.rejects(fetchBoard('881267',d,async()=>new Response(html.replace('<td>2</td>','<td>3</td>'))));
+});
