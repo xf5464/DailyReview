@@ -3,7 +3,7 @@
 // target date. It backs off on forbidden/limited responses and keeps existing
 // verified summaries so the next scheduled collector can continue.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const m=require('./etf-index-drawdown');
+const m=require('./etf-index-drawdown'),g=require('./etf-theme-groups');
 const asOf=process.argv[2],input=process.argv[3],output=process.argv[4];
 const seed=process.argv[5];
 const date=s=>String(s).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
@@ -74,10 +74,10 @@ async function run(){
  if(!m.iso(asOf)||!input||!output)throw Error('usage: node refresh-etf-index-history.js YYYY-MM-DD universe.json output.json [private-seed-dir]');
  const universe=load(input);if(universe.sourceDate!==asOf)throw Error('universe date mismatch');
  const previous=fs.existsSync(output)?load(output):null;
- const all=[...universe.indices,...m.BENCHMARKS],old=new Map((previous?.summaries||[]).map(s=>[m.key(s),s]));
+ const all=[...g.representativeIndices(universe,asOf),...m.BENCHMARKS],old=new Map((previous?.summaries||[]).map(s=>[m.key(s),s]));
  if(seed)for(const r of importSeed(seed,universe))if(!old.has(m.key(r)))old.set(m.key(r),r);
  let errors={},forbidden=new Set(),failures={};
- const checkpoint=()=>{const summaries=[...old.values()],chart=m.buildChart(universe,summaries,{asOf});writeAtomic(output,{asOf,universe,summaries,chart,errors});return chart;};
+ const checkpoint=()=>{const summaries=[...old.values()],chart=m.buildChart(universe,summaries,{asOf});const groupedChart=g.groupChart(chart);writeAtomic(output,{asOf,universe,summaries,chart,groupedChart,errors});return groupedChart;};
  checkpoint();
  // Deliberate serial rate limit; stop a provider rather than retry a denied URL.
  for(const index of all){
