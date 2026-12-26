@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-25T07:19:33.030Z",
+  "checkedAt": "2026-12-26T13:19:46.653Z",
   "asOf": "2026-12-25",
   "source": "eastmoney",
   "ranking": "exchange-total-market-cap",
@@ -54,7 +54,7 @@
       "etf": {
         "code": "159870",
         "name": "化工ETF鹏华",
-        "marketCap": 7651616106,
+        "marketCap": 7595737210,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159870.html",
@@ -78,7 +78,7 @@
       "etf": {
         "code": "159870",
         "name": "化工ETF鹏华",
-        "marketCap": 7651616106,
+        "marketCap": 7595737210,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159870.html",
@@ -315,7 +315,7 @@
       "etf": {
         "code": "159859",
         "name": "生物医药ETF天弘",
-        "marketCap": 3851886720,
+        "marketCap": 3843743542,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159859.html",
@@ -339,7 +339,7 @@
       "etf": {
         "code": "512580",
         "name": "环保ETF广发",
-        "marketCap": 518621319,
+        "marketCap": 516401319,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512580.html",
@@ -356,7 +356,7 @@
       "etf": {
         "code": "512400",
         "name": "有色金属ETF南方",
-        "marketCap": 14342653103,
+        "marketCap": 14435749103,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512400.html",
@@ -404,7 +404,7 @@
       "etf": {
         "code": "515880",
         "name": "通信ETF国泰",
-        "marketCap": 21525886171,
+        "marketCap": 21533850217,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh515880.html",
@@ -435,7 +435,7 @@
       "etf": {
         "code": "515790",
         "name": "光伏ETF华泰柏瑞",
-        "marketCap": 3830939832,
+        "marketCap": 3821131832,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh515790.html",
@@ -507,7 +507,7 @@
       "etf": {
         "code": "159865",
         "name": "养殖ETF国泰",
-        "marketCap": 6174006709,
+        "marketCap": 6222214709,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159865.html",
@@ -596,7 +596,7 @@
       "etf": {
         "code": "159883",
         "name": "医疗器械ETF永赢",
-        "marketCap": 3848500086,
+        "marketCap": 3845092086,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159883.html",
@@ -613,7 +613,7 @@
       "etf": {
         "code": "159869",
         "name": "游戏ETF华夏",
-        "marketCap": 7060310041,
+        "marketCap": 7023369098,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159869.html",
@@ -733,7 +733,7 @@
       "etf": {
         "code": "159852",
         "name": "软件ETF嘉实",
-        "marketCap": 8806493712,
+        "marketCap": 8824560672,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sz159852.html",
@@ -856,7 +856,7 @@
       "etf": {
         "code": "588170",
         "name": "科创半导体ETF华夏",
-        "marketCap": 65903372182,
+        "marketCap": 65983400092,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh588170.html",
@@ -887,7 +887,7 @@
       "etf": {
         "code": "512880",
         "name": "证券ETF国泰",
-        "marketCap": 48767269276,
+        "marketCap": 48722243215,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512880.html",
@@ -904,7 +904,7 @@
       "etf": {
         "code": "512200",
         "name": "房地产ETF南方",
-        "marketCap": 3228687327,
+        "marketCap": 3251187077,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512200.html",
@@ -928,7 +928,7 @@
       "etf": {
         "code": "512800",
         "name": "银行ETF华宝",
-        "marketCap": 11233345083,
+        "marketCap": 11393653083,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512800.html",
@@ -959,7 +959,7 @@
       "etf": {
         "code": "512980",
         "name": "传媒ETF广发",
-        "marketCap": 4683532952,
+        "marketCap": 4693360882,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512980.html",
@@ -976,7 +976,7 @@
       "etf": {
         "code": "515220",
         "name": "煤炭ETF国泰",
-        "marketCap": 5798948852,
+        "marketCap": 5869453929,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh515220.html",
@@ -1058,7 +1058,7 @@
       "etf": {
         "code": "512690",
         "name": "酒ETF鹏华",
-        "marketCap": 13834094318,
+        "marketCap": 13751009978,
         "date": "2026-12-25",
         "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
         "quoteUrl": "https://quote.eastmoney.com/sh512690.html",
@@ -1455,6 +1455,14 @@
       "checkedAt": "2026-12-10T12:40:40.215Z",
       "sourceUrl": "https://fundf10.eastmoney.com/jbgk_515220.html"
     },
+    "515730": {
+      "code": "515730",
+      "indexName": "中证家居家电指数",
+      "fundType": "指数型-股票",
+      "fullName": "永赢中证家居家电交易型开放式指数证券投资基金",
+      "checkedAt": "2026-12-26T13:19:46.653Z",
+      "sourceUrl": "https://fundf10.eastmoney.com/jbgk_515730.html"
+    },
     "515790": {
       "code": "515790",
       "indexName": "中证光伏产业指数",
@@ -1478,6 +1486,22 @@
       "fullName": "国泰中证800汽车与零部件交易型开放式指数证券投资基金",
       "checkedAt": "2026-12-10T12:40:40.215Z",
       "sourceUrl": "https://fundf10.eastmoney.com/jbgk_516110.html"
+    },
+    "516570": {
+      "code": "516570",
+      "indexName": "中证石化产业指数",
+      "fundType": "指数型-股票",
+      "fullName": "易方达中证石化产业交易型开放式指数证券投资基金",
+      "checkedAt": "2026-12-26T13:19:46.653Z",
+      "sourceUrl": "https://fundf10.eastmoney.com/jbgk_516570.html"
+    },
+    "516620": {
+      "code": "516620",
+      "indexName": "中证影视主题指数",
+      "fundType": "指数型-股票",
+      "fullName": "国泰中证影视主题交易型开放式指数证券投资基金",
+      "checkedAt": "2026-12-26T13:19:46.653Z",
+      "sourceUrl": "https://fundf10.eastmoney.com/jbgk_516620.html"
     },
     "516750": {
       "code": "516750",
@@ -1624,6 +1648,1053 @@
       "sourceUrl": "https://fundf10.eastmoney.com/jbgk_588170.html"
     }
   },
+  "thsRows": [
+    {
+      "boardCode": "881101",
+      "industry": "种植业与林业",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881102",
+      "industry": "养殖业",
+      "etf": {
+        "code": "159865",
+        "name": "养殖ETF国泰",
+        "marketCap": 6222214709,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159865.html",
+        "indexName": "中证畜牧养殖指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159865.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 15
+    },
+    {
+      "boardCode": "881103",
+      "industry": "农产品加工",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881105",
+      "industry": "煤炭开采加工",
+      "etf": {
+        "code": "515220",
+        "name": "煤炭ETF国泰",
+        "marketCap": 5869453929,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh515220.html",
+        "indexName": "中证煤炭指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_515220.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 1
+    },
+    {
+      "boardCode": "881107",
+      "industry": "油气开采及服务",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881108",
+      "industry": "化学原料",
+      "etf": {
+        "code": "159870",
+        "name": "化工ETF鹏华",
+        "marketCap": 7595737210,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159870.html",
+        "indexName": "细分化工",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159870.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 14
+    },
+    {
+      "boardCode": "881109",
+      "industry": "化学制品",
+      "etf": {
+        "code": "159870",
+        "name": "化工ETF鹏华",
+        "marketCap": 7595737210,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159870.html",
+        "indexName": "细分化工",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159870.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 14
+    },
+    {
+      "boardCode": "881112",
+      "industry": "钢铁",
+      "etf": {
+        "code": "515210",
+        "name": "钢铁ETF国泰",
+        "marketCap": 811018300,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh515210.html",
+        "indexName": "中证钢铁指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_515210.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 1
+    },
+    {
+      "boardCode": "881114",
+      "industry": "金属新材料",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881115",
+      "industry": "建筑材料",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 3,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881116",
+      "industry": "建筑装饰",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881117",
+      "industry": "通用设备",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881118",
+      "industry": "专用设备",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881121",
+      "industry": "半导体",
+      "etf": {
+        "code": "588170",
+        "name": "科创半导体ETF华夏",
+        "marketCap": 65983400092,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh588170.html",
+        "indexName": "上证科创板半导体材料设备主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_588170.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 51
+    },
+    {
+      "boardCode": "881122",
+      "industry": "光学光电子",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881123",
+      "industry": "其他电子",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881124",
+      "industry": "消费电子",
+      "etf": {
+        "code": "159732",
+        "name": "消费电子ETF华夏",
+        "marketCap": 1719087801,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159732.html",
+        "indexName": "国证消费电子主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159732.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 7
+    },
+    {
+      "boardCode": "881125",
+      "industry": "汽车整车",
+      "etf": {
+        "code": "159512",
+        "name": "汽车ETF广发",
+        "marketCap": 86468456,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159512.html",
+        "indexName": "中证全指汽车指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159512.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 3
+    },
+    {
+      "boardCode": "881126",
+      "industry": "汽车零部件",
+      "etf": {
+        "code": "159565",
+        "name": "汽车零部件ETF易方达",
+        "marketCap": 174343121,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159565.html",
+        "indexName": "中证汽车零部件主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159565.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 4
+    },
+    {
+      "boardCode": "881128",
+      "industry": "汽车服务及其他",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881129",
+      "industry": "通信设备",
+      "etf": {
+        "code": "515880",
+        "name": "通信ETF国泰",
+        "marketCap": 21533850217,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh515880.html",
+        "indexName": "中证全指通信设备指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_515880.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 9
+    },
+    {
+      "boardCode": "881130",
+      "industry": "计算机设备",
+      "etf": {
+        "code": "159998",
+        "name": "计算机ETF天弘",
+        "marketCap": 1288527565,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159998.html",
+        "indexName": "中证计算机主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159998.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 3
+    },
+    {
+      "boardCode": "881131",
+      "industry": "白色家电",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881132",
+      "industry": "黑色家电",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881133",
+      "industry": "饮料制造",
+      "etf": {
+        "code": "159736",
+        "name": "食品饮料ETF天弘",
+        "marketCap": 4511496480,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159736.html",
+        "indexName": "中证食品饮料指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159736.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 6
+    },
+    {
+      "boardCode": "881134",
+      "industry": "食品加工制造",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881135",
+      "industry": "纺织制造",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881136",
+      "industry": "服装家纺",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881137",
+      "industry": "造纸",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881138",
+      "industry": "包装印刷",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881139",
+      "industry": "家居用品",
+      "etf": {
+        "code": "515730",
+        "name": "家居家电ETF永赢",
+        "marketCap": 33841788,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh515730.html",
+        "indexName": "中证家居家电指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_515730.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 2
+    },
+    {
+      "boardCode": "881140",
+      "industry": "化学制药",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881141",
+      "industry": "中药",
+      "etf": {
+        "code": "560080",
+        "name": "中药ETF汇添富",
+        "marketCap": 2044859588,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh560080.html",
+        "indexName": "中证中药指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_560080.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 4
+    },
+    {
+      "boardCode": "881142",
+      "industry": "生物制品",
+      "etf": {
+        "code": "159859",
+        "name": "生物医药ETF天弘",
+        "marketCap": 3843743542,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159859.html",
+        "indexName": "国证生物医药指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159859.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 9
+    },
+    {
+      "boardCode": "881143",
+      "industry": "医药商业",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881144",
+      "industry": "医疗器械",
+      "etf": {
+        "code": "159883",
+        "name": "医疗器械ETF永赢",
+        "marketCap": 3845092086,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159883.html",
+        "indexName": "中证全指医疗器械指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159883.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 8
+    },
+    {
+      "boardCode": "881145",
+      "industry": "电力",
+      "etf": {
+        "code": "159611",
+        "name": "电力ETF广发",
+        "marketCap": 8104650117,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159611.html",
+        "indexName": "中证全指电力公用事业指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159611.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 23
+    },
+    {
+      "boardCode": "881146",
+      "industry": "燃气",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881148",
+      "industry": "港口航运",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881149",
+      "industry": "公路铁路运输",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881151",
+      "industry": "机场航运",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 10,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881152",
+      "industry": "物流",
+      "etf": {
+        "code": "516910",
+        "name": "物流ETF富国",
+        "marketCap": 70125339,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh516910.html",
+        "indexName": "中证现代物流指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_516910.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 2
+    },
+    {
+      "boardCode": "881153",
+      "industry": "房地产",
+      "etf": {
+        "code": "512200",
+        "name": "房地产ETF南方",
+        "marketCap": 3251187077,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh512200.html",
+        "indexName": "中证全指房地产指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_512200.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 9
+    },
+    {
+      "boardCode": "881155",
+      "industry": "银行",
+      "etf": {
+        "code": "512800",
+        "name": "银行ETF华宝",
+        "marketCap": 11393653083,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh512800.html",
+        "indexName": "中证银行指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_512800.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 15
+    },
+    {
+      "boardCode": "881156",
+      "industry": "保险",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881157",
+      "industry": "证券",
+      "etf": {
+        "code": "512880",
+        "name": "证券ETF国泰",
+        "marketCap": 48722243215,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh512880.html",
+        "indexName": "中证全指证券公司指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_512880.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 28
+    },
+    {
+      "boardCode": "881158",
+      "industry": "零售",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881159",
+      "industry": "贸易",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881160",
+      "industry": "旅游及酒店",
+      "etf": {
+        "code": "159766",
+        "name": "旅游ETF富国",
+        "marketCap": 2623745867,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159766.html",
+        "indexName": "中证旅游主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159766.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 2
+    },
+    {
+      "boardCode": "881162",
+      "industry": "通信服务",
+      "etf": {
+        "code": "563010",
+        "name": "电信ETF易方达",
+        "marketCap": 89939226,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh563010.html",
+        "indexName": "中证电信主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_563010.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 3
+    },
+    {
+      "boardCode": "881164",
+      "industry": "文化传媒",
+      "etf": {
+        "code": "512980",
+        "name": "传媒ETF广发",
+        "marketCap": 4693360882,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh512980.html",
+        "indexName": "中证传媒指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_512980.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 4
+    },
+    {
+      "boardCode": "881165",
+      "industry": "综合",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881166",
+      "industry": "军工装备",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881167",
+      "industry": "非金属材料",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881168",
+      "industry": "工业金属",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881169",
+      "industry": "贵金属",
+      "etf": {
+        "code": "517520",
+        "name": "黄金股ETF永赢",
+        "marketCap": 10791337582,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh517520.html",
+        "indexName": "中证沪深港黄金产业股票指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_517520.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 6
+    },
+    {
+      "boardCode": "881170",
+      "industry": "小金属",
+      "etf": {
+        "code": "562800",
+        "name": "稀有金属ETF嘉实",
+        "marketCap": 3018855899,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh562800.html",
+        "indexName": "中证稀有金属主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_562800.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 13
+    },
+    {
+      "boardCode": "881171",
+      "industry": "自动化设备",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881172",
+      "industry": "电子化学品",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881173",
+      "industry": "小家电",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881174",
+      "industry": "厨卫电器",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881175",
+      "industry": "医疗服务",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881177",
+      "industry": "互联网电商",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881178",
+      "industry": "教育",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 1,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881179",
+      "industry": "其他社会服务",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881180",
+      "industry": "石油加工贸易",
+      "etf": {
+        "code": "516570",
+        "name": "石化ETF易方达",
+        "marketCap": 817501125,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh516570.html",
+        "indexName": "中证石化产业指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_516570.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 2
+    },
+    {
+      "boardCode": "881181",
+      "industry": "环境治理",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881182",
+      "industry": "美容护理",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881263",
+      "industry": "农化制品",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881264",
+      "industry": "化学纤维",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881265",
+      "industry": "塑料制品",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881266",
+      "industry": "橡胶制品",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881267",
+      "industry": "能源金属",
+      "etf": {
+        "code": "562790",
+        "name": "新能源金属ETF华宝",
+        "marketCap": 216814653,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh562790.html",
+        "indexName": "中证新能源金属50指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_562790.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 1
+    },
+    {
+      "boardCode": "881268",
+      "industry": "工程机械",
+      "etf": {
+        "code": "560280",
+        "name": "工程机械ETF广发",
+        "marketCap": 1070890200,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh560280.html",
+        "indexName": "中证工程机械主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_560280.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 16
+    },
+    {
+      "boardCode": "881269",
+      "industry": "轨交设备",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881270",
+      "industry": "元件",
+      "etf": {
+        "code": "159997",
+        "name": "电子ETF天弘",
+        "marketCap": 925843896,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159997.html",
+        "indexName": "中证电子指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159997.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 2
+    },
+    {
+      "boardCode": "881271",
+      "industry": "IT服务",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881272",
+      "industry": "软件开发",
+      "etf": {
+        "code": "159852",
+        "name": "软件ETF嘉实",
+        "marketCap": 8824560672,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159852.html",
+        "indexName": "中证软件服务指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159852.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 19
+    },
+    {
+      "boardCode": "881273",
+      "industry": "白酒",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881274",
+      "industry": "影视院线",
+      "etf": {
+        "code": "516620",
+        "name": "影视ETF国泰",
+        "marketCap": 391359353,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh516620.html",
+        "indexName": "中证影视主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_516620.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 2
+    },
+    {
+      "boardCode": "881275",
+      "industry": "游戏",
+      "etf": {
+        "code": "159869",
+        "name": "游戏ETF华夏",
+        "marketCap": 7023369098,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159869.html",
+        "indexName": "中证动漫游戏指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159869.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 4
+    },
+    {
+      "boardCode": "881276",
+      "industry": "军工电子",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881277",
+      "industry": "电机",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881278",
+      "industry": "电网设备",
+      "etf": {
+        "code": "159326",
+        "name": "电网设备ETF华夏",
+        "marketCap": 12226774253,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159326.html",
+        "indexName": "中证电网设备主题指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159326.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 7
+    },
+    {
+      "boardCode": "881279",
+      "industry": "光伏设备",
+      "etf": {
+        "code": "515790",
+        "name": "光伏ETF华泰柏瑞",
+        "marketCap": 3821131832,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sh515790.html",
+        "indexName": "中证光伏产业指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_515790.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 18
+    },
+    {
+      "boardCode": "881280",
+      "industry": "风电设备",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881281",
+      "industry": "电池",
+      "etf": {
+        "code": "159755",
+        "name": "电池ETF广发",
+        "marketCap": 4757662356,
+        "date": "2026-12-25",
+        "sourceUrl": "https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&fltt=2&invt=2&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f12%2Cf13%2Cf14%2Cf20%2Cf124%2Cf297",
+        "quoteUrl": "https://quote.eastmoney.com/sz159755.html",
+        "indexName": "国证新能源车电池指数",
+        "profileUrl": "https://fundf10.eastmoney.com/jbgk_159755.html",
+        "matchKind": "same-industry"
+      },
+      "status": "verified",
+      "candidateCount": 31
+    },
+    {
+      "boardCode": "881282",
+      "industry": "其他电源设备",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881283",
+      "industry": "多元金融",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    },
+    {
+      "boardCode": "881284",
+      "industry": "环保设备",
+      "etf": null,
+      "status": "no_verified_match",
+      "candidateCount": 0,
+      "similarityError": "相近行业候选指数待核实"
+    }
+  ],
+  "thsBoardVersion": 1,
   "similarityVersion": 1,
   "similarityEvidence": {
     "indices": {},
@@ -4051,7 +5122,7 @@
     },
     "failures": [
       {
-        "indexCode": "000813",
+        "indexCode": "930632",
         "error": "成分名单与权重名单不一致"
       },
       {
@@ -4059,7 +5130,7 @@
         "error": "成分名单与权重名单不一致"
       },
       {
-        "indexCode": "930632",
+        "indexCode": "000813",
         "error": "成分名单与权重名单不一致"
       },
       {
@@ -4084,6 +5155,5 @@
     "minimumBoardCoverage": 0.3,
     "minimumWeightCoverage": 0.15
   },
-  "attemptedAt": "2026-12-26T10:19:32.123Z",
-  "refreshError": "HTTP 502"
+  "attemptedAt": "2026-12-26T13:19:46.653Z"
 }
