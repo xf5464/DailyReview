@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T22:18:35.849Z",
+  "updatedAt": "2026-12-26T01:18:37.374Z",
   "sourceName": "中证指数官网 / 中证全指（000985）",
   "sourceUrl": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=000985",
-  "historyStart": "1996-12-25",
+  "historyStart": "1996-12-26",
   "latestDate": "2026-12-25",
   "items": [
     {
-      "date": "1996-12-25",
+      "date": "1996-12-26",
       "value": 0
     },
     {
