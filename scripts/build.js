@@ -537,11 +537,14 @@ async function build() {
       nextChartCache[chart.id] = chart;
     }
   });
+  // Drawdown uses an independent THS baseline; concentration remains Eastmoney.
+  const thsDrawdown = await require('./ths-industry-drawdown').refresh({
+    previous: historicalChartCache.aShareIndustryDrawdown,
+    expectedDate: outlook.charts.find(chart => chart.id === 'aShareTurnover')?.items?.at(-1)?.date,
+  });
+  nextChartCache.aShareIndustryDrawdown = thsDrawdown;
   writeJson(historyCachePath, { schemaVersion: 1, charts: nextChartCache });
-  // Derive from the collector's existing full baseline + incremental histories.
-  // No second request stream, account quota, or independent snapshot is needed.
-  outlook.charts.push(require('./industry-drawdown').buildChart(
-    outlook.charts.find(chart => chart.id === 'aShareIndustryConcentration'), industryBoardStore.baseline));
+  outlook.charts.push(thsDrawdown);
   // Financing-market charts are loaded from a separately refreshed official snapshot.
   // Missing observations remain empty instead of being fabricated or copied from
   // unrelated financing-balance statistics.

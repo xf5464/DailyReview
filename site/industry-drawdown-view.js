@@ -86,7 +86,7 @@
       var high = element('td', '', integer(row.high));
       if (row.high !== null) {
         high.append(element('small', '', row.highDate || '日期暂缺'));
-        high.title = '东方财富历史覆盖：' + row.coverageStart + ' 至 ' + row.coverageEnd;
+        high.title = '行业历史覆盖：' + row.coverageStart + ' 至 ' + row.coverageEnd;
       }
       var age = element('td', 'industry-drawdown-age', rules.ageLabel(row.highDate, row.date));
       if (row.peakAgeDays !== null) age.title = row.highDate + ' 至 ' + row.date + '，共' + row.peakAgeDays + '天';
@@ -157,8 +157,8 @@
     windowSelect.value = '12'; windowLabel.append(windowSelect);
     controls.append(mode, search, thresholdLabel, windowLabel);
     var status = element('p', 'industry-drawdown-summary', summary(chart)); status.setAttribute('role', 'status');
-    var note = element('p', 'industry-drawdown-note', '复用东方财富行业资金集中度的固定' + chart.totalCount +
-      '个板块与历史缓存。回撤＝1－收盘÷历史最高收盘；大于等于所选跌幅且高点日期距该行行情日不超过所选时长才入选。时间窗口不会重算历史高点。高点取现有完整历史范围，覆盖起点见高点提示。缺失或旧行情不参与筛选。对应ETF按相关行业候选中的场内总市值选最大一只，并非直接跟踪BK板块；同行业优先；相近行业兜底按完整成分和指数权重比较，并显示覆盖率、证据日期。实际跟踪指数与市值日期单独列出。');
+    var note = element('p', 'industry-drawdown-note', '使用同花顺固定' + chart.totalCount +
+      '个板块与历史缓存。回撤＝1－收盘÷历史最高收盘；大于等于所选跌幅且高点日期距该行行情日不超过所选时长才入选。时间窗口不会重算历史高点。高点取现有完整历史范围，覆盖起点见高点提示。缺失或旧行情不参与筛选。对应ETF按相关行业候选中的场内总市值选最大一只，并非直接跟踪同花顺行业指数；同行业优先；相近行业须按同花顺完整成分与指数权重重新核实，显示覆盖率与证据日期。实际跟踪指数与市值日期单独列出。');
     var wrap = element('div'); var sortKey = 'drawdown'; var descending = true;
     function render() {
       var rows = selectRows(chart, mode.value, search.value, sortKey, descending, threshold.value, windowSelect.value);

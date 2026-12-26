@@ -57,7 +57,7 @@ function profileMatches(rule, profile) {
     new RegExp(rule.indexPattern).test(profile.indexName) && !/香港|港股|恒生|沪港深|全球|海外|美国|纳斯达克|标普|增强/.test(profile.indexName) &&
     !(rule.excludePattern && new RegExp(rule.excludePattern).test(profile.indexName));
 }
-async function collect(previous, boards, {fetchImpl=globalThis.fetch, quotes: suppliedQuotes, now=new Date(), includeSimilarity=true} = {}) {
+async function collect(previous, boards, {fetchImpl=globalThis.fetch, quotes: suppliedQuotes, now=new Date(), includeSimilarity=true, thsBoards=[]} = {}) {
   const checkedAt = now.toISOString();
   let quotes = suppliedQuotes;
   let total = null;
@@ -81,9 +81,10 @@ async function collect(previous, boards, {fetchImpl=globalThis.fetch, quotes: su
     }
     return profile;
   }
+  async function collectRows(boardList, resolveRule) {
   const rows=[];
-  for (const board of boards) {
-    const rule = rules.find(item=>item.boardCode===board.code);
+  for (const board of boardList) {
+    const rule = resolveRule(board);
     const result={boardCode:board.code,industry:board.name,etf:null,status:'no_verified_match',candidateCount:0};
     if (!rule) { rows.push(result);continue; }
     const candidates=candidatesFor(rule,quotes); result.candidateCount=candidates.length;
@@ -102,8 +103,12 @@ async function collect(previous, boards, {fetchImpl=globalThis.fetch, quotes: su
     }
     rows.push(result);
   }
+  return rows;
+  }
+  const rows=await collectRows(boards,board=>rules.find(item=>item.boardCode===board.code));
+  const thsRows=thsBoards.length?await collectRows(thsBoards,require('./ths-industry-etf-rules').ruleFor):[];
   const snapshot = {schemaVersion:1,checkedAt,asOf,source:'eastmoney',ranking:'exchange-total-market-cap',catalogueTotal:total||previous?.catalogueTotal||null,
-    note:'相关行业ETF，实际跟踪指数不同于东方财富BK板块。按已定义行业候选范围内场内总市值比较，不使用成交额、份额或净资产代替。',rows,profiles};
+    note:'相关行业ETF，实际跟踪指数不同于东方财富BK板块。按已定义行业候选范围内场内总市值比较，不使用成交额、份额或净资产代替。',rows,profiles,...(thsRows.length?{thsRows,thsBoardVersion:1}:{})};
   return includeSimilarity ? require('./industry-etf-similar').augment(snapshot,previous,{quotes,getProfile,fetchImpl,now}) : snapshot;
 }
 function readSnapshot(filename=OUTPUT) {
@@ -125,10 +130,13 @@ async function refresh({fetchImpl=globalThis.fetch,now=new Date(),force=false}={
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
   const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',hourCycle:'h23'}).format(now));
   const weekday=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Shanghai',weekday:'short'}).format(now);
-  if (!force && previous && ((previous.asOf===today && previous.similarityVersion===1) || ['Sat','Sun'].includes(weekday) || hour<15 || Date.parse(now)-Date.parse(previous.attemptedAt||previous.checkedAt)<30*60000)) return previous;
+  if (!force && previous && previous.thsBoardVersion===1 && ((previous.asOf===today && previous.similarityVersion===1) || ['Sat','Sun'].includes(weekday) || hour<15 || Date.parse(now)-Date.parse(previous.attemptedAt||previous.checkedAt)<30*60000)) return previous;
   const {createIndustryStore}=require('./industry-board-store');
   let result;
-  try { result=await collect(previous,createIndustryStore().boards,{fetchImpl,now}); }
+  try {
+    const thsBoards=JSON.parse(fs.readFileSync(path.join(__dirname,'data','ths-industry-baseline.json'),'utf8')).rows.map(({code,name})=>({code,name}));
+    result=await collect(previous,createIndustryStore().boards,{fetchImpl,now,thsBoards});
+  }
   catch(error) { if (!previous) throw error;result={...previous,refreshError:error.message};console.warn('行业ETF沿用历史快照：'+error.message); }
   result.attemptedAt=now.toISOString();fs.writeFileSync(OUTPUT,JSON.stringify(result,null,2)+'\n');return result;
 }

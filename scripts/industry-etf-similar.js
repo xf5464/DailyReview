@@ -5,7 +5,35 @@ const config=require('./data/industry-etf-similar-indices.json');
 const day=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
 const age=(date,asOf)=>day(date)&&day(asOf)?(Date.parse(asOf)-Date.parse(date))/86400000:Infinity;
 function constituentsUrl(board,page=1){return 'https://push2delay.eastmoney.com/api/qt/clist/get?'+new URLSearchParams({pn:String(page),pz:'100',po:'1',np:'1',fltt:'2',invt:'2',fid:'f12',fs:'b:'+board,fields:'f12,f13,f14'});}
+async function fetchThsBoard(board,asOf,fetchImpl){
+ const base='https://q.10jqka.com.cn/thshy/detail/code/'+board+'/';
+ const observed=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ if(observed!==asOf)throw Error('同花顺成分查询日期与ETF行情日期不一致');
+ const records=[];let totalPages;
+ for(let page=1;page<=100;page++){
+  const response=await fetchImpl(base+(page===1?'':'page/'+page+'/'),{headers:{'User-Agent':'Mozilla/5.0',Referer:base},signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw Error('同花顺成分HTTP '+response.status);
+  const html=new TextDecoder('gb18030').decode(await response.arrayBuffer());
+  if(!new RegExp('id="clid"[^>]*value=[\'" ]+'+board+'[\'"]').test(html))throw Error('同花顺成分板块身份不匹配');
+  const table=html.match(/<table[^>]*class="m-table m-pager-table"[^>]*>[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/i)?.[1];
+  if(!table)throw Error('同花顺成分表缺失');
+  const rows=[...table.matchAll(/<tr>\s*<td>(\d+)<\/td>\s*<td><a[^>]*>(\d{6})<\/a>/g)].map(m=>({rank:Number(m[1]),code:m[2]}));
+  if(!rows.length)throw Error('同花顺成分行缺失');
+  const pager=html.match(/class="page_info">\s*(\d+)\/(\d+)/);
+  const current=pager?Number(pager[1]):1,n=pager?Number(pager[2]):1;
+  if(totalPages===undefined)totalPages=n;
+  if(current!==page||n!==totalPages||!Number.isInteger(n)||n<1||n>100||rows.some((r,i)=>r.rank!==records.length+i+1))throw Error('同花顺成分页码/排名异常');
+  records.push(...rows);
+  if(page===totalPages)break;
+  if(rows.length!==20)throw Error('同花顺成分非末页不完整');
+  await new Promise(r=>setTimeout(r,1500));
+ }
+ const codes=records.map(r=>r.code);
+ if(!codes.length||new Set(codes).size!==codes.length)throw Error('同花顺成分重复');
+ return {boardCode:board,asOf:observed,codes,checkedAt:new Date().toISOString(),sourceUrl:base,complete:true};
+}
 async function fetchBoard(board,asOf,fetchImpl){
+ if(/^881\d{3}$/.test(board))return fetchThsBoard(board,asOf,fetchImpl);
  if(!/^BK\d{4}$/.test(board))throw Error('板块代码无效');
  const pages=[];let total;
  for(let page=1;page<=100;page++){
@@ -87,7 +115,7 @@ async function augment(snapshot,previous,{quotes,getProfile,fetchImpl,now=new Da
    validateIndex(index,asOf);evidence.indices[registry.code]=index;eligible.push({index,etf});
   }catch(error){evidence.failures.push({indexCode:registry.code,error:error.message});}
  });
- await mapLimited(snapshot.rows,3,async row=>{
+ const matchRow=async row=>{
   if(row.etf){row.etf.matchKind='same-industry';return;}
   if(row.status!=='no_verified_match')return;
   try{
@@ -97,7 +125,12 @@ async function augment(snapshot,previous,{quotes,getProfile,fetchImpl,now=new Da
    const best=selectSimilar(board,eligible,asOf);
    if(best){row.etf={...best.etf,similarity:best.evidence,indexCode:best.index.indexCode,comparisonScope:eligible.length,comparisonPartial:evidence.failures.length>0};row.status='verified';}
   }catch(error){row.similarityError=error.message;}
- });
+ };
+ await mapLimited(snapshot.rows,3,matchRow);
+ // THS has a different classification; never reuse BK membership evidence.
+ // When no valid fallback index exists, skip all THS constituent requests.
+ if(eligible.length)await mapLimited(snapshot.thsRows||[],1,matchRow);
+ else for(const row of snapshot.thsRows||[])if(row.etf)row.etf.matchKind='same-industry';
  snapshot.similarityVersion=1;snapshot.similarityEvidence=evidence;
  snapshot.note+=' 相近行业兜底基于完整成分/权重，先选覆盖率综合分最高指数，再选同指数市值最大ETF；数据日期独立披露。';
  return snapshot;
