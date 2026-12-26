@@ -33,11 +33,11 @@
     if (row.error === 'missing_history') return '历史数据缺失';
     return row.status === 'stale' ? '非本期行情' : '行情未能核实';
   }
-  function table(rows, key, descending, onSort, threshold, months) {
+  function table(rows, key, descending, onSort, threshold, months, direct) {
     var result = element('table', 'industry-drawdown-table');
     var head = element('thead');
     var header = element('tr');
-    [['name', '行业指数'], ['etfMarketCap', '对应ETF'], ['close', '收盘'], ['high', '最高收盘'], ['drawdown', '回撤'], ['peakAgeDays', '距高点时间']].forEach(function (column) {
+    (direct ? [['name', '标的指数'], ['etfMarketCap', '直接跟踪ETF'], ['date', '行情日期'], ['highDate', '历史高点日期'], ['drawdown', '回撤'], ['peakAgeDays', '距高点时间']] : [['name', '行业指数'], ['etfMarketCap', '对应ETF'], ['close', '收盘'], ['high', '最高收盘'], ['drawdown', '回撤'], ['peakAgeDays', '距高点时间']]).forEach(function (column) {
       var th = element('th');
       th.scope = 'col';
       if (key === column[0]) th.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
@@ -55,6 +55,7 @@
       name.scope = 'row';
       var source = element('small', '', row.code);
       name.append(source);
+      if (row.historyBasis === 'public-five-year') name.append(element('small','','近5年高点'));
       if (row.status !== 'verified') name.append(element('small', 'industry-drawdown-warning', reason(row)));
       var etfCell = element('td', 'industry-drawdown-etf');
       if (row.etf) {
@@ -62,7 +63,7 @@
         etfLink.href = row.etf.profileUrl; etfLink.target = '_blank'; etfLink.rel = 'noopener noreferrer';
         etfCell.append(etfLink, element('small', '', row.etf.code),
           element('small', row.etf.matchKind === 'similar-industry' ? 'industry-drawdown-similar' : '',
-            row.etf.matchKind === 'similar-industry' ? '相近行业' : '同行业'),
+            row.etf.matchKind === 'direct-tracker' ? '直接跟踪' : row.etf.matchKind === 'similar-industry' ? '相近行业' : '同行业'),
           element('small', '', '市值 ' + (row.etf.marketCap / 1e8).toFixed(2) + '亿元'),
           element('small', '', '跟踪：' + row.etf.indexName), element('small', '', row.etf.date));
         if (row.etf.similarity) {
@@ -81,10 +82,10 @@
         etfCell.textContent = row.etfStatus === 'no_verified_match' ? '暂无已核实匹配' : '待核实';
         etfCell.title = row.etfError || '尚未核实到符合行业匹配规则的A股场内ETF，不以无关行业或商品ETF替代';
       }
-      var close = element('td', '', integer(row.close));
-      if (row.date) close.append(element('small', '', row.date));
-      var high = element('td', '', integer(row.high));
-      if (row.high !== null) {
+      var close = element('td', '', direct ? row.date || '--' : integer(row.close));
+      if (!direct && row.date) close.append(element('small', '', row.date));
+      var high = element('td', '', direct ? row.highDate || '--' : integer(row.high));
+      if (!direct && row.high !== null) {
         high.append(element('small', '', row.highDate || '日期暂缺'));
         high.title = '行业历史覆盖：' + row.coverageStart + ' 至 ' + row.coverageEnd;
       }
@@ -105,12 +106,23 @@
     var selected = rules.options(threshold, months);
     var windowLabel = rules.windows.find(function (item) { return item.months === selected.months; }).label;
     var count = selectRows(chart, 'matched', '', 'drawdown', true, selected.threshold, selected.months).length;
+    if (chart.sourceIdentity === 'etf-tracked-index') return '数据日期 ' + chart.asOf + ' · 已确认标的 ' + chart.confirmedTargetCount + '个 · 历史已核实 ' + chart.historyVerifiedCount + '个 · 完整核实 ' + chart.verifiedCount + '/' + chart.totalCount + ' · 匹配 ' + count + '个' + (chart.complete ? '' : ' · 数据尚不完整');
     return '数据日期 ' + chart.asOf + ' · 已核实 ' + chart.verifiedCount + '/' + chart.totalCount +
       ' · 回撤≥' + selected.threshold + '%且距高点≤' + windowLabel + '：' + count + '个 · 未核实 ' + chart.unavailableCount + '个' +
       ' · ETF已匹配 ' + (chart.etfMatchedCount || 0) + '/' + chart.totalCount + '（相近行业 ' + (chart.etfSimilarCount || 0) + '个）';
   }
+  function benchmarkList(chart) {
+    var box=element('div','industry-drawdown-preview');
+    (chart.benchmarks || []).forEach(function(row){
+      var line=element('div'),name=element('span','',row.name);
+      name.append(element('small','',row.status==='verified' ? '距历史高点 '+rules.ageLabel(row.highDate,row.date) : '行情待核实'));
+      line.append(name,element('strong','industry-drawdown-deep',row.status==='verified' ? row.drawdown.toFixed(2)+'%' : '--'));box.append(line);
+    });return box;
+  }
   function renderCard(target, chart, onOpen) {
-    target.replaceChildren(element('p', 'industry-drawdown-summary', summary(chart)));
+    target.replaceChildren();
+    if (chart.sourceIdentity === 'etf-tracked-index') target.append(benchmarkList(chart));
+    target.append(element('p', 'industry-drawdown-summary', summary(chart)));
     var rows = selectRows(chart, 'matched', '', 'drawdown', true).slice(0, 5);
     var list = element('div', 'industry-drawdown-preview');
     rows.forEach(function (row) {
@@ -120,8 +132,8 @@
       line.append(industryName, element('strong', 'industry-drawdown-deep', row.drawdown.toFixed(2) + '%'));
       list.append(line);
     });
-    if (!rows.length) list.append(element('p', '', '已核实板块中暂无回撤≥50%且距高点≤1年的项目'));
-    var button = element('button', 'secondary-button', '查看全部行业回撤');
+    if (!rows.length) list.append(element('p', '', '已核实指数中暂无回撤≥50%且距高点≤1年的项目'));
+    var button = element('button', 'secondary-button', chart.sourceIdentity === 'etf-tracked-index' ? '查看全部ETF标的回撤' : '查看全部行业回撤');
     button.type = 'button'; button.addEventListener('click', onOpen);
     target.append(list, button);
   }
@@ -132,14 +144,15 @@
     dialog.id = 'industryDrawdownDialog'; dialog.setAttribute('aria-labelledby', 'industryDrawdownTitle');
     var panel = element('div', 'industry-drawdown-panel');
     var header = element('div', 'industry-detail-header');
-    var title = element('h2', '', '行业高点回撤'); title.id = 'industryDrawdownTitle';
+    var direct = chart.sourceIdentity === 'etf-tracked-index';
+    var title = element('h2', '', direct ? 'ETF标的指数高点回撤' : '行业高点回撤'); title.id = 'industryDrawdownTitle';
     var close = element('button', 'dialog-close-button', '×');
     close.type = 'button'; close.setAttribute('aria-label', '关闭行业回撤');
     close.addEventListener('click', function () { dialog.close(); });
     header.append(title, close);
     var controls = element('div', 'industry-drawdown-controls');
     var mode = element('select'); mode.setAttribute('aria-label', '行业回撤筛选');
-    [['matched', '符合筛选条件'], ['all', '全部' + chart.totalCount + '个板块'], ['unavailable', '未核实 / 旧数据']].forEach(function (item) {
+    [['matched', '符合筛选条件'], ['all', '全部' + chart.totalCount + (direct ? '个指数' : '个板块')], ['unavailable', '未核实 / 旧数据']].forEach(function (item) {
       var option = element('option', '', item[1]); option.value = item[0]; mode.append(option);
     });
     var search = element('input'); search.type = 'search'; search.placeholder = '搜索行业或代码'; search.setAttribute('aria-label', '搜索行业或代码');
@@ -157,7 +170,7 @@
     windowSelect.value = '12'; windowLabel.append(windowSelect);
     controls.append(mode, search, thresholdLabel, windowLabel);
     var status = element('p', 'industry-drawdown-summary', summary(chart)); status.setAttribute('role', 'status');
-    var note = element('p', 'industry-drawdown-note', '使用同花顺固定' + chart.totalCount +
+    var note = element('p', 'industry-drawdown-note', direct ? '行业及产业主题的实际ETF标的指数；相同指数仅保留当日场内总市值最大且核实全部候选的一只ETF。历史最高收盘用于计算回撤，时间窗口只筛选高点日期。沪深300和科创50固定显示、不参与行业统计。旧行情、未验证行情或基金规模不参与筛选。恒生A股电网设备与专精特新企业使用官方近5年历史（已标注）；不公开底层行情历史。' : '使用同花顺固定' + chart.totalCount +
       '个板块与历史缓存。回撤＝1－收盘÷历史最高收盘；大于等于所选跌幅且高点日期距该行行情日不超过所选时长才入选。时间窗口不会重算历史高点。高点取现有完整历史范围，覆盖起点见高点提示。缺失或旧行情不参与筛选。对应ETF按相关行业候选中的场内总市值选最大一只，并非直接跟踪同花顺行业指数；同行业优先；相近行业须按同花顺完整成分与指数权重重新核实，显示覆盖率与证据日期。实际跟踪指数与市值日期单独列出。');
     var wrap = element('div'); var sortKey = 'drawdown'; var descending = true;
     function render() {
@@ -166,11 +179,11 @@
       threshold.disabled = windowSelect.disabled = mode.value !== 'matched';
       wrap.replaceChildren(table(rows, sortKey, descending, function (key) {
         descending = key === sortKey ? !descending : key !== 'name'; sortKey = key; render();
-      }, threshold.value, windowSelect.value));
+      }, threshold.value, windowSelect.value, direct));
     }
     mode.addEventListener('change', render); search.addEventListener('input', render);
     threshold.addEventListener('change', render); windowSelect.addEventListener('change', render);
-    panel.append(header, status, note, controls, wrap); dialog.append(panel); document.body.append(dialog);
+    panel.append(header); if (direct) panel.append(benchmarkList(chart)); panel.append(status, note, controls, wrap); dialog.append(panel); document.body.append(dialog);
     dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
     render(); dialog.showModal(); close.focus({ preventScroll: true });
   }

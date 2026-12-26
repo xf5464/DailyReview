@@ -1,0 +1,66 @@
+name: Refresh ETF-tracked Index Drawdown
+on:
+  schedule:
+    # 17:15–06:15 Beijing, after market close and before the 08:00 report.
+    - cron: '15 9-22 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: refresh-etf-index-drawdown
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test exact-index identity and history
+        run: node --test test/etf-index-drawdown.test.js
+      - name: Determine official target trade date and refresh limited batch
+        id: collect
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=$(node scripts/etf-index-target-date.js)
+          WORK=".cache/etf-index-universe/${D//-/}"
+          mkdir -p "$WORK"
+          SNAP=scripts/data/etf-index-drawdown.json
+          UNIVERSE="$WORK/universe-${D//-/}.json"
+          # Reuse only the verified same-date directory and scale snapshot.
+          # Completed trade dates never cause repeat history calls.
+          STATE=$(node -e 'const fs=require("fs");const [p,d,u]=process.argv.slice(1);if(!fs.existsSync(p)){console.log("new");process.exit(0)}const s=JSON.parse(fs.readFileSync(p));if(s.asOf!==d||s.universe?.sourceDate!==d||s.universe?.complete!==true){console.log("new");process.exit(0)}if(s.chart?.complete===true){console.log("complete");process.exit(0)}fs.writeFileSync(u,JSON.stringify(s.universe));console.log("partial")' "$SNAP" "$D" "$UNIVERSE")
+          if [[ "$STATE" == complete ]]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$STATE" == new ]]; then
+            python scripts/collect-etf-index-universe.py "$D" "$WORK"
+          fi
+          ETF_INDEX_MAX_REQUESTS=20 ETF_INDEX_INTERVAL_MS=7000 node scripts/refresh-etf-index-history.js "$D" "$UNIVERSE" "$SNAP"
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - name: Persist strict derived snapshot
+        if: steps.collect.outputs.publish == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add scripts/data/etf-index-drawdown.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: refresh validated ETF-tracked index drawdown'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Publish current verified rows
+        if: steps.collect.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f run_alert_check=false

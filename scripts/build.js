@@ -537,14 +537,23 @@ async function build() {
       nextChartCache[chart.id] = chart;
     }
   });
-  // Drawdown uses an independent THS baseline; concentration remains Eastmoney.
-  const thsDrawdown = await require('./ths-industry-drawdown').refresh({
-    previous: historicalChartCache.aShareIndustryDrawdown,
-    expectedDate: outlook.charts.find(chart => chart.id === 'aShareTurnover')?.items?.at(-1)?.date,
-  });
-  nextChartCache.aShareIndustryDrawdown = thsDrawdown;
+  // ETF-backed drawdown is an independent dataset. Never mislabel THS rows
+  // as ETFs, and never silently revert a newer ETF dataset to the THS source.
+  const etfDrawdownPath=path.join(projectRoot,'scripts/data/etf-index-drawdown.json');
+  const expectedDrawdownDate=outlook.charts.find(chart=>chart.id==='aShareTurnover')?.items?.at(-1)?.date;
+  let drawdownChart;
+  if(fs.existsSync(etfDrawdownPath)){
+    const snapshot=JSON.parse(fs.readFileSync(etfDrawdownPath,'utf8'));
+    const drawdown=require('./etf-index-drawdown');
+    if(!drawdown.iso(snapshot.asOf)||snapshot.universe?.sourceDate!==snapshot.asOf||snapshot.chart?.sourceIdentity!==drawdown.SOURCE_ID)throw Error('ETF标的指数数据身份或日期异常');
+    const displayDate=drawdown.iso(expectedDrawdownDate)&&expectedDrawdownDate>snapshot.asOf?expectedDrawdownDate:snapshot.asOf;
+    drawdownChart=drawdown.buildChart(snapshot.universe,snapshot.summaries,{asOf:displayDate});
+  }else{
+    drawdownChart=await require('./ths-industry-drawdown').refresh({previous:historicalChartCache.aShareIndustryDrawdown,expectedDate:expectedDrawdownDate});
+  }
+  nextChartCache.aShareIndustryDrawdown = drawdownChart;
   writeJson(historyCachePath, { schemaVersion: 1, charts: nextChartCache });
-  outlook.charts.push(thsDrawdown);
+  outlook.charts.push(drawdownChart);
   // Financing-market charts are loaded from a separately refreshed official snapshot.
   // Missing observations remain empty instead of being fabricated or copied from
   // unrelated financing-balance statistics.
