@@ -547,7 +547,7 @@ async function build() {
     const drawdown=require('./etf-index-drawdown');
     if(!drawdown.iso(snapshot.asOf)||snapshot.universe?.sourceDate!==snapshot.asOf||snapshot.chart?.sourceIdentity!==drawdown.SOURCE_ID)throw Error('ETF标的指数数据身份或日期异常');
     const displayDate=drawdown.iso(expectedDrawdownDate)&&expectedDrawdownDate>snapshot.asOf?expectedDrawdownDate:snapshot.asOf;
-    drawdownChart=drawdown.buildChart(snapshot.universe,snapshot.summaries,{asOf:displayDate});
+    drawdownChart=require('./etf-theme-groups').groupChart(drawdown.buildChart(snapshot.universe,snapshot.summaries,{asOf:displayDate}));
   }else{
     drawdownChart=await require('./ths-industry-drawdown').refresh({previous:historicalChartCache.aShareIndustryDrawdown,expectedDate:expectedDrawdownDate});
   }
