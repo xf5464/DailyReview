@@ -19,12 +19,12 @@ test('unknown theme and incomplete member market cap prevent full certification'
  const raw=m.buildChart({complete:true,indices:[a,incomplete,c]},[m.summarize(a,points(40),D)],{asOf:D});
  const d=g.groupChart(raw,map);assert.equal(d.unclassifiedIndexCount,1);assert.equal(d.scopeComplete,false);assert.equal(d.rows[0].representativeIndex,null);assert.equal(d.rows[0].status,'unavailable');
 });
-test('initial production snapshot has a complete one-representative mapping and 7 qualifying themes',()=>{
+test('initial production snapshot has a complete one-representative mapping and 11 qualifying historical-peak themes',()=>{
  const s=require('../scripts/data/etf-index-drawdown.json'),d=g.groupChart(s.chart);
  // Subsequent refreshed raw snapshots can be partial or have updated listings.
  if(s.asOf!=='2026-12-25'||s.chart.verifiedCount!==240)return;
- assert.equal(d.totalCount,24);assert.equal(d.classifiedIndexCount,195);assert.equal(d.excludedCompositeCount,45);assert.equal(d.unclassifiedIndexCount,0);assert.equal(d.verifiedCount,24);assert.equal(d.complete,true);
- assert.deepEqual(m.reportBands(d).map(x=>x.length),[3,2,2]);
- assert.equal(d.rows.find(r=>r.name==='电子及半导体').etf.code,'588170');
+ assert.equal(d.totalCount,51);assert.equal(d.classifiedIndexCount,195);assert.equal(d.excludedCompositeCount,45);assert.equal(d.unclassifiedIndexCount,0);assert.equal(d.verifiedCount,51);assert.equal(d.complete,true);
+ assert.deepEqual(m.reportBands(d).map(x=>x.length),[5,3,3]);
+ assert.equal(d.rows.find(r=>r.name==='芯片及半导体').etf.code,'588170');
  assert.equal(d.rows.find(r=>r.name==='通信及5G').etf.code,'515880');
 });

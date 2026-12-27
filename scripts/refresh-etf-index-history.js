@@ -3,7 +3,7 @@
 // target date. It backs off on forbidden/limited responses and keeps existing
 // verified summaries so the next scheduled collector can continue.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const m=require('./etf-index-drawdown'),g=require('./etf-theme-groups');
+const m=require('./etf-index-drawdown'),g=require('./etf-theme-groups'),rolling=require('./etf-rolling-year');
 const asOf=process.argv[2],input=process.argv[3],output=process.argv[4];
 const seed=process.argv[5];
 const date=s=>String(s).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');
@@ -74,22 +74,33 @@ async function run(){
  if(!m.iso(asOf)||!input||!output)throw Error('usage: node refresh-etf-index-history.js YYYY-MM-DD universe.json output.json [private-seed-dir]');
  const universe=load(input);if(universe.sourceDate!==asOf)throw Error('universe date mismatch');
  const previous=fs.existsSync(output)?load(output):null;
- const all=[...g.representativeIndices(universe,asOf),...m.BENCHMARKS],old=new Map((previous?.summaries||[]).map(s=>[m.key(s),s]));
+ const reps=g.representativeIndices(universe,asOf),all=[...m.BENCHMARKS,...reps],old=new Map((previous?.summaries||[]).map(s=>[m.key(s),s])),year=new Map((previous?.rollingSummaries||[]).map(s=>[m.key(s),s]));
  if(seed)for(const r of importSeed(seed,universe))if(!old.has(m.key(r)))old.set(m.key(r),r);
+ // Bootstrap exact rolling values from same-date larger-period maxima, when
+ // the maximum lies within the year and the source covers the full window.
+ for(const i of reps){const k=m.key(i);if(!rolling.valid(year.get(k),i,asOf)){const v=rolling.derive(i,old.get(k),asOf);if(v)year.set(k,v);}}
+ // Private raw diagnostic responses and the previously verified film query
+ // are reused without a new network request. Never publish these raw prices.
+ if(seed)for(const i of reps){const k=m.key(i);if(rolling.valid(year.get(k),i,asOf)||i.provider!=='CSI')continue;
+  const file=i.code==='930781'?path.join(seed,'csi-film-1yr-20261225.raw'):path.join(seed,'csi-invalid-history',asOf,i.code+'-19900101.json');
+  if(!fs.existsSync(file))continue;
+  try{const pts=m.parseCsi(load(file),i.code,i.code==='930781'?'2025-12-25':'1990-01-01');year.set(k,rolling.summarize(i,pts,asOf));}catch(e){console.log('seed not applicable',k,e.message)}
+ }
  let errors={},forbidden=new Set(),failures={};
- const checkpoint=()=>{const summaries=[...old.values()],chart=m.buildChart(universe,summaries,{asOf});const groupedChart=g.groupChart(chart);writeAtomic(output,{asOf,universe,summaries,chart,groupedChart,errors});return groupedChart;};
+ const checkpoint=()=>{const summaries=[...old.values()],chart=m.buildChart(universe,summaries,{asOf});const rollingSummaries=[...year.values()],groupedChart=rolling.chart(chart,rollingSummaries);writeAtomic(output,{asOf,universe,summaries,rollingSummaries,chart,groupedChart,errors});return groupedChart;};
  checkpoint();
  // Deliberate serial rate limit; stop a provider rather than retry a denied URL.
  for(const index of all){
-  const k=m.key(index),prev=old.get(k);if(requests>=limit)break;if(prev?.date===asOf||forbidden.has(index.provider))continue;
+  const k=m.key(index),prev=old.get(k),fixed=m.BENCHMARKS.some(b=>m.key(b)===k);if(requests>=limit)break;if((fixed?prev?.date===asOf:rolling.valid(year.get(k),index,asOf))||forbidden.has(index.provider))continue;
   try{
    let next;
-   if(prev?.date<asOf&&index.provider!=='HSI'){
+   if(!fixed){next=rolling.summarize(index,await history(index,rolling.startDate(asOf),asOf),asOf);year.set(k,next);}
+   else if(prev?.date<asOf&&index.provider!=='HSI'){
     const start=new Date(prev.date+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-7);
     const points=await history(index,start.toISOString().slice(0,10),asOf);
     try{next=m.extend(index,prev,points,asOf);}catch(e){await wait(interval);next=m.summarize(index,await history(index,null,asOf),asOf);}
    }else next=m.summarize(index,await history(index,null,asOf),asOf);
-   old.set(k,next);failures[index.provider]=0;checkpoint();
+   if(fixed)old.set(k,next);failures[index.provider]=0;checkpoint();
    console.log('verified',k,next.date);
   }catch(e){
    if(e.budget)break;
