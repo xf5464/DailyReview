@@ -78,7 +78,7 @@ async function run(){
  if(seed)for(const r of importSeed(seed,universe))if(!old.has(m.key(r)))old.set(m.key(r),r);
  // Bootstrap exact rolling values from same-date larger-period maxima, when
  // the maximum lies within the year and the source covers the full window.
- for(const i of reps){const k=m.key(i);if(!rolling.valid(year.get(k),i,asOf)){const v=rolling.derive(i,old.get(k),asOf);if(v)year.set(k,v);}}
+ for(const i of all){const k=m.key(i),years=m.BENCHMARKS.some(b=>m.key(b)===k)?3:1;if(!rolling.valid(year.get(k),i,asOf,years)){const v=rolling.derive(i,old.get(k),asOf,years);if(v)year.set(k,v);}}
  // Private raw diagnostic responses and the previously verified film query
  // are reused without a new network request. Never publish these raw prices.
  if(seed)for(const i of reps){const k=m.key(i);if(rolling.valid(year.get(k),i,asOf)||i.provider!=='CSI')continue;
@@ -91,16 +91,10 @@ async function run(){
  checkpoint();
  // Deliberate serial rate limit; stop a provider rather than retry a denied URL.
  for(const index of all){
-  const k=m.key(index),prev=old.get(k),fixed=m.BENCHMARKS.some(b=>m.key(b)===k);if(requests>=limit)break;if((fixed?prev?.date===asOf:rolling.valid(year.get(k),index,asOf))||forbidden.has(index.provider))continue;
+  const k=m.key(index),years=m.BENCHMARKS.some(b=>m.key(b)===k)?3:1;if(requests>=limit)break;if(rolling.valid(year.get(k),index,asOf,years)||forbidden.has(index.provider))continue;
   try{
-   let next;
-   if(!fixed){next=rolling.summarize(index,await history(index,rolling.startDate(asOf),asOf),asOf);year.set(k,next);}
-   else if(prev?.date<asOf&&index.provider!=='HSI'){
-    const start=new Date(prev.date+'T00:00:00Z');start.setUTCDate(start.getUTCDate()-7);
-    const points=await history(index,start.toISOString().slice(0,10),asOf);
-    try{next=m.extend(index,prev,points,asOf);}catch(e){await wait(interval);next=m.summarize(index,await history(index,null,asOf),asOf);}
-   }else next=m.summarize(index,await history(index,null,asOf),asOf);
-   if(fixed)old.set(k,next);failures[index.provider]=0;checkpoint();
+   const next=rolling.summarize(index,await history(index,rolling.startDate(asOf,years),asOf),asOf,years);
+   year.set(k,next);failures[index.provider]=0;checkpoint();
    console.log('verified',k,next.date);
   }catch(e){
    if(e.budget)break;
