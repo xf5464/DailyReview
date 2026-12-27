@@ -18,3 +18,11 @@ test('missing rolling history never leaks historical decline into a theme row',(
  const s=require('../scripts/data/etf-index-drawdown.json'),c=r.chart(s.chart,[]);
  assert.equal(c.verifiedCount,0);assert.equal(c.complete,false);assert.equal(c.rows.every(x=>x.drawdown===null),true);assert.equal(c.benchmarks.length,2);
 });
+test('fixed benchmarks have independent rolling three-year basis and expire old peak',()=>{
+ const i={provider:'CSI',code:'000300',name:'沪深300'},a=dates('2023-12-25','2026-12-28');
+ a.find(p=>p[0]==='2023-12-25')[1]=200;a.find(p=>p[0]==='2024-01-02')[1]=150;
+ const x=r.summarize(i,a,'2026-12-25',3),y=r.summarize(i,a,'2026-12-28',3);
+ assert.equal(x.drawdown,55);assert.equal(y.drawdown,40);assert.equal(y.historyBasis,r.BENCH_BASIS);assert.equal(r.valid(y,i,'2026-12-28'),false);assert.equal(r.valid(y,i,'2026-12-28',3),true);
+ const snapshot=require('../scripts/data/etf-index-drawdown.json'),chart=r.chart(snapshot.chart,snapshot.rollingSummaries);
+ if(snapshot.groupedChart.benchmarkHighBasis===r.BENCH_BASIS){assert.equal(chart.benchmarks.every(b=>b.status==='verified'),true);assert.equal(chart.benchmarkLookbackMonths,36);}
+});

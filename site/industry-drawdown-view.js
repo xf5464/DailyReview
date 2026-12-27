@@ -117,7 +117,7 @@
     var box=element('div','industry-drawdown-preview');
     (chart.benchmarks || []).forEach(function(row){
       var line=element('div'),name=element('span','',row.name);
-      name.append(element('small','',row.status==='verified' ? '距历史高点 '+rules.ageLabel(row.highDate,row.date) : '行情待核实'));
+      name.append(element('small','',row.status==='verified' ? (chart.benchmarkHighBasis==='rolling-three-year-highest-close'?'距近3年高点 ':'距历史高点 ')+rules.ageLabel(row.highDate,row.date) : '行情待核实'));
       line.append(name,element('strong','industry-drawdown-deep',row.status==='verified' ? row.drawdown.toFixed(2)+'%' : '--'));box.append(line);
     });return box;
   }
@@ -174,7 +174,7 @@
     controls.append(mode, search, thresholdLabel);
     if (!rolling) controls.append(windowLabel);
     var status = element('p', 'industry-drawdown-summary', summary(chart)); status.setAttribute('role', 'status');
-    var note = element('p', 'industry-drawdown-note', rolling ? '先按主题归类，按当日规模选最大ETF；计算实际跟踪指数的滚动近一年最高收盘回撤。沪深300、科创50固定按历史最高点。' : chart.groupingBasis === 'broad-theme-largest-etf' ? '先按大主题归类，再在每类全部候选中选当日场内总市值最大的ETF，按它实际跟踪指数的完整历史最高收盘计算。主题名不是独立指数，实际指数在表内注明。综合跨行业、地区、所有制、风格类不计入独立主题。沪深300与科创50固定显示，恒生两项若为代表指数则按近5年。' : direct ? '行业及产业主题的实际ETF标的指数；相同指数仅保留当日场内总市值最大且核实全部候选的一只ETF。历史最高收盘用于计算回撤，时间窗口只筛选高点日期。沪深300和科创50固定显示、不参与行业统计。旧行情、未验证行情或基金规模不参与筛选。恒生A股电网设备与专精特新企业使用官方近5年历史（已标注）；不公开底层行情历史。' : '使用同花顺固定' + chart.totalCount +
+    var note = element('p', 'industry-drawdown-note', rolling ? '先按主题归类，按当日规模选最大ETF；计算实际跟踪指数的滚动近一年最高收盘回撤。沪深300、科创50固定按滚动近三年最高收盘。' : chart.groupingBasis === 'broad-theme-largest-etf' ? '先按大主题归类，再在每类全部候选中选当日场内总市值最大的ETF，按它实际跟踪指数的完整历史最高收盘计算。主题名不是独立指数，实际指数在表内注明。综合跨行业、地区、所有制、风格类不计入独立主题。沪深300与科创50固定显示，恒生两项若为代表指数则按近5年。' : direct ? '行业及产业主题的实际ETF标的指数；相同指数仅保留当日场内总市值最大且核实全部候选的一只ETF。历史最高收盘用于计算回撤，时间窗口只筛选高点日期。沪深300和科创50固定显示、不参与行业统计。旧行情、未验证行情或基金规模不参与筛选。恒生A股电网设备与专精特新企业使用官方近5年历史（已标注）；不公开底层行情历史。' : '使用同花顺固定' + chart.totalCount +
       '个板块与历史缓存。回撤＝1－收盘÷历史最高收盘；大于等于所选跌幅且高点日期距该行行情日不超过所选时长才入选。时间窗口不会重算历史高点。高点取现有完整历史范围，覆盖起点见高点提示。缺失或旧行情不参与筛选。对应ETF按相关行业候选中的场内总市值选最大一只，并非直接跟踪同花顺行业指数；同行业优先；相近行业须按同花顺完整成分与指数权重重新核实，显示覆盖率与证据日期。实际跟踪指数与市值日期单独列出。');
     var wrap = element('div'); var sortKey = 'drawdown'; var descending = true;
     function render() {
