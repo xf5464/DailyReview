@@ -53,3 +53,36 @@ test('CSI legacy H-series isolated transition recovered using next published abs
  const other=data.map(x=>({...x}));other[3].tradeDate='20121108';
  assert.throws(()=>m.parseCsi({code:200,data:other},code,'1990-01-01'),/invalid_history/);
 });
+
+test('official future listings are excluded on D; unverified listings remain unresolved',()=>{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'etf-listing-fixture-'));
+ const put=(name,data)=>fs.writeFileSync(path.join(dir,name),JSON.stringify(data));
+ try{
+  const index={indexCode:'930781',indexName:'影视',region:'境内',indexClassify:'主题'};
+  const product=productCode=>({productCode,indexCode:index.indexCode,assetClass:'股票',fundType:'ETF',coverage:'境内'});
+  put('csi-indices.json',{data:[index]});
+  put('csi-products.json',{data:['159855','158102','158103'].map(product)});
+  put('sse-passive-fund-catalog.json',{result:[{FUND_CODE:'588999',LISTING_DATE:'2027-01-04',FUND_EXPANSION_ABBR:'未来ETF'}]});
+  put('sse-market-scale.raw',{result:[]});
+  const current=['159855','影视ETF','930781','100','基金'];
+  const future=['158102','未来ETF','930781','100','基金'];
+  put('sz1945-xlsx.raw.json',[[],current,future]);
+  const all=[[],['159855','影视ETF','ETF','股票基金',D],['158102','未来ETF','ETF','股票基金','2026-12-28']];
+  put('szxlsx.raw.json',all);
+  fs.mkdirSync(path.join(dir,'quotes'));
+  put('quotes/sz159855.json',{date:'20261225',close:2});
+  const compile=()=>{
+   cp.execFileSync(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),[path.resolve(__dirname,'../scripts/compile-etf-index-universe.py'),dir,D]);
+   return JSON.parse(fs.readFileSync(path.join(dir,'universe-20261225.json')));
+  };
+  let u=compile();assert.equal(u.complete,true);
+  assert.deepEqual(u.indices.flatMap(x=>x.products.map(p=>p.code)),['159855']);
+  assert.equal(u.indices[0].products[0].marketCap,200);
+  const excluded=JSON.parse(fs.readFileSync(path.join(dir,'excluded-products.json')));
+  assert.deepEqual(excluded.map(x=>x.code).sort(),['158102','588999']);
+  put('sz1945-xlsx.raw.json',[[],current,future,['158103','未知ETF','930781','100','基金']]);
+  u=compile();assert.equal(u.complete,false);
+  assert.deepEqual(u.unresolvedProducts.map(x=>x.code),['158103']);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});

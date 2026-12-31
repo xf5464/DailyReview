@@ -1,4 +1,4 @@
-import json,glob,pathlib,collections,decimal,sys
+import json,glob,pathlib,collections,decimal,sys,datetime
 p=pathlib.Path(sys.argv[1])
 D=sys.argv[2]; D8=D.replace('-','')
 load=lambda n:json.load(open(p/n))
@@ -43,15 +43,20 @@ def classify(code,ex,raw):
  return None,'ambiguous SZ extra'
 for ex,table in [('SH',ss),('SZ',sz)]:
  for code,raw in table.items():
+  # Exchange catalogs may already advertise tomorrow's listings. An official
+  # future listing is outside D; a missing/malformed listing remains unresolved.
+  if ex=='SZ' and (code not in sz_all or sz_all[code][2]!='ETF'):
+   unresolved.append({'code':code,'ex':ex,'reason':'current listing not verified'});continue
+  listed=sz_all[code][4] if ex=='SZ' else raw.get('LISTING_DATE')
+  try: listing_day=datetime.date.fromisoformat(listed)
+  except (ValueError,TypeError):
+   unresolved.append({'code':code,'ex':ex,'reason':'current listing date not verified'});continue
+  if listing_day>datetime.date.fromisoformat(D):
+   excluded.append({'code':code,'ex':ex,'reason':'official listing after target day','listingDate':listed});continue
   ident,reason=classify(code,ex,raw)
   if not ident:
    (unresolved if 'ambiguous' in reason or 'conflict' in reason or 'unavailable' in reason else excluded).append({'code':code,'ex':ex,'reason':reason,'name':raw['FUND_EXPANSION_ABBR'] if ex=='SH' else raw[1]});continue
   pr,k,n=ident;key=pr+':'+k
-  # Exclude products newly registered but absent from current exchange lists; verify SZ listing separately.
-  if ex=='SZ' and (code not in sz_all or sz_all[code][2]!='ETF' or sz_all[code][4]>D):
-   unresolved.append({'code':code,'ex':ex,'reason':'current listing not verified'});continue
-  if ex=='SH' and raw['LISTING_DATE']>D:
-   unresolved.append({'code':code,'ex':ex,'reason':'listing after target day'});continue
   cap=None;date=None
   if ex=='SH':
    s=scale.get(code)
